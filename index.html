@@ -190,6 +190,12 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .mini:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .mais{display:flex;flex-direction:column;gap:10px}.mais[hidden]{display:none}
 .prova{margin:0;display:flex;flex-direction:column;gap:6px}.prova img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}.prova figcaption{font-size:13px;color:var(--muted);text-align:center}
+.ext{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.ext-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:700}.ext-h small{font-weight:400;color:var(--muted);font-size:12px}
+.ext ul{list-style:none;margin:0;padding:0}
+.ext li,.ext-t{display:flex;justify-content:space-between;gap:8px;padding:2px 0;font-variant-numeric:tabular-nums}
+.ext li b{font-weight:700}
+.ext-t{border-top:1px solid var(--line);padding-top:5px;margin-top:2px;font-weight:700}.ext-t b{color:#e8762c}
 .tp-sub{font-weight:700;font-size:15px;margin-top:3px}
 .tp-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:15px}
 .ph{display:flex;align-items:center;gap:12px}.ph img{flex:none;border-radius:12px;object-fit:cover}
@@ -394,7 +400,17 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <a class="btn" href="https://torcedorpremiado.com.br/i/ZMM72ERQ" rel="sponsored noopener">Assinar e ganhar a cada gol do Peixe</a>
   <figure class="prova">
     <img src="logos/prova-vale-bonus.jpg" alt="Extrato do app do Torcedor Premiado em dezembro de 2026: 4 gols, 400 Vale Bonus, mais 100 por gol" width="720" height="226" loading="lazy">
-    <figcaption>Print real de um assinante: os 4 gols do Santos no 4x0 contra o Botafogo renderam 400 Vale Bonus.</figcaption>
+    <figcaption>Print real de um assinante em dezembro.</figcaption>
+    <div class="ext">
+      <div class="ext-h"><span>Santos 4 x 0 Botafogo</span><small>02/12 · Brasileirão</small></div>
+      <ul>
+        <li><span>Cebolinha, 4'</span><b>+100 VB</b></li>
+        <li><span>Cebolinha, 17'</span><b>+100 VB</b></li>
+        <li><span>Cebolinha, 27'</span><b>+100 VB</b></li>
+        <li><span>Rollheiser, 90'</span><b>+100 VB</b></li>
+      </ul>
+      <div class="ext-t"><span>4 gols</span><b>400 VB</b></div>
+    </div>
   </figure>
 </aside>
 
