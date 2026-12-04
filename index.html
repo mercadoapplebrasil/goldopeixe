@@ -72,11 +72,12 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <circle cx="21" cy="28" r="1.7" fill="#111312"/>
 <path d="M30 26h8M28 30h10M30 34h8" stroke="#111312" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="11" cy="30" r="5" fill="#f5f6f4" stroke="#111312" stroke-width="2"/><path d="M11 27.4l2.4 1.8-.9 2.8h-3l-.9-2.8z" fill="#111312"/>
 </svg><div class="brand">Gol <span>do</span> Peixe</div></div>
-    <p>Jogos, números e agenda do Santos. Site de torcedor, sem vínculo com o Santos FC. Atualizado em 04/12/2026.</p>
+    <p>Jogos, números e agenda do Santos. Site de torcedor, sem vínculo com o Santos FC. <!-- AUTO:DATA:INICIO -->Atualizado em 04/12/2026 às 20h40<!-- AUTO:DATA:FIM --></p>
   </div>
 </header>
 <nav class="nav" aria-label="Seções">
   <div class="nav-in">
+    <a href="#resumo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Resumo</a>
     <a href="#proximo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximo jogo</a>
     <a href="#ultimo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M17 10v4"/></svg>Último jogo</a>
     <a href="#agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda</a>
@@ -89,6 +90,31 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </nav>
 
 <main class="wrap" style="padding-top:18px">
+
+<style>
+.resumo{border-left:5px solid var(--ink);display:flex;flex-direction:column;gap:10px}
+.resumo .rt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.resumo h2{font-size:26px}
+.resumo .quando{font-size:12px;color:var(--muted);font-weight:600}
+.resumo ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.resumo li{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:15px;line-height:1.4}
+.resumo li b{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);padding-top:3px}
+.resumo li a{font-size:13px;color:var(--muted)}
+</style>
+<section id="resumo" aria-label="Resumo do Santos">
+  <div class="card resumo">
+<!-- AUTO:RESUMO:INICIO -->
+    <div class="rt"><h2>Resumo do Santos</h2><span class="quando">04/12/2026 · 20h40</span></div>
+    <ul>
+      <li><b>Temporada</b><span>Brasileirão encerrado: 7º lugar com 56 pontos, fechado com a goleada de 4x0 no Botafogo e três gols de Cebolinha. <a href="https://www.gazetaesportiva.com/times/santos/santos-goleia-botafogo-libertadores-rebaixamento/">Gazeta Esportiva</a></span></li>
+      <li><b>Libertadores</b><span>Vaga na fase preliminar de 2027. O sorteio dos confrontos está previsto para 14/12, ainda sem confirmação da Conmebol. <a href="https://www.365scores.com/pt-br/news/magazine/brasileiros-libertadores-2027/">365Scores</a></span></li>
+      <li><b>Bastidores</b><span>Eleição do clube em 12/12. A renovação do Neymar, com contrato até 31/12, só deve ser negociada depois dela. <a href="https://acritica.net/noticias/santos-adia-definicao-sobre-permanencia-de-neymar-para-depois-das-eleicoes/">A Crítica</a></span></li>
+      <li><b>Elenco</b><span>Coutinho, Gabigol, Cebolinha, Arthur e Willian Arão também têm vínculo vencendo em dezembro. Gabriel Menino e Lima já estão de saída. <a href="https://www.mixvale.com.br/2026/11/27/santos-inicia-planejamento-para-2027-e-define-as-primeiras-duas-saidas-do-elenco-veja-nomes/">Mix Vale</a></span></li>
+      <li><b>Próximos</b><span>Copinha começa em 02/01, com o sub-20 em Araras. O time principal estreia no Paulistão em 10/01, contra o Guarani.</span></li>
+    </ul>
+<!-- AUTO:RESUMO:FIM -->
+  </div>
+</section>
 
 <style>
 .next{background:var(--inv);color:var(--inv-ink);border:0}
