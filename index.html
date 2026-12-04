@@ -184,6 +184,11 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .promo .eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
 .promo h3{font-size:26px;text-transform:uppercase}
 .promo p{margin:0;font-size:15px}
+.mini{align-self:center;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;opacity:.8;cursor:pointer}
+.mini svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.mini[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mini:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mais{display:flex;flex-direction:column;gap:10px}.mais[hidden]{display:none}
 .tp-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:15px}
 .ph{display:flex;align-items:center;gap:12px}.ph img{flex:none;border-radius:12px;object-fit:cover}
 .btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:13px 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);margin-top:4px}
@@ -216,9 +221,12 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <aside class="card promo lot" id="loteca" aria-label="Parceiro: Bolão Loteca">
   <div class="eyebrow"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Parceiro do site</span><span class="age">18+</span></div>
   <div class="ph"><img src="logos/bolao-loteca-192.png" alt="" width="56" height="56"><div><h3>Bolão <span>Loteca</span></h3><div class="sub2">A loteria esportiva da Caixa: acerte 13 ou 14 dos 14 jogos</div></div></div>
+  <button type="button" class="mini" aria-expanded="false" aria-controls="lot-mais"><span>Ver mais</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="mais" id="lot-mais" hidden>
   <div class="facts" id="lot-facts"></div>
   <div class="jogo" id="lot-jogo"></div>
   <blockquote id="lot-analise"></blockquote>
+  </div>
   <a class="btn" href="https://bolaoloteca.com.br" rel="noopener">Ver os 14 jogos e os palpites</a>
   <a class="alt" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926" rel="noopener">Comprar cota on-line na Caixa →</a>
   <p class="fine" id="lot-fonte">Dados do bolaoloteca.com.br. Proibido para menores de 18 anos.</p>
@@ -371,6 +379,8 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <aside class="card promo" aria-label="Indicação: Torcedor Premiado">
   <div class="eyebrow"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Link de indicação</span><span class="age">18+</span></div>
   <div class="ph"><img src="logos/torcedor-premiado.jpg" alt="" width="56" height="56"><h3>Torcedor Premiado</h3></div>
+  <button type="button" class="mini" aria-expanded="false" aria-controls="tp-mais"><span>Ver mais</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="mais" id="tp-mais" hidden>
   <p>Clube de benefícios por assinatura e patrocinador do Santos. Você escolhe o Peixe como time do coração e ganha com os gols dele.</p>
   <ul class="tp-list">
     <li><b>100 Vale Bonus</b> a cada gol do Santos em jogo oficial</li>
@@ -378,6 +388,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <li>Créditos viram <b>descontos e benefícios</b> em marcas parceiras</li>
     <li>Parte da assinatura vai para o clube escolhido</li>
   </ul>
+  </div>
   <a class="btn" href="https://torcedorpremiado.com.br/i/ZMM72ERQ" rel="sponsored noopener">Assinar e ganhar a cada gol do Peixe</a>
 </aside>
 
@@ -450,6 +461,16 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   var cur=fb; render(cur);
   try{ fetch('https://bolaoloteca.com.br/dados.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){ if(d){cur=d; render(cur);} }).catch(function(){}); }catch(e){}
   setInterval(function(){ render(cur) },60000);
+})();
+
+(function(){
+  [].forEach.call(document.querySelectorAll('.mini'),function(b){
+    var box=document.getElementById(b.getAttribute('aria-controls')), K='peixe-'+b.getAttribute('aria-controls');
+    function set(open){box.hidden=!open; b.setAttribute('aria-expanded',open); b.firstChild.textContent=open?'Ocultar':'Ver mais'; try{localStorage.setItem(K,open?'1':'0')}catch(e){}}
+    var v=null; try{v=localStorage.getItem(K)}catch(e){}
+    set(v==='1');
+    b.addEventListener('click',function(){set(box.hidden)});
+  });
 })();
 </script>
 </body>
