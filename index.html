@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gol do Peixe</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22Logo%20Gol%20do%20Peixe%3A%20peixe%20com%20bola%20sobre%20listras%20alvinegras%20e%20onda%22%3E%20%3Cdefs%3E%3CclipPath%20id%3D%22pdc%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2228%22/%3E%3C/clipPath%3E%3C/defs%3E%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2231.5%22%20fill%3D%22%23f5f6f4%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229.5%22%20fill%3D%22%23111312%22/%3E%20%3Cg%20clip-path%3D%22url%28%23pdc%29%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f5f6f4%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%226%22%20height%3D%2240%22%20fill%3D%22%23111312%22/%3E%3Crect%20x%3D%2218%22%20y%3D%220%22%20width%3D%226%22%20height%3D%2240%22%20fill%3D%22%23111312%22/%3E%3Crect%20x%3D%2230%22%20y%3D%220%22%20width%3D%226%22%20height%3D%2240%22%20fill%3D%22%23111312%22/%3E%3Crect%20x%3D%2242%22%20y%3D%220%22%20width%3D%226%22%20height%3D%2240%22%20fill%3D%22%23111312%22/%3E%3Crect%20x%3D%2254%22%20y%3D%220%22%20width%3D%226%22%20height%3D%2240%22%20fill%3D%22%23111312%22/%3E%20%3Cpath%20d%3D%22M0%2042%20Q8%2037%2016%2042%20T32%2042%20T48%2042%20T64%2042%20V64%20H0Z%22%20fill%3D%22%23111312%22/%3E%20%3Cpath%20d%3D%22M0%2050%20Q8%2045%2016%2050%20T32%2050%20T48%2050%20T64%2050%22%20stroke%3D%22%23f5f6f4%22%20stroke-width%3D%222%22%20fill%3D%22none%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M44%2030%20L54%2022%20L54%2038%20Z%22%20fill%3D%22%23f5f6f4%22%20stroke%3D%22%23111312%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cellipse%20cx%3D%2230%22%20cy%3D%2230%22%20rx%3D%2214%22%20ry%3D%228%22%20fill%3D%22%23f5f6f4%22%20stroke%3D%22%23111312%22%20stroke-width%3D%222.5%22/%3E%20%3Ccircle%20cx%3D%2221%22%20cy%3D%2228%22%20r%3D%221.7%22%20fill%3D%22%23111312%22/%3E%20%3Cpath%20d%3D%22M30%2026h8M28%2030h10M30%2034h8%22%20stroke%3D%22%23111312%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2230%22%20r%3D%225%22%20fill%3D%22%23f5f6f4%22%20stroke%3D%22%23111312%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M11%2027.4l2.4%201.8-.9%202.8h-3l-.9-2.8z%22%20fill%3D%22%23111312%22/%3E%20%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* Plano: alvinegro de placar. Coluna única de celular (máx. 560px), blocos empilhados, números grandes em fonte de placar. */
+:root{--bg:#f3f4f2;--card:#ffffff;--ink:#111312;--muted:#5d6462;--line:#dcdfdc;--accent:#0a6f6a;--accent-ink:#ffffff;--win:#1c7c3c;--draw:#8a6d00;--loss:#b3261e;--inv:#111312;--inv-ink:#f5f6f4;--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c0e0d;--card:#171a19;--ink:#f1f3f1;--muted:#9aa3a0;--line:#2a2f2d;--accent:#3fc4bc;--accent-ink:#06211f;--win:#5fd08a;--draw:#e0c050;--loss:#ff8a80;--inv:#f1f3f1;--inv-ink:#111312}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c0e0d;--card:#171a19;--ink:#f1f3f1;--muted:#9aa3a0;--line:#2a2f2d;--accent:#3fc4bc;--accent-ink:#06211f;--win:#5fd08a;--draw:#e0c050;--loss:#ff8a80;--inv:#f1f3f1;--inv-ink:#111312}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05;letter-spacing:.01em}
+h2{font-size:28px;text-transform:uppercase}
+a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.num{font-variant-numeric:tabular-nums}
+section{scroll-margin-top:64px;display:flex;flex-direction:column;gap:10px}
+
+svg.ico,svg.chev{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:52px;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary h2{flex:1;font-size:24px}
+summary .ico{color:var(--accent)}
+summary .hint{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+summary .hint::after{content:"Expandir"}details[open]>summary .hint::after{content:"Ocultar"}
+summary .chev{transition:transform .2s;color:var(--muted)}details[open]>summary .chev{transform:rotate(180deg)}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.body{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.tools{display:flex;justify-content:flex-end}
+.tools button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.tools svg{width:18px;height:18px}
+.nav a{display:flex;align-items:center;gap:6px}.nav a svg{width:16px;height:16px;color:var(--accent)}
+.next .tag,.promo .eyebrow span:first-child{display:flex;align-items:center;gap:6px}.next .tag svg,.promo .eyebrow svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--inv);color:var(--inv-ink);padding:18px 16px 14px}
+.top-in{max-width:560px;margin:0 auto}
+.brand{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.brand span{opacity:.55}
+.top p{margin:6px 0 0;font-size:13px;opacity:.8}
+.top{position:relative;padding-top:30px}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--inv-ink) 0 22px,var(--inv) 22px 44px);border-bottom:2px solid var(--inv-ink)}
+.brandrow{display:flex;align-items:center;gap:12px}
+.mark{width:58px;height:58px;flex:none}
+.next{background-image:repeating-linear-gradient(90deg,rgba(128,128,128,.10) 0 22px,transparent 22px 44px)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-in{max-width:560px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+</style>
+<header class="top">
+  <div class="top-in">
+    <div class="brandrow"><svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Logo Gol do Peixe: peixe com bola sobre listras alvinegras e onda">
+<defs><clipPath id="pdc"><circle cx="32" cy="32" r="28"/></clipPath></defs>
+<circle cx="32" cy="32" r="31.5" fill="#f5f6f4"/><circle cx="32" cy="32" r="29.5" fill="#111312"/>
+<g clip-path="url(#pdc)"><rect width="64" height="64" fill="#f5f6f4"/><rect x="6" y="0" width="6" height="40" fill="#111312"/><rect x="18" y="0" width="6" height="40" fill="#111312"/><rect x="30" y="0" width="6" height="40" fill="#111312"/><rect x="42" y="0" width="6" height="40" fill="#111312"/><rect x="54" y="0" width="6" height="40" fill="#111312"/>
+<path d="M0 42 Q8 37 16 42 T32 42 T48 42 T64 42 V64 H0Z" fill="#111312"/>
+<path d="M0 50 Q8 45 16 50 T32 50 T48 50 T64 50" stroke="#f5f6f4" stroke-width="2" fill="none"/></g>
+<path d="M44 30 L54 22 L54 38 Z" fill="#f5f6f4" stroke="#111312" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="30" cy="30" rx="14" ry="8" fill="#f5f6f4" stroke="#111312" stroke-width="2.5"/>
+<circle cx="21" cy="28" r="1.7" fill="#111312"/>
+<path d="M30 26h8M28 30h10M30 34h8" stroke="#111312" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="11" cy="30" r="5" fill="#f5f6f4" stroke="#111312" stroke-width="2"/><path d="M11 27.4l2.4 1.8-.9 2.8h-3l-.9-2.8z" fill="#111312"/>
+</svg><div class="brand">Gol <span>do</span> Peixe</div></div>
+    <p>Jogos, números e agenda do Santos. Site de torcedor, sem vínculo com o Santos FC. Atualizado em 04/12/2026.</p>
+  </div>
+</header>
+<nav class="nav" aria-label="Seções">
+  <div class="nav-in">
+    <a href="#proximo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximo jogo</a>
+    <a href="#ultimo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M17 10v4"/></svg>Último jogo</a>
+    <a href="#agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda</a>
+    <a href="#tabela"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>Brasileirão</a>
+    <a href="#numeros"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M5 20V11M11 20V4M17 20v-7"/></svg>Números</a>
+    <a href="#copinha"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Copinha</a>
+    <a href="#libertadores"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Libertadores</a>
+    <a href="#elenco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Elenco</a>
+  </div>
+</nav>
+
+<main class="wrap" style="padding-top:18px">
+
+<style>
+.next{background:var(--inv);color:var(--inv-ink);border:0}
+.next .tag{font-size:13px;font-weight:600;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+.next .match{font-family:var(--display);font-weight:900;font-size:44px;line-height:1;text-transform:uppercase;margin:8px 0 6px}
+.next .match small{font-size:24px;opacity:.55;padding:0 4px}
+.next .when{font-size:15px;opacity:.9}
+.count{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(128,128,128,.35)}
+.count b{font-family:var(--display);font-size:40px;line-height:1}
+</style>
+<section id="proximo">
+  <div class="card next">
+    <div class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximo jogo · Paulistão, 1ª rodada</div>
+    <div class="match">Santos <small>x</small> Guarani</div>
+    <div class="when">Domingo, 10/01/2027. Horário e estádio a definir pela FPF. A Vila Belmiro vai trocar o gramado, então o local pode mudar.</div>
+    <div class="count"><b class="num" id="dias">37</b><span>dias para a estreia</span></div>
+  </div>
+</section>
+
+<div class="tools"><button type="button" id="tg" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l5-5 5 5M7 16l5 5 5-5"/></svg><span>Expandir tudo</span></button></div>
+
+<style>
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 4px}
+.score .team{font-weight:700;font-size:17px}
+.score .pl{font-family:var(--display);font-weight:900;font-size:64px;line-height:1}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+.pill.v{color:var(--win)}.pill.e{color:var(--draw)}.pill.d{color:var(--loss)}
+.goals{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.goals b{display:inline-block;min-width:54px;color:var(--muted);font-weight:600}
+.stat{display:grid;grid-template-columns:34px 1fr 34px;gap:8px;align-items:center;font-size:14px}
+.stat .lbl{grid-column:1/-1;color:var(--muted);font-size:13px;margin-bottom:-4px}
+.bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--line)}
+.bar i{background:var(--ink)}.bar u{background:var(--muted);opacity:.45}
+.stats{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.stat .r{text-align:right}
+</style>
+<section id="ultimo">
+  <details open>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M17 10v4"/></svg><h2>Último jogo</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
+  <div class="card">
+    <div class="sub" style="margin:0">Brasileirão, 38ª rodada · 02/12/2026 · Vila Belmiro <span class="pill v">Vitória</span></div>
+    <div class="score">
+      <div class="team">Santos</div>
+      <div class="pl num">4 x 0</div>
+      <div class="team">Botafogo</div>
+    </div>
+    <ul class="goals">
+      <li><b>4' 1T</b> Everton Cebolinha</li>
+      <li><b>17' 1T</b> Everton Cebolinha</li>
+      <li><b>27' 1T</b> Everton Cebolinha</li>
+      <li><b>45' 2T</b> Rollheiser</li>
+    </ul>
+    <div class="stats">
+      <div class="stat"><span class="lbl">Finalizações</span><span class="num">16</span><span class="bar"><i style="width:42%"></i><u style="width:58%"></u></span><span class="num r">22</span></div>
+      <div class="stat"><span class="lbl">No gol</span><span class="num">11</span><span class="bar"><i style="width:73%"></i><u style="width:27%"></u></span><span class="num r">4</span></div>
+      <div class="stat"><span class="lbl">Posse de bola (%)</span><span class="num">47</span><span class="bar"><i style="width:47%"></i><u style="width:53%"></u></span><span class="num r">53</span></div>
+      <div class="stat"><span class="lbl">Escanteios</span><span class="num">4</span><span class="bar"><i style="width:31%"></i><u style="width:69%"></u></span><span class="num r">9</span></div>
+    </div>
+    <p class="sub">Público: 11.777. Árbitro: Rodrigo Jose Pereira de Lima (PE). Com a goleada, o Santos fechou em 7º e voltou à Libertadores; o Botafogo foi rebaixado. Fontes: <a href="https://www.gazetaesportiva.com/times/santos/santos-goleia-botafogo-libertadores-rebaixamento/">Gazeta Esportiva</a>, <a href="https://www.futebolinterior.com.br/santos-vence-botafogo-pelo-brasileirao/">Futebol Interior</a> e ESPN.</p>
+  </div>
+</div>
+  </details>
+</section>
+
+<style>
+.promo{border:2px solid var(--ink);display:flex;flex-direction:column;gap:8px}
+.promo .eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.promo h3{font-size:26px;text-transform:uppercase}
+.promo p{margin:0;font-size:15px}
+.ph{display:flex;align-items:center;gap:12px}.ph img{flex:none;border-radius:12px;object-fit:cover}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:13px 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);margin-top:4px}
+.btn.off{background:var(--line);color:var(--muted);cursor:not-allowed}
+.age{flex:none;border:1px solid currentColor;border-radius:6px;padding:0 6px}
+</style>
+<aside class="card promo" aria-label="Parceiro: Bolão Loteca">
+  <div class="eyebrow"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Parceiro do site</span><span class="age">18+</span></div>
+  <div class="ph"><img src="logos/bolao-loteca-192.png" alt="" width="56" height="56"><h3>Palpite nos 14 jogos da Loteca</h3></div>
+  <p>A Dona Zebra e a turma do Bolão Loteca comentam a rodada e mostram o palpite do bolão em cada jogo. Quando o Santos estiver na grade, o jogo aparece aqui.</p>
+  <a class="btn" href="https://bolaoloteca.com.br" rel="noopener">Ver a rodada no Bolão Loteca</a>
+</aside>
+
+<style>
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.list li:last-child{border-bottom:0;padding-bottom:0}.list li:first-child{padding-top:0}
+.list .d{font-family:var(--display);font-weight:700;font-size:22px;line-height:1}
+.list .m{font-weight:600}.list .c{display:block;color:var(--muted);font-size:13px;font-weight:400}
+</style>
+<section id="agenda">
+  <details open>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><h2>Agenda</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
+  <div class="card">
+    <ul class="list">
+      <li><span class="d num">10/01</span><span class="m">Santos x Guarani<span class="c">Paulistão, 1ª rodada</span></span></li>
+      <li><span class="d num">13/01</span><span class="m">Palmeiras x Santos<span class="c">Paulistão, 2ª rodada</span></span></li>
+      <li><span class="d num">17/01</span><span class="m">Santos x Juventus<span class="c">Paulistão, 3ª rodada</span></span></li>
+      <li><span class="d num">20/01</span><span class="m">Santos x São Paulo<span class="c">Paulistão, 4ª rodada</span></span></li>
+      <li><span class="d num">24/01</span><span class="m">Corinthians x Santos<span class="c">Paulistão, 5ª rodada · Neo Química Arena</span></span></li>
+      <li><span class="d num">31/01</span><span class="m">Bragantino x Santos<span class="c">Paulistão, 6ª rodada</span></span></li>
+      <li><span class="d num">06/02</span><span class="m">Santos x Portuguesa<span class="c">Paulistão, 7ª rodada</span></span></li>
+      <li><span class="d num">14/02</span><span class="m">Mirassol x Santos<span class="c">Paulistão, 8ª rodada · os 8 primeiros vão às quartas</span></span></li>
+      <li><span class="d num">17/02</span><span class="m">Adversário a definir<span class="c">Libertadores, 2ª fase preliminar, ida (data provável)</span></span></li>
+      <li><span class="d num">24/02</span><span class="m">Adversário a definir<span class="c">Libertadores, 2ª fase preliminar, volta (data provável)</span></span></li>
+    </ul>
+    <p class="sub">Horários ainda não divulgados pela FPF. A Copinha começa antes, em 02/01, com o sub-20.</p>
+  </div>
+</div>
+  </details>
+</section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:0 6px 8px;font-weight:600}
+.tbl td{padding:7px 6px;border-top:1px solid var(--line)}
+.tbl td:first-child,.tbl th:first-child{width:34px;text-align:right;color:var(--muted)}
+.tbl td:nth-child(3),.tbl th:nth-child(3){text-align:right;font-weight:700}
+.tbl tr.me td{background:var(--inv);color:var(--inv-ink);font-weight:700;border-top-color:var(--inv)}
+.tbl tr.me td:first-child{color:var(--inv-ink)}
+.zone{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.z-l{background:var(--win)}.z-p{background:var(--accent)}.z-s{background:var(--draw)}.z-r{background:var(--loss)}.z-n{background:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+<section id="tabela">
+  <details>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><h2>Brasileirão 2026, classificação final</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
+  <div class="card">
+    <table class="tbl num">
+      <thead><tr><th>#</th><th>Clube</th><th>Pts</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><i class="zone z-l"></i>Flamengo, campeão</td><td>82</td></tr>
+        <tr><td>2</td><td><i class="zone z-l"></i>Palmeiras</td><td>75</td></tr>
+        <tr><td>3</td><td><i class="zone z-l"></i>Cruzeiro</td><td>72</td></tr>
+        <tr><td>4</td><td><i class="zone z-l"></i>Fluminense</td><td>63</td></tr>
+        <tr><td>5</td><td><i class="zone z-l"></i>Bahia</td><td>60</td></tr>
+        <tr><td>6</td><td><i class="zone z-p"></i>Athletico-PR</td><td>58</td></tr>
+        <tr class="me"><td>7</td><td><i class="zone z-p"></i>Santos</td><td>56</td></tr>
+        <tr><td>8</td><td><i class="zone z-s"></i>Bragantino</td><td>53</td></tr>
+        <tr><td>9</td><td><i class="zone z-s"></i>Vasco</td><td>53</td></tr>
+        <tr><td>10</td><td><i class="zone z-s"></i>Atlético-MG</td><td>52</td></tr>
+        <tr><td>11</td><td><i class="zone z-s"></i>São Paulo</td><td>49</td></tr>
+        <tr><td>12</td><td><i class="zone z-s"></i>Corinthians</td><td>47</td></tr>
+        <tr><td>13</td><td><i class="zone z-s"></i>Coritiba</td><td>47</td></tr>
+        <tr><td>14</td><td><i class="zone z-n"></i>Vitória</td><td>44</td></tr>
+        <tr><td>15</td><td><i class="zone z-n"></i>Mirassol</td><td>44</td></tr>
+        <tr><td>16</td><td><i class="zone z-l"></i>Grêmio</td><td>44</td></tr>
+        <tr><td>17</td><td><i class="zone z-r"></i>Botafogo</td><td>43</td></tr>
+        <tr><td>18</td><td><i class="zone z-r"></i>Internacional</td><td>41</td></tr>
+        <tr><td>19</td><td><i class="zone z-r"></i>Remo</td><td>32</td></tr>
+        <tr><td>20</td><td><i class="zone z-r"></i>Chapecoense</td><td>25</td></tr>
+      </tbody>
+    </table>
+    <div class="legend">
+      <span><i class="zone z-l"></i>Libertadores, fase de grupos</span>
+      <span><i class="zone z-p"></i>Pré-Libertadores</span>
+      <span><i class="zone z-s"></i>Sul-Americana</span>
+      <span><i class="zone z-r"></i>Rebaixado</span>
+    </div>
+    <p class="sub">Campanha do Santos: 15 vitórias, 11 empates e 12 derrotas. O Grêmio entra na Libertadores como finalista da Copa do Brasil. Fontes: <a href="https://dol.com.br/esporte/esporte-brasil/970071/brasileirao-2026-veja-como-ficou-a-classificacao-apos-a-ultima-rodada">DOL</a> e <a href="https://hojecidades.com.br/brasileirao-2026-classificacao-final-resultados-rebaixados/">Hoje Cidades</a>.</p>
+  </div>
+</div>
+  </details>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.kpi b{display:block;font-family:var(--display);font-weight:900;font-size:36px;line-height:1}
+.kpi span{font-size:12px;color:var(--muted)}
+.form{display:flex;gap:6px;margin-top:2px}
+.form i{font-style:normal;font-weight:700;font-size:13px;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:#fff}
+.form .v{background:var(--win)}.form .e{background:var(--draw)}.form .d{background:var(--loss)}
+:root[data-theme="dark"] .form i{color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .form i{color:#111}}
+.rank{display:flex;flex-direction:column;gap:9px}
+.rank div{display:grid;grid-template-columns:120px 1fr 24px;gap:8px;align-items:center;font-size:15px}
+.rank .b{height:10px;border-radius:999px;background:var(--ink)}
+.rank .n{text-align:right;font-weight:700}
+</style>
+<section id="numeros">
+  <details>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M5 20V11M11 20V4M17 20v-7"/></svg><h2>Números desde agosto</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
+  <p class="sub" style="margin:0">22 jogos acompanhados com ficha completa, de 16/08 a 02/12/2026, em todas as competições.</p>
+  <div class="kpis num">
+    <div class="kpi"><b>11</b><span>vitórias</span></div>
+    <div class="kpi"><b>6</b><span>empates</span></div>
+    <div class="kpi"><b>5</b><span>derrotas</span></div>
+    <div class="kpi"><b>33</b><span>gols marcados</span></div>
+    <div class="kpi"><b>25</b><span>gols sofridos</span></div>
+    <div class="kpi"><b>59%</b><span>aproveitamento</span></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:20px;text-transform:uppercase;margin-bottom:10px">Últimos 5 jogos</h3>
+    <div class="form" aria-label="Do mais recente ao mais antigo: vitória, vitória, derrota, vitória, derrota"><i class="v">V</i><i class="v">V</i><i class="d">D</i><i class="v">V</i><i class="d">D</i></div>
+    <p class="sub">Do mais recente ao mais antigo: 4x0 Botafogo, 3x2 Vitória, 0x2 Grêmio, 1x0 Coritiba, 1x2 Bragantino.</p>
+  </div>
+  <div class="card">
+    <h3 style="font-size:20px;text-transform:uppercase;margin-bottom:12px">Artilheiros do período</h3>
+    <div class="rank num">
+      <div><span>Gabigol</span><span><span class="b" style="display:block;width:100%"></span></span><span class="n">10</span></div>
+      <div><span>Neymar</span><span><span class="b" style="display:block;width:40%"></span></span><span class="n">4</span></div>
+      <div><span>Cebolinha</span><span><span class="b" style="display:block;width:30%"></span></span><span class="n">3</span></div>
+      <div><span>Oliva</span><span><span class="b" style="display:block;width:30%"></span></span><span class="n">3</span></div>
+      <div><span>Willian Arão</span><span><span class="b" style="display:block;width:30%"></span></span><span class="n">3</span></div>
+    </div>
+    <p class="sub">Neymar lidera as assistências do período, com 3.</p>
+  </div>
+</div>
+  </details>
+</section>
+
+<section id="copinha">
+  <details>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h2>Copinha 2027</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
+  <div class="card">
+    <p style="margin:0"><strong>Santos no Grupo 18, em Araras</strong>, contra União São João (SP), Olímpica de Itabaiana (SE) e Porto Vitória (ES).</p>
+    <ul class="list" style="margin-top:12px">
+      <li><span class="d num">02/01</span><span class="m">Começa a competição<span class="c">128 clubes, 32 grupos, turno único</span></span></li>
+      <li><span class="d num">25/01</span><span class="m">Final<span class="c">Mata-mata em jogo único; passam os dois primeiros de cada grupo</span></span></li>
+    </ul>
+    <p class="sub">Datas e horários dos três jogos do Santos ainda não saíram. Fonte: FPF, via <a href="https://www.gazetaesportiva.com/campeonatos/copa-sao-paulo/copinha-2027-veja-os-grupos-de-corinthians-palmeiras-sao-paulo-e-santos/">Gazeta Esportiva</a>.</p>
+  </div>
+</div>
+  </details>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+</style>
+<section id="libertadores">
+  <details>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><h2>Pré-Libertadores 2027</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
+  <div class="card">
+    <p style="margin:0">O Santos volta à Libertadores depois de seis anos, pela fase preliminar. Só 4 dos 19 times das preliminares chegam à fase de grupos.</p>
+    <ul class="list" style="margin-top:12px">
+      <li><span class="d num">14/12</span><span class="m">Sorteio dos confrontos<span class="c">Data prevista, ainda sem confirmação da Conmebol</span></span></li>
+      <li><span class="d num">17/02</span><span class="m">2ª fase, jogos de ida e volta<span class="c">17 e 24/02, onde o Santos deve entrar</span></span></li>
+      <li><span class="d num">03/03</span><span class="m">3ª fase, jogos de ida e volta<span class="c">3 e 10/03, vale a vaga nos grupos</span></span></li>
+    </ul>
+    <p class="sub" style="margin-top:12px">Já confirmados nas preliminares:</p>
+    <div class="chips"><span>Athletico-PR</span><span>Coquimbo Unido</span><span>Universidad Católica</span><span>Libertad</span><span>Recoleta</span><span>Melgar</span><span>Deportivo La Guaira</span><span>City Torque</span></div>
+    <p class="sub">Fontes: <a href="https://www.365scores.com/pt-br/news/magazine/brasileiros-libertadores-2027/">365Scores</a> e <a href="https://abcdjornal.com.br/esporte/noticia/2026/12/03/libertadores-2027-tem-8-vagas-para-times-brasileiros-confira-os-classificados/">ABCD Jornal</a>.</p>
+  </div>
+</div>
+  </details>
+</section>
+
+<section id="elenco">
+  <details>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><h2>Elenco: contratos no fim</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
+  <div class="card">
+    <p style="margin:0">Seis titulares da goleada têm vínculo vencendo em dezembro. Quase tudo depende da eleição do clube, em <strong>12/12</strong>.</p>
+    <ul class="list" style="margin-top:12px">
+      <li><span class="d num">15/12</span><span class="m">Coutinho<span class="c">Clube quer renovar</span></span></li>
+      <li><span class="d num">31/12</span><span class="m">Neymar<span class="c">Tendência de renovar, negociação só depois da eleição</span></span></li>
+      <li><span class="d num">31/12</span><span class="m">Gabigol<span class="c">Emprestado pelo Cruzeiro, sem opção de compra fixada</span></span></li>
+      <li><span class="d num">31/12</span><span class="m">Cebolinha, Arthur e Willian Arão<span class="c">Em aberto; Arão tem gatilho de renovação</span></span></li>
+      <li><span class="d">Saem</span><span class="m">Gabriel Menino e Lima<span class="c">Voltam para Atlético-MG e Fluminense</span></span></li>
+    </ul>
+    <p class="sub">Fontes: <a href="https://sports.sbt.com.br/noticia/santos/veja-a-situacao-contratual-de-astros-do-santos-1">SBT Sports</a> e <a href="https://www.mixvale.com.br/2026/11/27/santos-inicia-planejamento-para-2027-e-define-as-primeiras-duas-saidas-do-elenco-veja-nomes/">Mix Vale</a>.</p>
+  </div>
+</div>
+  </details>
+</section>
+
+<aside class="card promo" aria-label="Indicação: Torcedor Premiado">
+  <div class="eyebrow"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Link de indicação</span><span class="age">18+</span></div>
+  <div class="ph"><img src="logos/torcedor-premiado.jpg" alt="" width="56" height="56"><h3>Torcedor Premiado</h3></div>
+  <p>Clube de sorteios por assinatura, de outra empresa. Se você assinar por este link, o site ganha uma comissão.</p>
+  <a class="btn" href="https://torcedorpremiado.com.br/i/ZMM72ERQ" rel="sponsored noopener">Conhecer o Torcedor Premiado</a>
+</aside>
+
+<style>
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.foot p{margin:0}
+</style>
+<footer class="foot">
+  <p><strong>Gol do Peixe</strong> é um site independente, feito por torcedor. Não tem vínculo com o Santos Futebol Clube e não usa o escudo nem marcas oficiais.</p>
+  <p>Todo dado tem fonte. O que não tem fonte fica em branco. As notícias são resumos próprios, com link para a matéria original.</p>
+  <p>Os cards de parceiro e de indicação são publicidade, para maiores de 18 anos.</p>
+  <p>Versão 0.1 "Apito Inicial" · 04/12/2026</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  var alvo=new Date(2027,0,10), hoje=new Date(); hoje.setHours(0,0,0,0);
+  var d=Math.round((alvo-hoje)/86400000), el=document.getElementById('dias');
+  if(el&&d>=0){el.textContent=d; el.nextElementSibling.textContent=d===0?'é hoje':d===1?'dia para a estreia':'dias para a estreia';}
+})();
+
+(function(){
+  var ds=[].slice.call(document.querySelectorAll('section>details')), b=document.getElementById('tg'), K='peixe-secoes';
+  try{var sv=JSON.parse(localStorage.getItem(K)||'null'); if(sv) ds.forEach(function(d){var id=d.parentNode.id; if(id in sv) d.open=sv[id];});}catch(e){}
+  function sync(){var all=ds.every(function(d){return d.open}); b.lastElementChild.textContent=all?'Ocultar tudo':'Expandir tudo'; b.setAttribute('aria-pressed',all);
+    try{var o={}; ds.forEach(function(d){o[d.parentNode.id]=d.open}); localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+  ds.forEach(function(d){d.addEventListener('toggle',sync)});
+  b.addEventListener('click',function(){var all=ds.every(function(d){return d.open}); ds.forEach(function(d){d.open=!all}); sync();});
+  function go(){var s=document.getElementById(location.hash.slice(1)); var d=s&&s.querySelector('details'); if(d){d.open=true; s.scrollIntoView();}}
+  window.addEventListener('hashchange',go);
+  [].forEach.call(document.querySelectorAll('.nav a'),function(a){a.addEventListener('click',function(){var s=document.getElementById(a.getAttribute('href').slice(1)); var d=s&&s.querySelector('details'); if(d) d.open=true;});});
+  go(); sync();
+})();
+</script>
+</body>
+</html>
