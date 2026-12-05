@@ -124,10 +124,10 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <a href="#proximo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximo jogo</a>
     <a href="#ultimo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M17 10v4"/></svg>Último jogo</a>
     <a href="#agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda</a>
-    <a href="#tabela"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>Brasileirão</a>
     <a href="#copinha"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Copinha</a>
     <a href="#libertadores"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Libertadores</a>
     <a href="#elenco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Elenco</a>
+    <a href="#balanco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Balanço 2026</a>
   </div>
 </nav>
 
@@ -435,59 +435,8 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   </details>
 </section>
 
-<style>
-.tbl{width:100%;border-collapse:collapse;font-size:15px}
-.tbl th{text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:0 6px 8px;font-weight:600}
-.tbl td{padding:7px 6px;border-top:1px solid var(--line)}
-.tbl td:first-child,.tbl th:first-child{width:34px;text-align:right;color:var(--muted)}
-.tbl td:nth-child(3),.tbl th:nth-child(3){text-align:right;font-weight:700}
-.tbl tr.me td{background:var(--inv);color:var(--inv-ink);font-weight:700;border-top-color:var(--inv)}
-.tbl tr.me td:first-child{color:var(--inv-ink)}
-.zone{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
-.z-l{background:var(--win)}.z-p{background:var(--accent)}.z-s{background:#4a7bd0}.z-r{background:var(--loss)}.z-n{background:var(--line)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:10px}
-</style>
-<section id="tabela">
-  <details>
-  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><h2>Brasileirão 2026</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-  <div class="body">
-  <div class="card">
-    <table class="tbl num">
-      <thead><tr><th>#</th><th>Clube</th><th>Pts</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td><i class="zone z-l"></i>Flamengo, campeão</td><td>82</td></tr>
-        <tr><td>2</td><td><i class="zone z-l"></i>Palmeiras</td><td>75</td></tr>
-        <tr><td>3</td><td><i class="zone z-l"></i>Cruzeiro</td><td>72</td></tr>
-        <tr><td>4</td><td><i class="zone z-l"></i>Fluminense</td><td>63</td></tr>
-        <tr><td>5</td><td><i class="zone z-l"></i>Bahia</td><td>60</td></tr>
-        <tr><td>6</td><td><i class="zone z-p"></i>Athletico-PR</td><td>58</td></tr>
-        <tr class="me"><td>7</td><td><i class="zone z-p"></i>Santos</td><td>56</td></tr>
-        <tr><td>8</td><td><i class="zone z-s"></i>Bragantino</td><td>53</td></tr>
-        <tr><td>9</td><td><i class="zone z-s"></i>Vasco</td><td>53</td></tr>
-        <tr><td>10</td><td><i class="zone z-s"></i>Atlético-MG</td><td>52</td></tr>
-        <tr><td>11</td><td><i class="zone z-s"></i>São Paulo</td><td>49</td></tr>
-        <tr><td>12</td><td><i class="zone z-s"></i>Corinthians</td><td>47</td></tr>
-        <tr><td>13</td><td><i class="zone z-s"></i>Coritiba</td><td>47</td></tr>
-        <tr><td>14</td><td><i class="zone z-n"></i>Vitória</td><td>44</td></tr>
-        <tr><td>15</td><td><i class="zone z-n"></i>Mirassol</td><td>44</td></tr>
-        <tr><td>16</td><td><i class="zone z-l"></i>Grêmio</td><td>44</td></tr>
-        <tr><td>17</td><td><i class="zone z-r"></i>Botafogo</td><td>43</td></tr>
-        <tr><td>18</td><td><i class="zone z-r"></i>Internacional</td><td>41</td></tr>
-        <tr><td>19</td><td><i class="zone z-r"></i>Remo</td><td>32</td></tr>
-        <tr><td>20</td><td><i class="zone z-r"></i>Chapecoense</td><td>25</td></tr>
-      </tbody>
-    </table>
-    <div class="legend">
-      <span><i class="zone z-l"></i>Libertadores, fase de grupos</span>
-      <span><i class="zone z-p"></i>Pré-Libertadores</span>
-      <span><i class="zone z-s"></i>Sul-Americana</span>
-      <span><i class="zone z-r"></i>Rebaixado</span>
-    </div>
-    <p class="sub">Campanha do Santos: 15 vitórias, 11 empates e 12 derrotas. O Grêmio entra na Libertadores como finalista da Copa do Brasil. Fontes: <a href="https://dol.com.br/esporte/esporte-brasil/970071/brasileirao-2026-veja-como-ficou-a-classificacao-apos-a-ultima-rodada">DOL</a> e <a href="https://hojecidades.com.br/brasileirao-2026-classificacao-final-resultados-rebaixados/">Hoje Cidades</a>.</p>
-  </div>
-</div>
-  </details>
-</section>
+
+
 
 <section id="copinha">
   <details>
@@ -605,7 +554,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <p><strong>Gol do Peixe</strong> é um site independente, feito por torcedor. Não tem vínculo com o Santos Futebol Clube e não usa o escudo nem marcas oficiais.</p>
   <p>Todo dado tem fonte. O que não tem fonte fica em branco. As notícias são resumos próprios, com link para a matéria original.</p>
   <p>Os cards de parceiro e de indicação são publicidade, para maiores de 18 anos.</p>
-  <p>Site de torcedor, sem vínculo com o Santos FC. <!-- AUTO:DATA:INICIO -->Atualizado em 04/12/2026 às 20h40<!-- AUTO:DATA:FIM --></p>
+  <p><!-- AUTO:DATA:INICIO -->Atualizado em 04/12/2026 às 20h40<!-- AUTO:DATA:FIM --></p>
   <p>Versão 1.0 "Gol Mil" · 04/12/2026</p>
 </footer>
 
