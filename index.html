@@ -97,6 +97,13 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .tema svg{width:16px;height:16px;fill:none;stroke:#f5c400;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tema .lua{fill:#f5c400;stroke:none}
 .tema:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.news-quando{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.news{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.news li{background:var(--card);border:1px solid var(--line);border-left:5px solid #f5c400;border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:3px}
+.news .nt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.news strong{font-size:16px;line-height:1.25}
+.news p{margin:0;font-size:14px;line-height:1.4;color:var(--ink);opacity:.88}
+.news a{font-size:12px;color:var(--muted);margin-top:2px}
 .toprow2{display:flex;align-items:center;gap:10px;margin-top:12px}
 .toprow2 p{flex:1;margin:0!important}
 .espaco{display:block;margin-top:4px;opacity:.8}
@@ -133,7 +140,8 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </header>
 <nav class="nav" aria-label="Seções">
   <div class="nav-in">
-    <a href="#resumo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Resumo</a>
+    <a href="#noticias"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>Notícias</a>
+    <a href="#resumo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Temporada</a>
     <a href="#contagem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Contagem</a>
     <a href="#proximo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximo jogo</a>
     <a href="#ultimo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M17 10v4"/></svg>Último jogo</a>
@@ -220,9 +228,28 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <button type="button" class="narra" id="narra" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg><span>Ouvir o gol mil</span></button>
 </figure>
 
-<section id="resumo" aria-label="Resumo do Santos">
+<section id="noticias" aria-label="Resumo de notícias">
   <details open>
-  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><h2>Resumo do Santos</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg><h2>Resumo de notícias</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
+  <div class="news-quando">Atualizado em <!-- AUTO:NOTQUANDO:INICIO -->05/12/2026 · 00h25<!-- AUTO:NOTQUANDO:FIM --></div>
+<!-- AUTO:NOTICIAS:INICIO -->
+  <ol class="news">
+    <li><span class="nt">03/12 · Neymar</span><strong>Pai garante que o camisa 10 fica</strong><p>Neymar Pai disse que não há chance de saída e que a renovação vai ser conversada com o diretor Alexandre Mattos. O próprio Neymar repetiu que quer ficar.</p><a href="https://www.gazetaesportiva.com/todas-as-noticias/neymar-pai-descarta-saida-do-filho-do-santos-zero-chance-de-nao-ficar/">Gazeta Esportiva</a></li>
+    <li><span class="nt">03/12 · Gabigol</span><strong>Artilheiro encaminhado para 2027</strong><p>Pedrinho, dono da SAF do Cruzeiro, clube que tem o passe do atacante, disse que Gabigol deve continuar no Santos e que o acordo está perto. Neymar também pediu a permanência dele.</p><a href="https://www.gazetaesportiva.com/times/santos/pedrinho-diz-que-gabigol-deve-ficar-no-santos-e-indica-acordo-proximo-com-o-atacante/">Gazeta Esportiva</a></li>
+    <li><span class="nt">Mercado</span><strong>De olho no Botafogo rebaixado</strong><p>O Santos tem interesse no lateral Alex Telles e no zagueiro Danilo para reforçar o time na Libertadores.</p><a href="https://portalsantista.com/santos-interesse-alex-telles-danilo-botafogo/">Portal Santista</a></li>
+    <li><span class="nt">03/12 · Comando</span><strong>César Sampaio quer Cuca em 2027</strong><p>O dirigente defendeu a continuidade do técnico e contou bastidores da arrancada que levou o time de volta à Libertadores.</p><a href="https://www.gazetaesportiva.com/times/santos/cesar-sampaio-permanencia-cuca-santos-bastidores/">Gazeta Esportiva</a></li>
+    <li><span class="nt">12/12 · Eleição</span><strong>Quatro na disputa pela presidência</strong><p>Marcelo Teixeira tenta a reeleição contra José Renato Quaresma, Maurício Maruca e Ivan Luduvice. Dá para votar na Vila ou pela internet.</p><a href="https://tribunadejundiai.com.br/mais/esportes/neymar-adia-decisao-mas-sinaliza-desejo-de-ficar-no-santos/">Tribuna de Jundiaí</a></li>
+    <li><span class="nt">04/12 · Clube</span><strong>Coleção nova com marca coreana</strong><p>O Santos lançou uma linha de roupas streetwear em parceria com uma marca da Coreia do Sul.</p><a href="https://www.gazetaesportiva.com/times/santos/santos-lanca-colecao-over-the-pitch-streetwear/">Gazeta Esportiva</a></li>
+  </ol>
+<!-- AUTO:NOTICIAS:FIM -->
+  </div>
+  </details>
+</section>
+
+<section id="resumo" aria-label="Resumo da temporada">
+  <details>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><h2>Resumo da temporada</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <div class="body">
   <div class="card resumo">
     <div class="quando"><!-- AUTO:QUANDO:INICIO -->04/12/2026 · 20h40<!-- AUTO:QUANDO:FIM --></div>
@@ -579,7 +606,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </footer>
 
 
-<a class="desce" id="desce" href="#contagem" aria-label="Rolar para ver mais">
+<a class="desce" id="desce" href="#noticias" aria-label="Rolar para ver mais">
   <svg class="bola-d" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f5f6f4" stroke="#0b0c0b" stroke-width="1.400"/><path d="M12 7.200l3.800 2.800-1.450 4.450h-4.700L8.200 10z" fill="#0b0c0b"/><path d="M12 7.200V2.400M15.800 10l4.300-1.600M14.350 14.450l2.600 3.900M9.650 14.450l-2.600 3.900M8.200 10L3.900 8.400" stroke="#0b0c0b" stroke-width="1.200" fill="none"/></svg>
   <span>Desce que tem mais</span>
   <svg class="setas" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6 6-6M6 12l6 6 6-6"/></svg>
@@ -713,7 +740,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   var d=document.getElementById('desce'); if(!d) return;
   function ver(){ var y=window.scrollY||document.documentElement.scrollTop; d.classList.toggle('some', y>120); }
   window.addEventListener('scroll',ver,{passive:true}); ver();
-  d.addEventListener('click',function(e){e.preventDefault(); var t=document.getElementById('contagem'); if(t) t.scrollIntoView({behavior:'smooth'}); d.classList.add('some');});
+  d.addEventListener('click',function(e){e.preventDefault(); var t=document.getElementById('noticias'); if(t) t.scrollIntoView({behavior:'smooth'}); d.classList.add('some');});
 })();
 
 (function(){
