@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gol do Peixe</title>
 <meta name="description" content="Jogos, resultados, agenda e notícias do Santos com fonte, direto no celular. Site de torcedor, feito para os amigos santistas.">
-<meta name="theme-color" content="#111312">
+<meta name="theme-color" content="#0b0c0b">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,6 +21,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face{font-family:"Bowlby One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bowlby-one-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Archivo";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/archivo-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Archivo";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/archivo-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Archivo";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/archivo-latin-600-normal.woff2) format("woff2")}
@@ -28,9 +29,9 @@
 @font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/big-shoulders-display-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
 /* Plano: alvinegro de placar. Coluna única de celular (máx. 560px), blocos empilhados, números grandes em fonte de placar. */
-:root{--bg:#f3f4f2;--card:#ffffff;--ink:#111312;--muted:#5d6462;--line:#dcdfdc;--accent:#0a6f6a;--accent-ink:#ffffff;--win:#1c7c3c;--draw:#8a6d00;--loss:#b3261e;--inv:#111312;--inv-ink:#f5f6f4;--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c0e0d;--card:#171a19;--ink:#f1f3f1;--muted:#9aa3a0;--line:#2a2f2d;--accent:#3fc4bc;--accent-ink:#06211f;--win:#5fd08a;--draw:#e0c050;--loss:#ff8a80;--inv:#f1f3f1;--inv-ink:#111312}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0c0e0d;--card:#171a19;--ink:#f1f3f1;--muted:#9aa3a0;--line:#2a2f2d;--accent:#3fc4bc;--accent-ink:#06211f;--win:#5fd08a;--draw:#e0c050;--loss:#ff8a80;--inv:#f1f3f1;--inv-ink:#111312}
+:root{--bg:#f3f4f2;--card:#ffffff;--ink:#111312;--muted:#5d6462;--line:#dcdfdc;--accent:#946f00;--accent-ink:#ffffff;--win:#1c7c3c;--draw:#8a6d00;--loss:#b3261e;--inv:#111312;--inv-ink:#f5f6f4;--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c0e0d;--card:#171a19;--ink:#f1f3f1;--muted:#9aa3a0;--line:#2a2f2d;--accent:#f5c400;--accent-ink:#111312;--win:#5fd08a;--draw:#e0c050;--loss:#ff8a80;--inv:#f1f3f1;--inv-ink:#111312}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c0e0d;--card:#171a19;--ink:#f1f3f1;--muted:#9aa3a0;--line:#2a2f2d;--accent:#f5c400;--accent-ink:#111312;--win:#5fd08a;--draw:#e0c050;--loss:#ff8a80;--inv:#f1f3f1;--inv-ink:#111312}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 40px;display:flex;flex-direction:column;gap:18px}
@@ -73,6 +74,15 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .brandrow{display:flex;align-items:center;gap:12px}
 .mark{width:72px;height:72px;flex:none}
 .next{background-image:repeating-linear-gradient(90deg,rgba(128,128,128,.10) 0 22px,transparent 22px 44px)}
+.top{background:#0b0c0b;color:#f5f6f4;padding:34px 16px 16px;border-bottom:4px solid #f5c400}
+.top::before{background:repeating-linear-gradient(90deg,#f5f6f4 0 22px,#0b0c0b 22px 44px);border-bottom:2px solid #f5f6f4}
+.brandrow{gap:14px}
+.mark{width:104px;height:104px}
+.brand{font-family:"Bowlby One",var(--display);font-weight:400;font-size:clamp(34px,10.5vw,46px);line-height:.98;letter-spacing:.01em}
+.brand span{opacity:1;color:#f5c400}
+.brand b{display:block;font-weight:400}
+.top p{opacity:.85;margin-top:12px}
+.nav a svg{color:var(--accent)}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav-in{max-width:560px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
 .nav-in::-webkit-scrollbar{display:none}
@@ -80,17 +90,21 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <header class="top">
   <div class="top-in">
-    <div class="brandrow"><svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Logo Gol do Peixe: peixe com bola sobre listras alvinegras e onda">
-<defs><clipPath id="pdc"><circle cx="32" cy="32" r="28"/></clipPath></defs>
-<circle cx="32" cy="32" r="31.5" fill="#f5f6f4"/><circle cx="32" cy="32" r="29.5" fill="#111312"/>
-<g clip-path="url(#pdc)"><rect width="64" height="64" fill="#f5f6f4"/><rect x="6" y="0" width="6" height="40" fill="#111312"/><rect x="18" y="0" width="6" height="40" fill="#111312"/><rect x="30" y="0" width="6" height="40" fill="#111312"/><rect x="42" y="0" width="6" height="40" fill="#111312"/><rect x="54" y="0" width="6" height="40" fill="#111312"/>
-<path d="M0 42 Q8 37 16 42 T32 42 T48 42 T64 42 V64 H0Z" fill="#111312"/>
-<path d="M0 50 Q8 45 16 50 T32 50 T48 50 T64 50" stroke="#f5f6f4" stroke-width="2" fill="none"/></g>
-<path d="M44 30 L54 22 L54 38 Z" fill="#f5f6f4" stroke="#111312" stroke-width="2.5" stroke-linejoin="round"/>
-<ellipse cx="30" cy="30" rx="14" ry="8" fill="#f5f6f4" stroke="#111312" stroke-width="2.5"/>
-<circle cx="21" cy="28" r="1.7" fill="#111312"/>
-<path d="M30 26h8M28 30h10M30 34h8" stroke="#111312" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="11" cy="30" r="5" fill="#f5f6f4" stroke="#111312" stroke-width="2"/><path d="M11 27.4l2.4 1.8-.9 2.8h-3l-.9-2.8z" fill="#111312"/>
-</svg><div class="brand">Gol <span>do</span> Peixe</div></div>
+    <div class="brandrow"><svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Logo Gol do Peixe: peixe com bola dourada sobre listras alvinegras e onda">
+<defs><clipPath id="pdc"><circle cx="32" cy="32" r="26.5"/></clipPath></defs>
+<circle cx="32" cy="32" r="32" fill="#f5c400"/><circle cx="32" cy="32" r="29.6" fill="#0b0c0b"/>
+<g clip-path="url(#pdc)"><rect width="64" height="64" fill="#f5f6f4"/><rect x="8" y="0" width="6" height="42" fill="#0b0c0b"/><rect x="20" y="0" width="6" height="42" fill="#0b0c0b"/><rect x="32" y="0" width="6" height="42" fill="#0b0c0b"/><rect x="44" y="0" width="6" height="42" fill="#0b0c0b"/><rect x="56" y="0" width="6" height="42" fill="#0b0c0b"/>
+<path d="M0 43 Q8 38 16 43 T32 43 T48 43 T64 43 V64 H0Z" fill="#0b0c0b"/>
+<path d="M0 50.500 Q8 45.500 16 50.500 T32 50.500 T48 50.500 T64 50.500" stroke="#f5c400" stroke-width="2.200" fill="none"/></g>
+<path d="M45 29 L57 19.500 L55 29 L57 38.500 Z" fill="#f5f6f4" stroke="#0b0c0b" stroke-width="2.600" stroke-linejoin="round"/>
+<path d="M30 20.500 L37 14 L39 22 Z" fill="#f5f6f4" stroke="#0b0c0b" stroke-width="2.400" stroke-linejoin="round"/>
+<ellipse cx="31" cy="29" rx="16" ry="9.500" fill="#f5f6f4" stroke="#0b0c0b" stroke-width="2.600"/>
+<path d="M26 22.500 Q23 29 26 35.500" stroke="#0b0c0b" stroke-width="1.800" fill="none" stroke-linecap="round"/>
+<circle cx="20.500" cy="26.500" r="1.900" fill="#0b0c0b"/>
+<path d="M31 26h9M30 30h11M32 34h8" stroke="#0b0c0b" stroke-width="1.500" stroke-linecap="round" opacity=".5"/>
+<circle cx="9.500" cy="29.500" r="6" fill="#f5c400" stroke="#0b0c0b" stroke-width="2.200"/>
+<path d="M9.500 26.300l3 2.200-1.150 3.500h-3.700L6.500 28.500z" fill="#0b0c0b"/>
+</svg><div class="brand">Gol <span>do</span><b>Peixe</b></div></div>
     <p>Jogos, números e agenda do Santos. Site de torcedor, sem vínculo com o Santos FC. <!-- AUTO:DATA:INICIO -->Atualizado em 04/12/2026 às 20h40<!-- AUTO:DATA:FIM --></p>
   </div>
 </header>
@@ -314,7 +328,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .tbl tr.me td{background:var(--inv);color:var(--inv-ink);font-weight:700;border-top-color:var(--inv)}
 .tbl tr.me td:first-child{color:var(--inv-ink)}
 .zone{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
-.z-l{background:var(--win)}.z-p{background:var(--accent)}.z-s{background:var(--draw)}.z-r{background:var(--loss)}.z-n{background:var(--line)}
+.z-l{background:var(--win)}.z-p{background:var(--accent)}.z-s{background:#4a7bd0}.z-r{background:var(--loss)}.z-n{background:var(--line)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:10px}
 </style>
 <section id="tabela">
@@ -455,7 +469,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <p><strong>Gol do Peixe</strong> é um site independente, feito por torcedor. Não tem vínculo com o Santos Futebol Clube e não usa o escudo nem marcas oficiais.</p>
   <p>Todo dado tem fonte. O que não tem fonte fica em branco. As notícias são resumos próprios, com link para a matéria original.</p>
   <p>Os cards de parceiro e de indicação são publicidade, para maiores de 18 anos.</p>
-  <p>Versão 0.2 "Primeiro Tempo" · 04/12/2026</p>
+  <p>Versão 0.3 "Camisa Dourada" · 04/12/2026</p>
 </footer>
 
 </main>
