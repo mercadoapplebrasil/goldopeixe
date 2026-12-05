@@ -118,6 +118,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <nav class="nav" aria-label="Seções">
   <div class="nav-in">
     <a href="#resumo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Resumo</a>
+    <a href="#contagem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Contagem</a>
     <a href="#proximo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximo jogo</a>
     <a href="#ultimo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M17 10v4"/></svg>Último jogo</a>
     <a href="#agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda</a>
@@ -131,7 +132,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <main class="wrap" style="padding-top:18px">
 
 <style>
-.resumo{border-left:5px solid var(--ink);display:flex;flex-direction:column;gap:10px}
+.resumo{border-left:5px solid #f5c400;display:flex;flex-direction:column;gap:10px}
 .resumo .quando{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:-2px}
 .resumo ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .resumo li{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:15px;line-height:1.4}
@@ -159,11 +160,37 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </section>
 
 <style>
+.contagem h2{font-size:24px;display:flex;align-items:center;gap:8px}
+.contagem h2 svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cts{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}.cts::-webkit-scrollbar{display:none}
+.ct{flex:none;width:132px;scroll-snap-align:start;background:#0b0c0b;color:#f5f6f4;border-radius:14px;border-top:4px solid #f5c400;padding:12px 12px 10px;display:flex;flex-direction:column;gap:2px}
+.ct b{font-family:"Bowlby One",var(--display);font-weight:400;font-size:40px;line-height:1;color:#f5c400}
+.ct .u{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.ct .l{font-weight:700;font-size:14px;line-height:1.25;margin-top:6px}
+.ct small{font-size:12px;opacity:.7}
+.ct.hoje b{font-size:30px}
+.cd{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.cd.soon{background:#d5261f;color:#fff}.cd.done{background:var(--line);color:var(--muted)}
+</style>
+<section id="contagem" class="contagem" aria-label="Contagem regressiva">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Contagem regressiva</h2>
+  <div class="cts">
+<!-- AUTO:CONTAGEM:INICIO -->
+      <div class="ct" data-date="2026-12-12"><b class="num">–</b><span class="u">dias</span><span class="l">Eleição do Santos</span><small>12/12</small></div>
+      <div class="ct" data-date="2026-12-14"><b class="num">–</b><span class="u">dias</span><span class="l">Sorteio da pré-Libertadores</span><small>14/12 · previsto</small></div>
+      <div class="ct" data-date="2027-01-02"><b class="num">–</b><span class="u">dias</span><span class="l">Começa a Copinha</span><small>02/01 · Araras</small></div>
+      <div class="ct" data-date="2027-01-10"><b class="num">–</b><span class="u">dias</span><span class="l">Estreia no Paulistão</span><small>10/01 · x Guarani</small></div>
+      <div class="ct" data-date="2027-02-17"><b class="num">–</b><span class="u">dias</span><span class="l">Pré-Libertadores</span><small>17/02 · provável</small></div>
+<!-- AUTO:CONTAGEM:FIM -->
+  </div>
+</section>
+
+<style>
 .next{background:#0b0c0b;color:#f5f6f4;border:0;border-left:6px solid #f5c400}
 .next .count b{color:#f5c400}
 .next .tag{font-size:13px;font-weight:600;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
 .next .match{font-family:var(--display);font-weight:900;font-size:44px;line-height:1;text-transform:uppercase;margin:8px 0 6px}
-.next .match small{font-size:24px;opacity:.55;padding:0 4px}
+.next .match .vs{display:inline-grid;place-items:center;width:.78em;height:.78em;border-radius:50%;background:#f5c400;color:#0b0c0b;font-style:normal;font-size:.62em;line-height:1;vertical-align:.12em;margin:0 .12em}
 .next .when{font-size:15px;opacity:.9}
 .count{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(128,128,128,.35)}
 .count b{font-family:var(--display);font-size:40px;line-height:1}
@@ -171,7 +198,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <section id="proximo">
   <div class="card next">
     <div class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximo jogo · Paulistão, 1ª rodada</div>
-    <div class="match">Santos <small>x</small> Guarani</div>
+    <div class="match">Santos <i class="vs" aria-label="contra">×</i> Guarani</div>
     <div class="when">Domingo, 10/01/2027. Horário e estádio a definir pela FPF. A Vila Belmiro vai trocar o gramado, então o local pode mudar.</div>
     <div class="count"><b class="num" id="dias">37</b><span>dias para a estreia</span></div>
   </div>
@@ -310,16 +337,16 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="body">
   <div class="card">
     <ul class="list">
-      <li><span class="d num">10/01</span><span class="m">Santos x Guarani<span class="c">Paulistão, 1ª rodada</span></span></li>
-      <li><span class="d num">13/01</span><span class="m">Palmeiras x Santos<span class="c">Paulistão, 2ª rodada</span></span></li>
-      <li><span class="d num">17/01</span><span class="m">Santos x Juventus<span class="c">Paulistão, 3ª rodada</span></span></li>
-      <li><span class="d num">20/01</span><span class="m">Santos x São Paulo<span class="c">Paulistão, 4ª rodada</span></span></li>
-      <li><span class="d num">24/01</span><span class="m">Corinthians x Santos<span class="c">Paulistão, 5ª rodada · Neo Química Arena</span></span></li>
-      <li><span class="d num">31/01</span><span class="m">Bragantino x Santos<span class="c">Paulistão, 6ª rodada</span></span></li>
-      <li><span class="d num">06/02</span><span class="m">Santos x Portuguesa<span class="c">Paulistão, 7ª rodada</span></span></li>
-      <li><span class="d num">14/02</span><span class="m">Mirassol x Santos<span class="c">Paulistão, 8ª rodada · os 8 primeiros vão às quartas</span></span></li>
-      <li><span class="d num">17/02</span><span class="m">Adversário a definir<span class="c">Libertadores, 2ª fase preliminar, ida (data provável)</span></span></li>
-      <li><span class="d num">24/02</span><span class="m">Adversário a definir<span class="c">Libertadores, 2ª fase preliminar, volta (data provável)</span></span></li>
+      <li data-date="2027-01-10"><span class="d num">10/01</span><span class="m">Santos x Guarani<span class="c">Paulistão, 1ª rodada</span></span></li>
+      <li data-date="2027-01-13"><span class="d num">13/01</span><span class="m">Palmeiras x Santos<span class="c">Paulistão, 2ª rodada</span></span></li>
+      <li data-date="2027-01-17"><span class="d num">17/01</span><span class="m">Santos x Juventus<span class="c">Paulistão, 3ª rodada</span></span></li>
+      <li data-date="2027-01-20"><span class="d num">20/01</span><span class="m">Santos x São Paulo<span class="c">Paulistão, 4ª rodada</span></span></li>
+      <li data-date="2027-01-24"><span class="d num">24/01</span><span class="m">Corinthians x Santos<span class="c">Paulistão, 5ª rodada · Neo Química Arena</span></span></li>
+      <li data-date="2027-01-31"><span class="d num">31/01</span><span class="m">Bragantino x Santos<span class="c">Paulistão, 6ª rodada</span></span></li>
+      <li data-date="2027-02-06"><span class="d num">06/02</span><span class="m">Santos x Portuguesa<span class="c">Paulistão, 7ª rodada</span></span></li>
+      <li data-date="2027-02-14"><span class="d num">14/02</span><span class="m">Mirassol x Santos<span class="c">Paulistão, 8ª rodada · os 8 primeiros vão às quartas</span></span></li>
+      <li data-date="2027-02-17"><span class="d num">17/02</span><span class="m">Adversário a definir<span class="c">Libertadores, 2ª fase preliminar, ida (data provável)</span></span></li>
+      <li data-date="2027-02-24"><span class="d num">24/02</span><span class="m">Adversário a definir<span class="c">Libertadores, 2ª fase preliminar, volta (data provável)</span></span></li>
     </ul>
     <p class="sub">Horários ainda não divulgados pela FPF. A Copinha começa antes, em 02/01, com o sub-20.</p>
   </div>
@@ -388,8 +415,8 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="card">
     <p style="margin:0"><strong>Santos no Grupo 18, em Araras</strong>, contra União São João (SP), Olímpica de Itabaiana (SE) e Porto Vitória (ES).</p>
     <ul class="list" style="margin-top:12px">
-      <li><span class="d num">02/01</span><span class="m">Começa a competição<span class="c">128 clubes, 32 grupos, turno único</span></span></li>
-      <li><span class="d num">25/01</span><span class="m">Final<span class="c">Mata-mata em jogo único; passam os dois primeiros de cada grupo</span></span></li>
+      <li data-date="2027-01-02"><span class="d num">02/01</span><span class="m">Começa a competição<span class="c">128 clubes, 32 grupos, turno único</span></span></li>
+      <li data-date="2027-01-25"><span class="d num">25/01</span><span class="m">Final<span class="c">Mata-mata em jogo único; passam os dois primeiros de cada grupo</span></span></li>
     </ul>
     <p class="sub">Datas e horários dos três jogos do Santos ainda não saíram. Fonte: FPF, via <a href="https://www.gazetaesportiva.com/campeonatos/copa-sao-paulo/copinha-2027-veja-os-grupos-de-corinthians-palmeiras-sao-paulo-e-santos/">Gazeta Esportiva</a>.</p>
   </div>
@@ -408,9 +435,9 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="card">
     <p style="margin:0">O Santos volta à Libertadores depois de seis anos, pela fase preliminar. Só 4 dos 19 times das preliminares chegam à fase de grupos.</p>
     <ul class="list" style="margin-top:12px">
-      <li><span class="d num">14/12</span><span class="m">Sorteio dos confrontos<span class="c">Data prevista, ainda sem confirmação da Conmebol</span></span></li>
-      <li><span class="d num">17/02</span><span class="m">2ª fase, jogos de ida e volta<span class="c">17 e 24/02, onde o Santos deve entrar</span></span></li>
-      <li><span class="d num">03/03</span><span class="m">3ª fase, jogos de ida e volta<span class="c">3 e 10/03, vale a vaga nos grupos</span></span></li>
+      <li data-date="2026-12-14"><span class="d num">14/12</span><span class="m">Sorteio dos confrontos<span class="c">Data prevista, ainda sem confirmação da Conmebol</span></span></li>
+      <li data-date="2027-02-17"><span class="d num">17/02</span><span class="m">2ª fase, jogos de ida e volta<span class="c">17 e 24/02, onde o Santos deve entrar</span></span></li>
+      <li data-date="2027-03-03"><span class="d num">03/03</span><span class="m">3ª fase, jogos de ida e volta<span class="c">3 e 10/03, vale a vaga nos grupos</span></span></li>
     </ul>
     <p class="sub" style="margin-top:12px">Já confirmados nas preliminares:</p>
     <div class="chips"><span>Athletico-PR</span><span>Coquimbo Unido</span><span>Universidad Católica</span><span>Libertad</span><span>Recoleta</span><span>Melgar</span><span>Deportivo La Guaira</span><span>City Torque</span></div>
@@ -427,10 +454,10 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="card">
     <p style="margin:0">Seis titulares da goleada têm vínculo vencendo em dezembro. Quase tudo depende da eleição do clube, em <strong>12/12</strong>.</p>
     <ul class="list" style="margin-top:12px">
-      <li><span class="d num">15/12</span><span class="m">Coutinho<span class="c">Clube quer renovar</span></span></li>
-      <li><span class="d num">31/12</span><span class="m">Neymar<span class="c">Tendência de renovar, negociação só depois da eleição</span></span></li>
-      <li><span class="d num">31/12</span><span class="m">Gabigol<span class="c">Emprestado pelo Cruzeiro, sem opção de compra fixada</span></span></li>
-      <li><span class="d num">31/12</span><span class="m">Cebolinha, Arthur e Willian Arão<span class="c">Em aberto; Arão tem gatilho de renovação</span></span></li>
+      <li data-date="2026-12-15"><span class="d num">15/12</span><span class="m">Coutinho<span class="c">Clube quer renovar</span></span></li>
+      <li data-date="2026-12-31"><span class="d num">31/12</span><span class="m">Neymar<span class="c">Tendência de renovar, negociação só depois da eleição</span></span></li>
+      <li data-date="2026-12-31"><span class="d num">31/12</span><span class="m">Gabigol<span class="c">Emprestado pelo Cruzeiro, sem opção de compra fixada</span></span></li>
+      <li data-date="2026-12-31"><span class="d num">31/12</span><span class="m">Cebolinha, Arthur e Willian Arão<span class="c">Em aberto; Arão tem gatilho de renovação</span></span></li>
       <li><span class="d">Saem</span><span class="m">Gabriel Menino e Lima<span class="c">Voltam para Atlético-MG e Fluminense</span></span></li>
     </ul>
     <p class="sub">Fontes: <a href="https://sports.sbt.com.br/noticia/santos/veja-a-situacao-contratual-de-astros-do-santos-1">SBT Sports</a> e <a href="https://www.mixvale.com.br/2026/11/27/santos-inicia-planejamento-para-2027-e-define-as-primeiras-duas-saidas-do-elenco-veja-nomes/">Mix Vale</a>.</p>
@@ -553,6 +580,24 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     var v=null; try{v=localStorage.getItem(K)}catch(e){}
     set(v==='1');
     b.addEventListener('click',function(){set(box.hidden)});
+  });
+})();
+
+(function(){
+  var hoje=new Date(); hoje.setHours(0,0,0,0);
+  function dias(iso){var p=iso.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); return Math.round((d-hoje)/86400000);}
+  [].forEach.call(document.querySelectorAll('.ct[data-date]'),function(c){
+    var n=dias(c.getAttribute('data-date')), b=c.querySelector('b'), u=c.querySelector('.u');
+    if(n<0){c.hidden=true;return;}
+    c.style.order=n;
+    if(n===0){c.classList.add('hoje'); b.textContent='HOJE'; u.textContent='';}
+    else {b.textContent=n; u.textContent=n===1?'dia':'dias';}
+  });
+  [].forEach.call(document.querySelectorAll('li[data-date]'),function(li){
+    var n=dias(li.getAttribute('data-date')), m=li.querySelector('.m'); if(!m) return;
+    var t=n>1?'faltam '+n+' dias':n===1?'amanhã':n===0?'hoje':'já passou';
+    var c=document.createElement('span'); c.className='cd'+(n<0?' done':n<=7?' soon':''); c.textContent=t;
+    m.appendChild(c);
   });
 })();
 </script>
