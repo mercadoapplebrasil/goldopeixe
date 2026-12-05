@@ -6,7 +6,7 @@
 <title>Gol do Peixe</title>
 <meta name="description" content="Aqui é golaço de informação do Peixe: jogos, resultados, agenda e notícias do Santos com fonte. Site de torcedor.">
 <meta name="theme-color" content="#0b0c0b">
-<script>try{var t=localStorage.getItem("peixe-tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t="light";try{var v=localStorage.getItem("peixe-tema");if(v==="dark")t="dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -108,7 +108,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <header class="top">
   <div class="top-in">
-    <button type="button" class="tema" id="tema" aria-label="Trocar entre site claro e site preto"><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.300M12 19.200v2.300M2.500 12h2.300M19.200 12h2.300M5.300 5.300l1.600 1.600M17.100 17.100l1.600 1.600M5.300 18.700l1.600-1.600M17.100 6.900l1.600-1.600"/></svg><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><span></span></button>
+    <button type="button" class="tema" id="tema" aria-label="Trocar entre modo claro e modo escuro"><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.300M12 19.200v2.300M2.500 12h2.300M19.200 12h2.300M5.300 5.300l1.600 1.600M17.100 17.100l1.600 1.600M5.300 18.700l1.600-1.600M17.100 6.900l1.600-1.600"/></svg><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><span></span></button>
     <div class="brandrow"><svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Logo Gol do Peixe: peixe com bola dourada sobre listras alvinegras e onda">
 <defs><clipPath id="pdc"><circle cx="32" cy="32" r="26.5"/></clipPath></defs>
 <circle cx="32" cy="32" r="32" fill="#f5c400"/><circle cx="32" cy="32" r="29.6" fill="#0b0c0b"/>
@@ -723,7 +723,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   function pinta(){var t=atual(); var sol=b.querySelector('.sol'), lua=b.querySelector('.lua');
     /* mostra o tema para onde vai */
     sol.style.display=t==='dark'?'':'none'; lua.style.display=t==='dark'?'none':'';
-    b.lastElementChild.textContent=t==='dark'?'Site claro':'Site preto';
+    b.lastElementChild.textContent=t==='dark'?'Modo claro':'Modo escuro';
     b.setAttribute('aria-pressed',t==='dark');}
   b.addEventListener('click',function(){var n=atual()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('peixe-tema',n)}catch(e){} pinta();});
   if(mq&&mq.addEventListener) mq.addEventListener('change',pinta);
