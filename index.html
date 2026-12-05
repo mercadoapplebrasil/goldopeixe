@@ -200,7 +200,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <g class="golt"><text x="118" y="78" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="36" fill="#f5c400" stroke="#0b0c0b" stroke-width="3" paint-order="stroke">GOOOL!</text></g>
 </svg>
 <figcaption>Gol do Peixe</figcaption>
-<button type="button" class="narra" id="narra" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg><span>Ouvir a narração</span></button>
+<button type="button" class="narra" id="narra" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg><span>Ouvir o gol mil</span></button>
 </figure>
 
 <section id="resumo" aria-label="Resumo do Santos">
@@ -669,24 +669,49 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   var b=document.getElementById('narra'), cena=document.querySelector('.lance'), sy=window.speechSynthesis;
   if(!b||!cena||!sy||!window.SpeechSynthesisUtterance) return;
   b.hidden=false;
-  var tocando=false, timer=null, rot=b.querySelector('span');
-  var FALAS={
-    antes:'Silêncio na arquibancada! A bola está na cal. O camisa dez respira fundo, encara o goleiro... tomou distância... lá vai ele!',
-    gol:'Gooooool! É do Peixe! Goleiro para um lado, bola para o outro! Soco no ar, e a torcida vai à loucura! Aqui é golaço de informação: Gol do Peixe!'
-  };
-  function voz(){var vs=sy.getVoices()||[]; return vs.filter(function(v){return /pt[-_]BR/i.test(v.lang)})[0]||vs.filter(function(v){return /^pt/i.test(v.lang)})[0]||null;}
-  function fala(t,rate,pitch,fim){var u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; var v=voz(); if(v) u.voice=v; u.rate=rate; u.pitch=pitch; if(fim){u.onend=fim; u.onerror=fim;} sy.speak(u);}
+  var tocando=false, timer=null, rot=b.querySelector('span'), ROTULO='Ouvir o gol mil';
+  rot.textContent=ROTULO;
+  /* n = narrador, c = comentarista. Texto original do site, no estilo do rádio de 1969. */
+  var ANTES=[
+    ['n','Pênalti para o Santos! Pênalti para o Santos, no Maracanã!'],
+    ['n','Dezenove de novembro de mil novecentos e sessenta e nove. Santos e Vasco. E o estádio inteiro está de pé!'],
+    ['c','Novecentos e noventa e nove gols na conta, meu amigo. Falta um. O goleiro Andrada balança debaixo das traves. É o pênalti mais esperado da história do futebol.'],
+    ['n','Na bola, o camisa dez. Pelé! Ajeita com carinho... toma distância... Autorizou o juiz... partiu Pelé... bateu!']
+  ];
+  var GOL=[
+    ['g','Goooooooool! Gooooool do Rei! É o milésimo! É o gol mil de Pelé!'],
+    ['n','Andrada pulou no canto, quase pega, mas a bola morre na rede! Mil gols, com a camisa branca do Santos!'],
+    ['c','O campo foi invadido, carregam o homem nos ombros. Quem viu, viu. Isso não é só um gol, minha gente. Isso é história.'],
+    ['n','Aqui é golaço de informação do Peixe. Gol do Peixe!']
+  ];
+  var TOM={n:[1.18,1.1],c:[0.95,0.7],g:[1.05,1.35]};
+  function vozes(){
+    var vs=(sy.getVoices()||[]).filter(function(v){return /pt[-_]BR/i.test(v.lang)});
+    if(!vs.length) vs=(sy.getVoices()||[]).filter(function(v){return /^pt/i.test(v.lang)});
+    vs.sort(function(x,y){return (/compact/i.test(x.voiceURI)?1:0)-(/compact/i.test(y.voiceURI)?1:0)});
+    return vs;
+  }
+  function falar(lista,fim){
+    var vs=vozes();
+    lista.forEach(function(f,i){
+      var u=new SpeechSynthesisUtterance(f[1]), t=TOM[f[0]];
+      u.lang='pt-BR'; u.rate=t[0]; u.pitch=t[1];
+      var v=(f[0]==='c'&&vs.length>1)?vs[1]:vs[0]; if(v) u.voice=v;
+      if(i===lista.length-1&&fim){u.onend=fim; u.onerror=fim;}
+      sy.speak(u);
+    });
+  }
   function anims(){return (cena.getAnimations?cena.getAnimations({subtree:true}):[]);}
-  function parar(){tocando=false; clearTimeout(timer); try{sy.cancel()}catch(e){} anims().forEach(function(a){try{a.play()}catch(e){}}); rot.textContent='Ouvir a narração'; b.setAttribute('aria-pressed','false');}
+  function parar(){tocando=false; clearTimeout(timer); try{sy.cancel()}catch(e){} anims().forEach(function(a){try{a.play()}catch(e){}}); rot.textContent=ROTULO; b.setAttribute('aria-pressed','false');}
   b.addEventListener('click',function(){
     if(tocando){parar();return;}
     tocando=true; rot.textContent='Parar'; b.setAttribute('aria-pressed','true');
     try{sy.cancel()}catch(e){}
     var as=anims(); as.forEach(function(a){try{a.pause(); a.currentTime=300;}catch(e){}});
-    fala(FALAS.antes,1.05,1,function(){
+    falar(ANTES,function(){
       if(!tocando) return;
-      as.forEach(function(a){try{a.currentTime=0; a.play();}catch(e){}});
-      timer=setTimeout(function(){ if(tocando) fala(FALAS.gol,1.15,1.25,function(){ if(tocando) parar(); }); },2000);
+      as.forEach(function(a){try{a.currentTime=1200; a.play();}catch(e){}});
+      timer=setTimeout(function(){ if(tocando) falar(GOL,function(){ if(tocando) parar(); }); },700);
     });
   });
   window.addEventListener('pagehide',function(){try{sy.cancel()}catch(e){}});
