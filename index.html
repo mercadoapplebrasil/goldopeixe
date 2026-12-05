@@ -439,7 +439,6 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="mais" id="lot-mais">
   <div class="facts" id="lot-facts"></div>
   <div class="jogo" id="lot-jogo"></div>
-  <blockquote id="lot-analise"></blockquote>
   </div>
   <a class="btn" href="https://bolaoloteca.com.br" rel="noopener">Ver os 14 jogos e os palpites</a>
   <a class="alt" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926" rel="noopener">Comprar cota on-line na Caixa →</a>
@@ -650,7 +649,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     return b.split('').map(function(c){return c==='1'?j.casa:c==='2'?j.fora:'empate'}).join(' ou ');}
   function render(d){
     if(!d||!d.jogos) return;
-    var f=document.getElementById('lot-facts'), jg=document.getElementById('lot-jogo'), an=document.getElementById('lot-analise');
+    var f=document.getElementById('lot-facts'), jg=document.getElementById('lot-jogo');
     var fx=['Concurso '+esc(d.concurso)];
     if(d.premio) fx.push('Prêmio estimado '+esc(d.premio));
     if(d.bolao) fx.push('Bolão: '+esc(d.bolao.formato)+' · '+esc(d.bolao.cotas)+' cotas · '+esc(d.bolao.valor)+' a cota');
@@ -672,8 +671,6 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
         '<div class="dots" aria-hidden="true">'+String(h.linha).split('').map(function(c){return '<i class="'+(c==='1'?'ok':c==='0'?'er':'')+'"></i>'}).join('')+'</div>'+
         '<p>'+(pr?'Bateu na faixa de '+n+' acertos, com ':'Acertou '+n+' jogos, com ')+esc(h.formato)+'.</p>';
       u.hidden=false; } else if(u){ u.hidden=true; }
-    var txt=(d.analise&&d.analise[0])||'';
-    an.innerHTML=txt?'<b>A Dona Zebra comenta</b>'+esc(txt):''; an.hidden=!txt;
   }
   var fb=null; try{fb=JSON.parse(document.getElementById('loteca-fallback').textContent);}catch(e){}
   var cur=fb; render(cur);
