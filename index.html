@@ -111,18 +111,19 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 <style>
 .resumo{border-left:5px solid var(--ink);display:flex;flex-direction:column;gap:10px}
-.resumo .rt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.resumo h2{font-size:26px}
-.resumo .quando{font-size:12px;color:var(--muted);font-weight:600}
+.resumo .quando{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:-2px}
 .resumo ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .resumo li{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:15px;line-height:1.4}
 .resumo li b{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);padding-top:3px}
 .resumo li a{font-size:13px;color:var(--muted)}
 </style>
 <section id="resumo" aria-label="Resumo do Santos">
+  <details open>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><h2>Resumo do Santos</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
   <div class="card resumo">
+    <div class="quando"><!-- AUTO:QUANDO:INICIO -->04/12/2026 · 20h40<!-- AUTO:QUANDO:FIM --></div>
 <!-- AUTO:RESUMO:INICIO -->
-    <div class="rt"><h2>Resumo do Santos</h2><span class="quando">04/12/2026 · 20h40</span></div>
     <ul>
       <li><b>Temporada</b><span>Brasileirão encerrado: 7º lugar com 56 pontos, fechado com a goleada de 4x0 no Botafogo e três gols de Cebolinha. <a href="https://www.gazetaesportiva.com/times/santos/santos-goleia-botafogo-libertadores-rebaixamento/">Gazeta Esportiva</a></span></li>
       <li><b>Libertadores</b><span>Vaga na fase preliminar de 2027. O sorteio dos confrontos está previsto para 14/12, ainda sem confirmação da Conmebol. <a href="https://www.365scores.com/pt-br/news/magazine/brasileiros-libertadores-2027/">365Scores</a></span></li>
@@ -132,6 +133,8 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     </ul>
 <!-- AUTO:RESUMO:FIM -->
   </div>
+  </div>
+  </details>
 </section>
 
 <style>
