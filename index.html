@@ -145,6 +145,10 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .lance svg{display:block;width:100%;height:auto}
 .lance figcaption{position:absolute;left:12px;bottom:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f5f6f4;opacity:.75}
 .lance *{transform-box:fill-box}
+.narra{position:absolute;right:8px;bottom:6px;display:flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;border:0;background:#f5c400;color:#0b0c0b;cursor:pointer}
+.narra[hidden]{display:none}
+.narra svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.narra:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pl{animation:pl 6s linear infinite}
 .pl .lg{transform-origin:50% 0}
 .pl .lg.f{animation:lf 6s linear infinite}.pl .lg.b{animation:lb 6s linear infinite}
@@ -196,6 +200,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <g class="golt"><text x="118" y="78" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="36" fill="#f5c400" stroke="#0b0c0b" stroke-width="3" paint-order="stroke">GOOOL!</text></g>
 </svg>
 <figcaption>Gol do Peixe</figcaption>
+<button type="button" class="narra" id="narra" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg><span>Ouvir a narração</span></button>
 </figure>
 
 <section id="resumo" aria-label="Resumo do Santos">
@@ -658,6 +663,33 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     var c=document.createElement('span'); c.className='cd'+(n<0?' done':n<=7?' soon':''); c.textContent=t;
     m.appendChild(c);
   });
+})();
+
+(function(){
+  var b=document.getElementById('narra'), cena=document.querySelector('.lance'), sy=window.speechSynthesis;
+  if(!b||!cena||!sy||!window.SpeechSynthesisUtterance) return;
+  b.hidden=false;
+  var tocando=false, timer=null, rot=b.querySelector('span');
+  var FALAS={
+    antes:'Silêncio na arquibancada! A bola está na cal. O camisa dez respira fundo, encara o goleiro... tomou distância... lá vai ele!',
+    gol:'Gooooool! É do Peixe! Goleiro para um lado, bola para o outro! Soco no ar, e a torcida vai à loucura! Aqui é golaço de informação: Gol do Peixe!'
+  };
+  function voz(){var vs=sy.getVoices()||[]; return vs.filter(function(v){return /pt[-_]BR/i.test(v.lang)})[0]||vs.filter(function(v){return /^pt/i.test(v.lang)})[0]||null;}
+  function fala(t,rate,pitch,fim){var u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; var v=voz(); if(v) u.voice=v; u.rate=rate; u.pitch=pitch; if(fim){u.onend=fim; u.onerror=fim;} sy.speak(u);}
+  function anims(){return (cena.getAnimations?cena.getAnimations({subtree:true}):[]);}
+  function parar(){tocando=false; clearTimeout(timer); try{sy.cancel()}catch(e){} anims().forEach(function(a){try{a.play()}catch(e){}}); rot.textContent='Ouvir a narração'; b.setAttribute('aria-pressed','false');}
+  b.addEventListener('click',function(){
+    if(tocando){parar();return;}
+    tocando=true; rot.textContent='Parar'; b.setAttribute('aria-pressed','true');
+    try{sy.cancel()}catch(e){}
+    var as=anims(); as.forEach(function(a){try{a.pause(); a.currentTime=300;}catch(e){}});
+    fala(FALAS.antes,1.05,1,function(){
+      if(!tocando) return;
+      as.forEach(function(a){try{a.currentTime=0; a.play();}catch(e){}});
+      timer=setTimeout(function(){ if(tocando) fala(FALAS.gol,1.15,1.25,function(){ if(tocando) parar(); }); },2000);
+    });
+  });
+  window.addEventListener('pagehide',function(){try{sy.cancel()}catch(e){}});
 })();
 </script>
 </body>
