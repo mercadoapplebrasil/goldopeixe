@@ -342,6 +342,20 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .age{flex:none;border:1px solid currentColor;border-radius:6px;padding:0 6px}
 </style>
 <style>
+.bal{margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:#0b0c0b;color:#f5f6f4;border-top:4px solid #f5c400;font-size:13px}
+.bal h2{margin:0 0 8px;font-family:var(--display);font-weight:900;font-size:20px;text-transform:uppercase;letter-spacing:.02em;color:#f5c400;display:flex;align-items:baseline;gap:8px}
+.bal h2 small{font-family:Archivo,sans-serif;font-size:11px;font-weight:600;color:#f5f6f4;opacity:.6;text-transform:none;letter-spacing:0}
+.bal-n{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center}
+.bal-n b{display:block;font-family:"Bowlby One",var(--display);font-weight:400;font-size:20px;line-height:1.1;color:#f5c400}
+.bal-n span{font-size:10px;opacity:.75;line-height:1.1;display:block}
+.bal-art{margin:10px 0 6px!important;font-size:13px}
+.bal-art strong{color:#f5c400}
+.bal-c{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.bal-c li{display:flex;gap:8px;line-height:1.35}
+.bal-c b{flex:none;width:98px;font-weight:700}
+.bal-c span{opacity:.8}
+.bal-f{margin:8px 0 0!important;font-size:11px;opacity:.6}
+.bal-f a{color:inherit}
 .lot{--l-bg:#121212;--l-card:#1c1c1c;--l-line:#333;--l-tx:#f6f2ec;--l-mut:#b8b2a8;--l-red:#d5261f;--l-gold:#f5c842;background:var(--l-bg);color:var(--l-tx);border:0;border-left:6px solid var(--l-red);display:flex;flex-direction:column;gap:12px;color-scheme:dark}
 .lot .eyebrow{color:var(--l-mut)}
 .lot .ph img{border-radius:12px}
@@ -562,6 +576,26 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     </div>
   </figure>
 </aside>
+
+<section class="bal" id="balanco" aria-label="Balanço 2026">
+  <h2>Balanço 2026 <small>temporada encerrada</small></h2>
+  <ul class="bal-n">
+    <li><b>65</b><span>jogos</span></li>
+    <li><b>25</b><span>vitórias</span></li>
+    <li><b>22</b><span>empates</span></li>
+    <li><b>18</b><span>derrotas</span></li>
+    <li><b>96</b><span>gols pró</span></li>
+    <li><b>79</b><span>gols contra</span></li>
+  </ul>
+  <p class="bal-art">Artilheiro do ano: <strong>Gabigol, 26 gols</strong> (16 no Brasileirão)</p>
+  <ul class="bal-c">
+    <li><b>Brasileirão</b><span>7º lugar · 56 pts · 15V 11E 12D</span></li>
+    <li><b>Sul-Americana</b><span>quartas de final · 12 jogos</span></li>
+    <li><b>Copa do Brasil</b><span>quartas de final · 6 jogos</span></li>
+    <li><b>Paulistão</b><span>quartas de final · caiu para o Novorizontino</span></li>
+  </ul>
+  <p class="bal-f">Fontes: <a href="https://www.ogol.com.br/equipe/santos/todos-os-jogos">ogol</a>, <a href="https://www.mixvale.com.br/2026/12/04/gabigol-rebate-provocacao-de-juninho-manella-durante-o-jogo-beneficente-de-neymar-na-vila-belmiro/">Mix Vale</a>, <a href="https://www.terra.com.br/esportes/santos/gabigol-marinho-eduardo-sasha-marcos-leonardo-ricardo-oliveira-barreal-e-bruno-henrique-os-artilheiros-do-santos-nas-ultimas-dez-edicoes-do-campeonato-brasileiro,e022221c38a367e36532cc9c8c5c263cwx257f9f.html">Terra</a>.</p>
+</section>
 
 <style>
 .foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
