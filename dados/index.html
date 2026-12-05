@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Central de Dados · Gol do Peixe</title>
+<meta name="description" content="Todos os números do Santos que o Gol do Peixe acompanhou desde agosto de 2026: campanha, médias, artilharia, cartões, público e jogo a jogo.">
+<meta name="theme-color" content="#0b0c0b">
+<meta property="og:title" content="Central de Dados · Gol do Peixe">
+<meta property="og:description" content="Os números do Santos jogo a jogo, desde agosto de 2026.">
+<meta property="og:image" content="https://goldopeixe.com.br/og.jpg">
+<meta property="og:url" content="https://goldopeixe.com.br/dados/">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>(function(){var t="light";try{var v=localStorage.getItem("peixe-tema");if(v==="dark")t="dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+<style>
+@font-face{font-family:"Bowlby One";font-weight:400;font-display:swap;src:url(../fonts/bowlby-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:400;font-display:swap;src:url(../fonts/archivo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:600;font-display:swap;src:url(../fonts/archivo-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:700;font-display:swap;src:url(../fonts/archivo-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(../fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+:root{--bg:#f3f4f2;--card:#fff;--ink:#111312;--muted:#5d6462;--line:#dcdfdc;--accent:#946f00;--win:#1c7c3c;--draw:#8a6d00;--loss:#b3261e;--bar:#d9dcd8;--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Archivo",system-ui,-apple-system,sans-serif}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c0e0d;--card:#171a19;--ink:#f1f3f1;--muted:#9aa3a0;--line:#2a2f2d;--accent:#f5c400;--win:#5fd08a;--draw:#e0c050;--loss:#ff8a80;--bar:#2e3432}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.top{background:#0b0c0b;color:#f5f6f4;border-bottom:4px solid #f5c400;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 26px,rgba(255,255,255,.05) 26px 52px);pointer-events:none}
+.top-in{position:relative;max-width:560px;margin:0 auto;padding:14px 16px 18px}
+.voltar{display:inline-flex;align-items:center;gap:6px;color:#f5c400;font-weight:700;font-size:14px;text-decoration:none}
+.marca{font-family:"Bowlby One",var(--display);font-size:15px;letter-spacing:.02em;color:#f5f6f4;opacity:.85;margin-top:12px}
+.marca b{color:#f5c400;font-weight:400}
+h1{font-family:var(--display);font-weight:900;font-size:44px;line-height:1;text-transform:uppercase;margin:2px 0 6px;color:#f5c400}
+.top p{margin:0;font-size:15px;opacity:.85}
+.tema{position:absolute;top:12px;right:16px;display:flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;border:1.5px solid #f5c400;background:#0b0c0b;color:#f5f6f4;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 40px;display:flex;flex-direction:column;gap:18px}
+.filtros{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin:-4px 0 0;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:#0b0c0b;color:#f5c400;border-color:#f5c400}
+h2{font-family:var(--display);font-weight:900;font-size:28px;text-transform:uppercase;margin:0;line-height:1.05}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 0}
+section{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.tile b{display:block;font-family:"Bowlby One",var(--display);font-weight:400;font-size:26px;line-height:1.1;color:var(--accent)}
+.tile span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.tile.win b{color:var(--win)}.tile.draw b{color:var(--draw)}.tile.loss b{color:var(--loss)}
+.stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--bar)}
+.stack i{display:block;height:100%}
+.legenda{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.forma{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.res{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;font-weight:700;font-size:14px;color:#fff}
+.res.V{background:var(--win)}.res.E{background:var(--draw)}.res.D{background:var(--loss)}
+:root[data-theme="dark"] .res{color:#0b0c0b}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.lista li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lista li:last-child{border-bottom:0}
+.lista b{font-variant-numeric:tabular-nums}
+.lista small{color:var(--muted);font-size:12px;display:block}
+.cmp{display:flex;flex-direction:column;gap:12px}
+.cmp .lin{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.cmp .rot{grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:-6px}
+.cmp .v{font-weight:700;font-size:15px}.cmp .v.r{text-align:right}
+.duo{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--bar)}
+.duo i:first-child{background:var(--accent)}
+.duo i:last-child{background:var(--muted);opacity:.55}
+.cab{display:grid;grid-template-columns:1fr 1fr;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.cab span:last-child{text-align:right;color:var(--muted)}
+.cab span:first-child{color:var(--accent)}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dois h3{font-size:13px;font-family:var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 4px}
+.jogos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.jogos details{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.jogos summary{list-style:none;cursor:pointer;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.jogos summary::-webkit-details-marker{display:none}
+.jogos .meta{font-size:12px;color:var(--muted);font-weight:600}
+.jogos .pl{font-size:16px;font-weight:700}
+.jogos .pl em{font-style:normal;font-family:"Bowlby One",var(--display);font-weight:400;padding:0 4px}
+.jogos .res{grid-row:1/3;grid-column:2}
+.jogos .det{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.jogos .info{color:var(--muted);font-size:13px;line-height:1.5}
+.gols{list-style:none;margin:0;padding:0;font-size:14px}
+.gols li{padding:2px 0}
+.gols .s{font-weight:700}
+.nota{font-size:12px;color:var(--muted)}
+footer{max-width:560px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <button type="button" class="tema" id="tema" aria-label="Trocar entre modo claro e modo escuro"><span></span></button>
+  <a class="voltar" href="../">← Voltar ao site</a>
+  <div class="marca">Gol <span>do</span> <b>Peixe</b></div>
+  <h1>Central de Dados</h1>
+  <p id="periodo">Tudo o que a gente analisou do Santos, jogo a jogo.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="filtros" role="group" aria-label="Filtros">
+    <div class="chips" id="f-comp"></div>
+    <div class="chips" id="f-mando"></div>
+  </div>
+
+  <section aria-labelledby="t-camp">
+    <h2 id="t-camp">Campanha</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="legenda"><span><i style="background:var(--win)"></i>Vitórias</span><span><i style="background:var(--draw)"></i>Empates</span><span><i style="background:var(--loss)"></i>Derrotas</span></div>
+      <div class="forma" id="forma"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-pad">
+    <h2 id="t-pad">Padrões dos jogos</h2>
+    <div class="card"><ul class="lista" id="padroes"></ul></div>
+  </section>
+
+  <section aria-labelledby="t-cmp">
+    <h2 id="t-cmp">Santos x adversários</h2>
+    <p class="sub">Média por jogo. Conta só os jogos que têm o dado.</p>
+    <div class="card cmp" id="cmp"></div>
+  </section>
+
+  <section aria-labelledby="t-art">
+    <h2 id="t-art">Artilharia e garçons</h2>
+    <div class="dois">
+      <div class="card"><h3>Gols</h3><ul class="lista" id="art"></ul></div>
+      <div class="card"><h3>Assistências</h3><ul class="lista" id="ass"></ul></div>
+    </div>
+    <p class="nota">Assistências: só as que as fichas dos jogos registraram.</p>
+  </section>
+
+  <section aria-labelledby="t-cart">
+    <h2 id="t-cart">Cartões do Santos</h2>
+    <div class="dois">
+      <div class="card"><h3>Amarelos</h3><ul class="lista" id="ama"></ul></div>
+      <div class="card"><h3>Vermelhos</h3><ul class="lista" id="ver"></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-pub">
+    <h2 id="t-pub">Torcida e renda</h2>
+    <div class="tiles" id="pubtiles"></div>
+    <div class="card"><h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 4px">Maiores públicos</h3><ul class="lista" id="pubtop"></ul></div>
+  </section>
+
+  <section aria-labelledby="t-arb">
+    <h2 id="t-arb">Árbitros</h2>
+    <div class="card"><ul class="lista" id="arb"></ul></div>
+  </section>
+
+  <section aria-labelledby="t-jogos">
+    <h2 id="t-jogos">Jogo a jogo</h2>
+    <p class="sub">Toque num jogo para ver os números.</p>
+    <ul class="jogos" id="jogos"></ul>
+  </section>
+</main>
+<footer>
+  <p>Números conferidos em fichas oficiais (CBF, Conmebol e sites dos clubes), Estadão, Gazeta Esportiva, Lance, ESPN, FotMob e zerozero. O que não tinha fonte ficou de fora.</p>
+  <p id="upd"></p>
+  <p>Site de torcedor, sem vínculo com o Santos FC. <a href="../">goldopeixe.com.br</a></p>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('tema'),root=document.documentElement;
+  function pinta(){b.firstChild.textContent=root.getAttribute('data-theme')==='dark'?'☀ Modo claro':'☾ Modo escuro';}
+  b.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('peixe-tema',n)}catch(e){}pinta();});
+  pinta();
+})();
+(function(){
+  var T='Santos', DADOS=null, F={comp:'Todas',mando:'Todos'};
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function n(s){if(s==null||s==='')return null;var v=Number(String(s).replace(/\./g,'').replace(',','.'));return isNaN(v)?null:v}
+  function br(v,d){return v.toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+  function curta(c){return c.replace('Copa Sul-Americana','Sul-Americana')}
+  function jogo(r){
+    var casa=r[3]===T, gp=n(casa?r[6]:r[7]), gc=n(casa?r[7]:r[6]);
+    var htp=n(casa?r[13]:r[14]), htc=n(casa?r[14]:r[13]);
+    function lado(m,v){return casa?n(r[m]):n(r[v])}
+    return {r:r,data:r[0],comp:r[1],rod:r[2],mand:r[3],vis:r[4],est:r[5],casa:casa,adv:casa?r[4]:r[3],gp:gp,gc:gc,
+      res:gp>gc?'V':gp<gc?'D':'E',htp:htp,htc:htc,
+      am:[lado(16,17),lado(17,16)],vm:[lado(18,19),lado(19,18)],fin:[lado(21,23),lado(23,21)],fg:[lado(22,24),lado(24,22)],
+      posse:(function(){var p=n(r[25]);return p==null?[null,null]:casa?[p,100-p]:[100-p,p]})(),
+      esc:[lado(26,27),lado(27,26)],pub:n(r[28]),renda:n(r[29]),arb:r[30]||'',
+      d:(function(){var p=r[0].split('/');return new Date(+p[2],+p[1]-1,+p[0])})()};
+  }
+  function filtra(){return DADOS.js.filter(function(j){return (F.comp==='Todas'||j.comp===F.comp)&&(F.mando==='Todos'||(F.mando==='Casa')===j.casa)})}
+  function chips(el,ops,key){
+    el.innerHTML=ops.map(function(o){return '<button type="button" class="chip" aria-pressed="'+(F[key]===o.v)+'" data-v="'+esc(o.v)+'">'+esc(o.t)+'</button>'}).join('');
+    el.onclick=function(e){var c=e.target.closest('.chip');if(!c)return;F[key]=c.getAttribute('data-v');chips(el,ops,key);desenha();};
+  }
+  function media(js,f,i){var s=0,c=0;js.forEach(function(j){var v=j[f][i];if(v!=null){s+=v;c++}});return c?s/c:null}
+  function soma(js,f,i){var s=0;js.forEach(function(j){var v=j[f][i];if(v!=null)s+=v});return s}
+  function rank(map,max){return Object.keys(map).map(function(k){return[k,map[k]]}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0])}).slice(0,max)}
+  function li(rows,vazio){return rows.length?rows.map(function(x){return '<li><span>'+esc(x[0])+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</span><b>'+esc(x[1])+'</b></li>'}).join(''):'<li><span>'+esc(vazio||'Nenhum registro')+'</span></li>'}
+  function desenha(){
+    var js=filtra(), N=js.length;
+    var V=js.filter(function(j){return j.res==='V'}).length,E=js.filter(function(j){return j.res==='E'}).length,D=N-V-E;
+    var GP=js.reduce(function(a,j){return a+j.gp},0),GC=js.reduce(function(a,j){return a+j.gc},0),P=V*3+E;
+    $('tiles').innerHTML=[[N,'jogos'],[V,'vitórias','win'],[E,'empates','draw'],[D,'derrotas','loss'],[P,'pontos'],[N?br(P/(N*3)*100,1)+'%':'–','aproveitamento'],[GP,'gols pró'],[GC,'gols contra'],[(GP-GC>0?'+':'')+(GP-GC),'saldo']]
+      .map(function(t){return '<div class="tile '+(t[2]||'')+'"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
+    $('stack').innerHTML=N?'<i style="width:'+V/N*100+'%;background:var(--win)"></i><i style="width:'+E/N*100+'%;background:var(--draw)"></i><i style="width:'+D/N*100+'%;background:var(--loss)"></i>':'';
+    var ult=js.slice().sort(function(a,b){return b.d-a.d}).slice(0,5);
+    $('forma').innerHTML='Últimos jogos (do mais novo):'+ult.map(function(j){return '<span class="res '+j.res+'" title="'+esc(j.mand+' '+j.r[6]+'x'+j.r[7]+' '+j.vis)+'">'+j.res+'</span>'}).join('');
+    function pct(k){return N?br(k/N*100,0)+'%':'–'}
+    var semS=js.filter(function(j){return j.gc===0}).length, semM=js.filter(function(j){return j.gp===0}).length;
+    var over=js.filter(function(j){return j.gp+j.gc>2}).length, amb=js.filter(function(j){return j.gp>0&&j.gc>0}).length;
+    var p1=0,c1=0,p2=0,c2=0;js.forEach(function(j){if(j.htp!=null){p1+=j.htp;c1+=j.htc;p2+=j.gp-j.htp;c2+=j.gc-j.htc}});
+    var virou=js.filter(function(j){return j.htp!=null&&j.htp<j.htc&&j.res==='V'}).length, cedeu=js.filter(function(j){return j.htp!=null&&j.htp>j.htc&&j.res!=='V'}).length;
+    $('padroes').innerHTML=li([
+      ['Jogos sem sofrer gol',semS+' ('+pct(semS)+')'],['Jogos sem marcar',semM+' ('+pct(semM)+')'],
+      ['Mais de 2,5 gols no jogo',over+' ('+pct(over)+')'],['Os dois times marcaram',amb+' ('+pct(amb)+')'],
+      ['Gols no 1º tempo','pró '+p1+' · contra '+c1],['Gols no 2º tempo','pró '+p2+' · contra '+c2],
+      ['Viradas (perdia no intervalo e ganhou)',String(virou)],['Vantagem perdida (ganhava no intervalo e não venceu)',String(cedeu)],
+      ['Média de gols pró',N?br(GP/N,2):'–'],['Média de gols sofridos',N?br(GC/N,2):'–']]);
+    var cm=[['Finalizações','fin',1],['Finalizações no gol','fg',1],['Posse de bola (%)','posse',1],['Escanteios','esc',1],['Cartões amarelos','am',1]];
+    var h='<div class="cab"><span>Santos</span><span>Adversários</span></div>';
+    cm.forEach(function(c){var a=media(js,c[1],0),b=media(js,c[1],1);if(a==null)return;var t=a+b||1;
+      h+='<div class="lin"><span class="rot">'+c[0]+'</span><span class="v">'+br(a,1)+'</span><span class="duo"><i style="width:'+a/t*100+'%"></i><i style="width:'+b/t*100+'%"></i></span><span class="v r">'+br(b,1)+'</span></div>';});
+    var e1=soma(js,'vm',0),e2=soma(js,'vm',1);
+    h+='<div class="lin"><span class="rot">Expulsões (total)</span><span class="v">'+e1+'</span><span class="duo"><i style="width:'+(e1/((e1+e2)||1))*100+'%"></i><i style="width:'+(e2/((e1+e2)||1))*100+'%"></i></span><span class="v r">'+e2+'</span></div>';
+    $('cmp').innerHTML=h;
+    var datas={};js.forEach(function(j){datas[j.data]=j});
+    var ev=DADOS.ev.filter(function(e){return datas[e[0]]});
+    var G={},A={},AM={},VM={},contra=0;
+    ev.forEach(function(e){if(e[3]!==T)return;var t=e[4];
+      if(t==='Gol'){G[e[5]]=(G[e[5]]||0)+1;if(e[8])A[e[8]]=(A[e[8]]||0)+1}
+      else if(t==='Gol contra')contra++;
+      else if(t==='Amarelo')AM[e[5]]=(AM[e[5]]||0)+1;
+      else if(t==='Vermelho')VM[e[5]]=(VM[e[5]]||0)+1;});
+    var ar=rank(G,10);if(contra)ar.push(['Gols contra a favor',contra]);
+    $('art').innerHTML=li(ar);$('ass').innerHTML=li(rank(A,10));$('ama').innerHTML=li(rank(AM,10));$('ver').innerHTML=li(rank(VM,10),'Nenhum');
+    var casa=js.filter(function(j){return j.casa&&j.pub!=null}), pc=casa.map(function(j){return j.pub});
+    var rt=js.filter(function(j){return j.casa&&j.renda!=null}).reduce(function(a,j){return a+j.renda},0);
+    var todosPub=js.filter(function(j){return j.pub!=null});
+    $('pubtiles').innerHTML=[[pc.length?br(pc.reduce(function(a,b){return a+b},0)/pc.length):'–','público médio em casa'],[pc.length?br(Math.max.apply(null,pc)):'–','maior público em casa'],[rt?'R$ '+br(rt/1e6,1)+'mi':'–','renda em casa']]
+      .map(function(t){return '<div class="tile"><b style="font-size:19px;white-space:nowrap">'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('');
+    $('pubtop').innerHTML=li(todosPub.sort(function(a,b){return b.pub-a.pub}).slice(0,5).map(function(j){return[j.mand+' x '+j.vis,br(j.pub),j.data+' · '+j.est]}),'Sem público divulgado');
+    var AR={};js.forEach(function(j){if(!j.arb)return;var k=j.arb.replace(/\s*\(.*\)$/,'');AR[k]=AR[k]||{n:0,v:0,e:0,d:0};AR[k].n++;AR[k][j.res==='V'?'v':j.res==='E'?'e':'d']++});
+    $('arb').innerHTML=li(Object.keys(AR).filter(function(k){return AR[k].n>1}).sort(function(a,b){return AR[b].n-AR[a].n||a.localeCompare(b)}).map(function(k){var a=AR[k];return[k,a.n+' jogos',a.v+'V '+a.e+'E '+a.d+'D do Santos']}),'Nenhum árbitro repetiu neste filtro');
+    $('jogos').innerHTML=js.slice().sort(function(a,b){return b.d-a.d}).map(function(j){
+      var gl=DADOS.ev.filter(function(e){return e[0]===j.data&&(e[4]==='Gol'||e[4]==='Gol contra')});
+      var gols=gl.length?'<ul class="gols">'+gl.map(function(e){var s=e[3]===T;return '<li class="'+(s?'s':'')+'">'+(s?'⚽ ':'· ')+esc(e[5])+(e[4]==='Gol contra'?' (contra)':'')+' – '+esc(e[7]?e[7]+'\''+(e[6]?' '+e[6]:''):e[6])+(e[8]?', assist. '+esc(e[8]):'')+(e[9]?' · '+esc(e[9]):'')+' <span class="nota">'+esc(e[3])+'</span></li>'}).join('')+'</ul>':'<p class="nota">Sem gols.</p>';
+      var st='<div class="cmp"><div class="cab"><span>Santos</span><span>'+esc(j.adv)+'</span></div>'+[['Finalizações','fin'],['No gol','fg'],['Posse (%)','posse'],['Escanteios','esc'],['Amarelos','am']].map(function(c){var a=j[c[1]][0],b=j[c[1]][1];if(a==null)return'';var t=a+b||1;return '<div class="lin"><span class="rot">'+c[0]+'</span><span class="v">'+a+'</span><span class="duo"><i style="width:'+a/t*100+'%"></i><i style="width:'+b/t*100+'%"></i></span><span class="v r">'+b+'</span></div>'}).join('')+'</div>';
+      var info=esc(j.est)+(j.htp!=null?' · Intervalo: '+esc(j.r[15]):'')+(j.pub!=null?' · Público: '+br(j.pub):'')+(j.renda!=null?' · Renda: R$ '+br(j.renda):'')+(j.arb?' · Árbitro: '+esc(j.arb):'');
+      return '<li><details><summary><span class="meta">'+esc(j.data)+' · '+esc(curta(j.comp))+' · '+esc(j.rod)+'</span><span class="pl">'+esc(j.mand)+' <em>'+esc(j.r[6])+'×'+esc(j.r[7])+'</em> '+esc(j.vis)+'</span><span class="res '+j.res+'">'+j.res+'</span></summary><div class="det"><div class="info">'+info+'</div>'+gols+st+'</div></details></li>';
+    }).join('');
+  }
+  function inicia(d){
+    DADOS={js:d.jogos.filter(function(r){return r&&r[0]&&r[6]!==''&&r[6]!=null}).map(jogo),ev:d.eventos||[]};
+    var ds=DADOS.js.map(function(j){return j.d}).sort(function(a,b){return a-b});
+    function f(x){return ('0'+x.getDate()).slice(-2)+'/'+('0'+(x.getMonth()+1)).slice(-2)+'/'+x.getFullYear()}
+    $('periodo').textContent='Tudo o que a gente analisou do Santos: '+DADOS.js.length+' jogos, de '+f(ds[0])+' a '+f(ds[ds.length-1])+'.';
+    if(d.atualizado)$('upd').textContent='Dados atualizados em '+d.atualizado+'.';
+    var comps=['Todas'];DADOS.js.forEach(function(j){if(comps.indexOf(j.comp)<0)comps.push(j.comp)});
+    chips($('f-comp'),comps.map(function(c){return{v:c,t:c==='Todas'?'Todas as competições':curta(c)}}),'comp');
+    chips($('f-mando'),[{v:'Todos',t:'Casa e fora'},{v:'Casa',t:'Em casa'},{v:'Fora',t:'Fora de casa'}],'mando');
+    desenha();
+  }
+  fetch('central.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(inicia).catch(function(){
+    $('periodo').textContent='Não deu para carregar os dados agora. Tente recarregar a página.';});
+})();
+</script>
+</body>
+</html>
