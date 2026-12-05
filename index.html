@@ -348,8 +348,11 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .bal-n{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center}
 .bal-n b{display:block;font-family:"Bowlby One",var(--display);font-weight:400;font-size:20px;line-height:1.1;color:#f5c400}
 .bal-n span{font-size:10px;opacity:.75;line-height:1.1;display:block}
-.bal-art{margin:10px 0 6px!important;font-size:13px}
-.bal-art strong{color:#f5c400}
+.bal-dest{list-style:none;margin:12px 0 10px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bal-dest li{background:#1a1b1a;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.bal-dest .t{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.bal-dest strong{font-family:"Bowlby One",var(--display);font-weight:400;font-size:19px;color:#f5c400;line-height:1.15}
+.bal-dest .n{font-size:11.5px;line-height:1.35;opacity:.85}
 .bal-c{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
 .bal-c li{display:flex;gap:8px;line-height:1.35}
 .bal-c b{flex:none;width:98px;font-weight:700}
@@ -536,14 +539,17 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <li><b>96</b><span>gols pró</span></li>
     <li><b>79</b><span>gols contra</span></li>
   </ul>
-  <p class="bal-art">Artilheiro do ano: <strong>Gabigol, 26 gols</strong> (16 no Brasileirão)</p>
+  <ul class="bal-dest">
+    <li><span class="t">Artilheiro do ano</span><strong>Gabigol</strong><span class="n">26 gols · 12 assistências · 16 gols no Brasileirão</span></li>
+    <li><span class="t">Craque do ano</span><strong>Neymar</strong><span class="n">12 gols · 9 assistências · 31 jogos</span></li>
+  </ul>
   <ul class="bal-c">
     <li><b>Brasileirão</b><span>7º lugar · 56 pts · 15V 11E 12D</span></li>
     <li><b>Sul-Americana</b><span>quartas de final · 12 jogos</span></li>
     <li><b>Copa do Brasil</b><span>quartas de final · 6 jogos</span></li>
     <li><b>Paulistão</b><span>quartas de final · caiu para o Novorizontino</span></li>
   </ul>
-  <p class="bal-f">Fontes: <a href="https://www.ogol.com.br/equipe/santos/todos-os-jogos">ogol</a>, <a href="https://www.mixvale.com.br/2026/12/04/gabigol-rebate-provocacao-de-juninho-manella-durante-o-jogo-beneficente-de-neymar-na-vila-belmiro/">Mix Vale</a>, <a href="https://www.terra.com.br/esportes/santos/gabigol-marinho-eduardo-sasha-marcos-leonardo-ricardo-oliveira-barreal-e-bruno-henrique-os-artilheiros-do-santos-nas-ultimas-dez-edicoes-do-campeonato-brasileiro,e022221c38a367e36532cc9c8c5c263cwx257f9f.html">Terra</a>.</p>
+  <p class="bal-f">Fontes: <a href="https://www.ogol.com.br/equipe/santos/todos-os-jogos">ogol</a>, <a href="https://www.mixvale.com.br/2026/12/04/gabigol-rebate-provocacao-de-juninho-manella-durante-o-jogo-beneficente-de-neymar-na-vila-belmiro/">Mix Vale</a>, <a href="https://m.imirante.com/esporte/brasil/2026/12/03/neymar-encerra-2026-melhor-temporada-desde-psg">Imirante</a>, <a href="https://www.terra.com.br/esportes/santos/gabigol-marinho-eduardo-sasha-marcos-leonardo-ricardo-oliveira-barreal-e-bruno-henrique-os-artilheiros-do-santos-nas-ultimas-dez-edicoes-do-campeonato-brasileiro,e022221c38a367e36532cc9c8c5c263cwx257f9f.html">Terra</a>.</p>
 </section>
 
 <style>
