@@ -7,7 +7,8 @@
 <meta name="description" content="Aqui é golaço de informação do Peixe: jogos, resultados, agenda e notícias do Santos com fonte. Site de torcedor.">
 <meta name="theme-color" content="#0b0c0b">
 <script>(function(){var t="light";try{var v=localStorage.getItem("peixe-tema");if(v==="dark")t="dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" id="fvc" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://goldopeixe.com.br/">
@@ -833,5 +834,6 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   });
 })();
 </script>
+<script>/* favicon animado (computador): corre, chuta, repete */(function(){var l=document.getElementById('fvc');if(!l||matchMedia('(prefers-reduced-motion:reduce)').matches||/iPhone|iPad|Android/i.test(navigator.userAgent))return;var q=[0,1,2,3,3,2,2,2,2,2],i=0,im=[0,1,2,3].map(function(n){var x=new Image();x.src='fav/'+n+'.png';return x});setInterval(function(){if(document.hidden)return;l.href='fav/'+q[i=(i+1)%q.length]+'.png'},450)})();</script>
 </body>
 </html>
