@@ -825,5 +825,23 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 })();
 </script>
 <script>/* favicon animado (computador): corre, chuta, repete */(function(){var l=document.getElementById('fvc');if(!l||matchMedia('(prefers-reduced-motion:reduce)').matches||/iPhone|iPad|Android/i.test(navigator.userAgent))return;var q=[0,1,2,3,3,2,2,2,2,2],i=0,im=[0,1,2,3].map(function(n){var x=new Image();x.src='fav/'+n+'.png';return x});setInterval(function(){if(document.hidden)return;l.href='fav/'+q[i=(i+1)%q.length]+'.png'},450)})();</script>
+<script>/* app instalado ou aba antiga: confere se saiu versão nova do site e recarrega sozinho */(function(){
+  if(!window.fetch||location.protocol==='file:') return;
+  var P=location.pathname, base=null, ult=0;
+  function h(t){var x=0;for(var i=0;i<t.length;i++){x=(x*31+t.charCodeAt(i))|0}return t.length+':'+x}
+  function pega(c){return fetch(P,{cache:c}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(h)}
+  function confere(){
+    if(Date.now()-ult<30000) return; ult=Date.now();
+    (base?Promise.resolve(base):pega('force-cache').then(function(b){base=b;return b})).then(function(b){
+      return pega('no-store').then(function(n){
+        var ja=null; try{ja=sessionStorage.getItem('gp-versao')}catch(e){}
+        if(n!==b&&ja!==n){ try{sessionStorage.setItem('gp-versao',n)}catch(e){} return fetch(P,{cache:'reload'}).then(function(){location.reload()}); }
+      });
+    }).catch(function(){});
+  }
+  confere();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)confere()});
+  window.addEventListener('pageshow',function(e){if(e.persisted)confere()});
+})();</script>
 </body>
 </html>
