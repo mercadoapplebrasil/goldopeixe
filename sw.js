@@ -1,0 +1,13 @@
+/* Gol do Peixe: recebe o aviso e mostra a notificação. O texto vem do aviso.json do site. */
+self.addEventListener("install", function(){ self.skipWaiting(); });
+self.addEventListener("activate", function(e){ e.waitUntil(self.clients.claim()); });
+self.addEventListener("push", function(e){
+  var local=function(){ return fetch("/aviso.json?t="+Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }); };
+  /* o texto vem do nosso script (gols e sorteios saem de lá); se falhar, vale o aviso.json do site */
+  e.waitUntil(fetch("https://script.google.com/macros/s/AKfycbwTXmlf5700IKkkn9KEol27qTDa4AaQzSnj7fDVmZSCJBTBgXOPOsgkc29HC7PqpWewgQ/exec?site=santos&t="+Date.now()).then(function(r){ return r.json(); }).then(function(a){ if(!a||!a.texto) throw 0; return a; }).catch(local).catch(function(){ return {}; }).then(function(a){
+    return self.registration.showNotification(a.titulo || "Gol do Peixe", { body: a.texto || "Tem notícia nova do Peixe.", icon: "/icon-192.png", badge: "/icon-192.png", tag: "gp-"+(a.id||""), data: { url: a.url || "/" } });
+  }));
+});
+self.addEventListener("notificationclick", function(e){ e.notification.close(); var u=(e.notification.data&&e.notification.data.url)||"/";
+  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(L){ for(var i=0;i<L.length;i++){ if("focus" in L[i]){ L[i].navigate&&L[i].navigate(u); return L[i].focus(); } } return self.clients.openWindow(u); }));
+});
