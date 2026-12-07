@@ -140,22 +140,69 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .central .c-t{font-family:var(--display);font-weight:900;font-size:26px;text-transform:uppercase;color:#f5c400;line-height:1}
 .central .c-s{font-size:14px;line-height:1.4;opacity:.9}
 .central .c-b{font-weight:700;font-size:14px;color:#f5c400;margin-top:2px}
+/* Central do Mercado: dados no JSON #mercado-dados, desenhado pelo script do fim da página */
+.cm{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cm-top{background:#0b0c0b;color:#f5f6f4;padding:14px 16px 14px;border-top:4px solid #f5c400}
+.cm-eb{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#f5c400}
+.cm-eb small{color:#9aa3a0;font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}
+.cm-placar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:12px 0 4px;text-align:center}
+.cm-placar b{display:block;font-family:"Bowlby One",var(--display);font-weight:400;font-size:54px;line-height:1;color:#f5c400}
+.cm-placar span{display:block;margin-top:4px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#c9cfcc}
+.cm-placar i{font-style:normal;font-family:var(--display);font-weight:900;font-size:30px;color:#5d6462}
+.cm-resumo{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.cm-resumo span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#1d201f;color:#d5dad7}
+.cm-plano{margin:12px 0 0;padding-top:12px;border-top:1px solid #2a2f2d;font-size:14px;line-height:1.45;color:#d5dad7}
+.cm-plano a{color:#9aa3a0;font-size:12px}
+.cm-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 10px;border-bottom:1px solid var(--line)}
+.cm-tabs::-webkit-scrollbar{display:none}
+.cm-tab{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 14px var(--body);cursor:pointer}
+.cm-tab em{font-style:normal;font-size:12px;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--line);display:inline-grid;place-items:center}
+.cm-tab[aria-selected="true"]{background:var(--inv);color:var(--inv-ink);border-color:var(--inv)}
+.cm-tab[aria-selected="true"] em{background:#f5c400;color:#111312}
+.cm-tab:focus-visible{outline:3px solid #f5c400;outline-offset:2px}
+.cm-l{list-style:none;margin:0;padding:0 14px}
+.cm-it{display:grid;grid-template-columns:46px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cm-it:last-child{border-bottom:0}
+.cm-pos{width:46px;height:46px;border-radius:12px;background:#0b0c0b;color:#f5c400;border:1px solid #2a2f2d;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:16px;letter-spacing:.02em}
+.cm-c{min-width:0}
+.cm-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cm-n{font-size:17px;font-weight:800;line-height:1.25}
+.cm-st{flex:none;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:4px 9px;border-radius:999px;white-space:nowrap;margin-top:1px}
+.s-oficial{background:#1c7c3c;color:#fff}
+.s-encaminhado,.s-tende,.s-fica{background:#d9efe0;color:#145a2c}
+.s-negociando{background:#f5c400;color:#111312}
+.s-interesse{box-shadow:inset 0 0 0 1.5px #946f00;color:#7a5c00}
+.s-monitorado,.s-analise{box-shadow:inset 0 0 0 1.5px var(--muted);color:var(--muted)}
+.s-indefinido{background:var(--line);color:var(--ink)}
+.s-sai{background:#fbe0de;color:#a3221a}
+.s-melou{box-shadow:inset 0 0 0 1.5px #b3261e;color:#b3261e}
+:root[data-theme="dark"] .s-encaminhado,:root[data-theme="dark"] .s-tende,:root[data-theme="dark"] .s-fica{background:#173d25;color:#8fe0ab}
+:root[data-theme="dark"] .s-sai{background:#4a1714;color:#ff9a90}
+:root[data-theme="dark"] .s-interesse{box-shadow:inset 0 0 0 1.5px #f5c400;color:#f5c400}
+:root[data-theme="dark"] .s-melou{box-shadow:inset 0 0 0 1.5px #ff8a80;color:#ff8a80}
+.cm-mv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14px;font-weight:600;color:var(--muted);margin-top:3px}
+.cm-mv svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cm-mv b{color:var(--ink);font-weight:800}
+.cm-nt{margin:6px 0 0;font-size:15px;line-height:1.45}
+.cm-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;font-size:12px;color:var(--muted)}
+.cm-f a{color:var(--muted);font-weight:700}
+.cm-calor{display:inline-flex;align-items:center;gap:3px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.cm-calor i{width:12px;height:6px;border-radius:3px;background:var(--line)}
+.cm-calor u{text-decoration:none;margin-left:4px}
+.cm-calor.c1{color:#2f6fd6}.cm-calor.c1 i:nth-child(1){background:#2f6fd6}
+.cm-calor.c2{color:#c47d00}.cm-calor.c2 i:nth-child(-n+2){background:#e8960c}
+.cm-calor.c3{color:#c4372d}.cm-calor.c3 i:nth-child(-n+3){background:#e0453a}
+:root[data-theme="dark"] .cm-calor.c1{color:#7fa8f0}:root[data-theme="dark"] .cm-calor.c2{color:#f0b040}:root[data-theme="dark"] .cm-calor.c3{color:#ff8a80}
+.cm-prazo{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--accent);color:var(--accent-ink)}
+.cm-vazio{margin:0;padding:22px 16px;text-align:center;color:var(--muted);font-size:15px;line-height:1.45}
+.cm-vazio b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.cm-leg{padding:12px 14px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.55}
+.cm-leg a{color:var(--muted)}
 .mk-topo{display:flex;gap:10px;margin-bottom:12px;align-items:stretch}
 .mk-topo .ct{flex:none}
 .mk-ban{flex:1;min-width:0;background:#2a1111;color:#f5f6f4;border-radius:14px;border-top:4px solid #e0453a;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.35}
 .mk-ban b{font-family:var(--display);font-weight:900;font-size:20px;text-transform:uppercase;color:#ff8a80;line-height:1}
 .mk-ban a{color:#f5f6f4;opacity:.7;font-size:12px;margin-top:auto}
-.mk h3{font-family:var(--display);font-weight:900;font-size:20px;text-transform:uppercase;letter-spacing:.02em;margin:16px 0 4px;color:var(--accent)}
-.mk-plano{margin:0;font-size:15px;line-height:1.45}.mk-plano a{font-size:12px;color:var(--muted)}
-.mk-vazio{margin:0;color:var(--muted);font-size:14px}
-.mk-l{list-style:none;margin:0;padding:0}
-.mk-l li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.mk-l li:last-child{border-bottom:0}
-.mk-n{font-weight:700;font-size:16px;min-width:0}.mk-n .c{display:block;color:var(--muted);font-size:13px;font-weight:400;line-height:1.35;margin-top:2px}
-.st{flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:4px 8px;border-radius:999px;white-space:nowrap;margin-top:2px}
-.st.ok{background:#1c7c3c;color:#fff}.st.fica{background:#d9efe0;color:#145a2c}.st.neg{background:#f5c400;color:#0b0c0b}
-.st.ind{background:var(--line);color:var(--ink)}.st.boato{background:transparent;color:var(--muted);border:1.5px solid var(--muted)}.st.sai{background:#fbe0de;color:#a3221a}
-:root[data-theme="dark"] .st.fica{background:#173d25;color:#8fe0ab}:root[data-theme="dark"] .st.sai{background:#4a1714;color:#ff9a90}
 @media (max-width:360px){.mk-topo{flex-direction:column}.mk-topo .ct{width:auto}}
 .toprow2{display:flex;align-items:center;gap:10px;margin-top:12px}
 .toprow2 p{flex:1;margin:0!important}
@@ -602,51 +649,316 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   </details>
 </section>
 
-<section id="mercado" aria-label="Janela de transferências">
+<section id="mercado" aria-label="Central do Mercado">
   <details>
-  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><h2>Janela de transferências</h2><span class="hint"></span></summary>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><h2>Central do Mercado</h2><span class="hint"></span></summary>
   <div class="body">
 <!-- AUTO:MERCADO:INICIO -->
   <div class="mk-topo">
     <div class="ct" data-date="2027-01-04"><b class="num">–</b><span class="u">dias</span><span class="l">Abre a janela</span><small>04/01 · fecha 02/03</small></div>
     <div class="mk-ban"><b>Transfer ban</b><span>São 5 punições da Fifa ativas. Enquanto não resolver, o Santos não consegue registrar nenhum reforço.</span><a href="https://br.bolavip.com/santos/saiba-impacto-transfer-bans-santos-mercado">Bolavip</a></div>
   </div>
-  <div class="card mk">
-    <p class="mk-plano">O plano é trazer uns 8 reforços experientes, livres no mercado e com salário menor, e liberar até 16 jogadores. Quase tudo depende da eleição de <strong>12/12</strong>. <a href="https://tmc.com.br/esporte/mercado-da-bola-novidades-sao-paulo-corinthians-palmeiras-santos-2027/">TMC</a></p>
-
-    <h3>Chegadas</h3>
-    <p class="mk-vazio">Nenhuma confirmada ainda.</p>
-
-    <h3>Saídas</h3>
-    <ul class="mk-l">
-      <li><span class="mk-n">Lima<span class="c">Volta ao Fluminense; o Santos não quer manter</span></span><span class="st sai">Sai</span></li>
-      <li><span class="mk-n">Gabriel Menino<span class="c">Volta ao Atlético-MG; o Santos não quer manter</span></span><span class="st sai">Sai</span></li>
-    </ul>
-
-    <h3>Fim de contrato</h3>
-    <ul class="mk-l">
-      <li data-date="2026-12-15"><span class="mk-n m">Coutinho<span class="c">Vínculo até 15/12; futuro em 2027 ainda em aberto</span></span><span class="st ind">Indefinido</span></li>
-      <li data-date="2026-12-31"><span class="mk-n m">Neymar<span class="c">Quer ficar; o pai diz que a chance de sair é zero</span></span><span class="st fica">Tende a ficar</span></li>
-      <li data-date="2026-12-31"><span class="mk-n m">Willian Arão<span class="c">Renovação automática de 1 ano: metas batidas, faltam detalhes</span></span><span class="st fica">Deve ficar</span></li>
-      <li data-date="2026-12-31"><span class="mk-n m">Cebolinha<span class="c">O clube quer renovar; conversa só depois da eleição</span></span><span class="st neg">Quer renovar</span></li>
-      <li data-date="2026-12-31"><span class="mk-n m">Arthur<span class="c">Contrato prevê mais 1 ano; Renato Gaúcho também procurou</span></span><span class="st ind">Indefinido</span></li>
-      <li data-date="2026-12-31"><span class="mk-n m">Gabigol<span class="c">Emprestado pelo Cruzeiro; o ban impede a compra e o Cruzeiro resiste a novo empréstimo</span></span><span class="st ind">Indefinido</span></li>
-    </ul>
-
-    <h3>Na mira</h3>
-    <ul class="mk-l">
-      <li><span class="mk-n">Jacy<span class="c">Zagueiro do Coritiba; Neymar já conversou com ele</span></span><span class="st boato">Interesse</span></li>
-      <li><span class="mk-n">Danilo, Alex Telles e Weverton<span class="c">Botafogo e Grêmio; monitorados, sem proposta oficial</span></span><span class="st boato">Monitora</span></li>
-      <li><span class="mk-n">Nino, Joaquim e Emerson Palmieri<span class="c">Zagueiros e lateral experientes, em análise pela diretoria</span></span><span class="st boato">Em análise</span></li>
-    </ul>
-
-    <h3>Cobiçados</h3>
-    <ul class="mk-l">
-      <li><span class="mk-n">Bontempo<span class="c">O Santos pede R$ 185 milhões e já recusou o Nottingham Forest</span></span><span class="st fica">Fica por ora</span></li>
-    </ul>
-
-    <p class="sub">Fontes: <a href="https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/">Gazeta Esportiva</a>, <a href="https://tmc.com.br/esporte/mercado-da-bola-novidades-sao-paulo-corinthians-palmeiras-santos-2027/">TMC</a>, <a href="https://br.bolavip.com/santos/saiba-impacto-transfer-bans-santos-mercado">Bolavip</a>, <a href="https://www.terra.com.br/esportes/santos/santos-monitora-trio-de-peso-para-a-temporada-de-2027,c424d084b8aac2b6cb898a68c9ce16361rue86yg.html">Terra</a>, <a href="https://www.umdoisesportes.com.br/coritiba/alvo-neymar-jacy-triplicar-salario-saida-coritiba/">UmDois</a> e <a href="https://www.cnnbrasil.com.br/esportes/futebol/cbf-divulga-calendario-de-2027-com-paralisacao-para-copa-feminina-veja/">CNN Brasil</a> (datas da janela).</p>
-  </div>
+    <div class="cm" id="cm"><p class="cm-vazio">Carregando a Central do Mercado…</p></div>
+  <script type="application/json" id="mercado-dados">{
+ "atualizado": "07/12/2026 · 18h50",
+ "plano": {
+  "texto": "O plano é trazer uns 8 reforços experientes, livres no mercado e com salário menor, e liberar até 16 jogadores. Quase tudo depende da eleição de 12/12.",
+  "fonte": {
+   "v": "TMC",
+   "u": "https://tmc.com.br/esporte/mercado-da-bola-novidades-sao-paulo-corinthians-palmeiras-santos-2027/"
+  }
+ },
+ "itens": [
+  {
+   "tipo": "alvo",
+   "nome": "Jacy",
+   "pos": "ZAG",
+   "de": "Coritiba",
+   "status": "interesse",
+   "nota": "Indicado pelo pai de Neymar. Ainda não houve proposta: o clube espera a eleição.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "NSC Total",
+     "u": "https://www.nsctotal.com.br/esportes/santos-espera-eleicao-para-avancar-por-primeiro-reforco-para-a-libertadores-de-2027"
+    },
+    {
+     "v": "UmDois",
+     "u": "https://www.umdoisesportes.com.br/coritiba/alvo-neymar-jacy-triplicar-salario-saida-coritiba/"
+    }
+   ]
+  },
+  {
+   "tipo": "alvo",
+   "nome": "Danilo",
+   "pos": "VOL",
+   "de": "Botafogo",
+   "status": "monitorado",
+   "nota": "Está na lista para 2027, ainda sem proposta oficial.",
+   "data": "2026-12-01",
+   "fontes": [
+    {
+     "v": "Terra",
+     "u": "https://www.terra.com.br/esportes/santos/santos-monitora-trio-de-peso-para-a-temporada-de-2027,c424d084b8aac2b6cb898a68c9ce16361rue86yg.html"
+    }
+   ]
+  },
+  {
+   "tipo": "alvo",
+   "nome": "Alex Telles",
+   "pos": "LE",
+   "de": "Botafogo",
+   "status": "monitorado",
+   "nota": "Na mesma lista de Danilo, ainda sem proposta oficial.",
+   "data": "2026-12-01",
+   "fontes": [
+    {
+     "v": "Terra",
+     "u": "https://www.terra.com.br/esportes/santos/santos-monitora-trio-de-peso-para-a-temporada-de-2027,c424d084b8aac2b6cb898a68c9ce16361rue86yg.html"
+    }
+   ]
+  },
+  {
+   "tipo": "alvo",
+   "nome": "Weverton",
+   "pos": "GOL",
+   "de": "Grêmio",
+   "status": "monitorado",
+   "nota": "O clube quer um goleiro enquanto Brazão se recupera da cirurgia no ombro.",
+   "data": "2026-12-01",
+   "fontes": [
+    {
+     "v": "Terra",
+     "u": "https://www.terra.com.br/esportes/santos/santos-monitora-trio-de-peso-para-a-temporada-de-2027,c424d084b8aac2b6cb898a68c9ce16361rue86yg.html"
+    },
+    {
+     "v": "TMC",
+     "u": "https://tmc.com.br/esporte/mercado-da-bola-novidades-sao-paulo-corinthians-palmeiras-santos-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "alvo",
+   "nome": "Nino",
+   "pos": "ZAG",
+   "status": "analise",
+   "nota": "Zagueiro experiente, ex-Fluminense, em análise pela diretoria.",
+   "data": "2026-12-05",
+   "fontes": [
+    {
+     "v": "TMC",
+     "u": "https://tmc.com.br/esporte/mercado-da-bola-novidades-sao-paulo-corinthians-palmeiras-santos-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "alvo",
+   "nome": "Joaquim",
+   "pos": "ZAG",
+   "status": "analise",
+   "nota": "Outro zagueiro em análise pela diretoria.",
+   "data": "2026-12-05",
+   "fontes": [
+    {
+     "v": "TMC",
+     "u": "https://tmc.com.br/esporte/mercado-da-bola-novidades-sao-paulo-corinthians-palmeiras-santos-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "alvo",
+   "nome": "Emerson Palmieri",
+   "pos": "LE",
+   "status": "analise",
+   "nota": "Lateral experiente, em análise pela diretoria.",
+   "data": "2026-12-05",
+   "fontes": [
+    {
+     "v": "TMC",
+     "u": "https://tmc.com.br/esporte/mercado-da-bola-novidades-sao-paulo-corinthians-palmeiras-santos-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "saida",
+   "nome": "Lima",
+   "pos": "MEI",
+   "para": "Fluminense",
+   "status": "sai",
+   "nota": "Fim do empréstimo; o Santos não quer ficar com ele.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "Gazeta Esportiva",
+     "u": "https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "saida",
+   "nome": "Gabriel Menino",
+   "pos": "MEI",
+   "para": "Atlético-MG",
+   "status": "sai",
+   "nota": "Fim do empréstimo; o Santos não quer ficar com ele.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "Gazeta Esportiva",
+     "u": "https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "contrato",
+   "nome": "Coutinho",
+   "pos": "MEI",
+   "vence": "2026-12-15",
+   "status": "indefinido",
+   "nota": "Quer mais minutos na reta final; 2027 ainda está em aberto.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "Gazeta Esportiva",
+     "u": "https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "contrato",
+   "nome": "Neymar",
+   "pos": "MEI",
+   "vence": "2026-12-31",
+   "status": "tende",
+   "nota": "Quer ficar, mas liga a decisão à eleição e à permanência de Gabigol.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "Gazeta Esportiva",
+     "u": "https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/"
+    },
+    {
+     "v": "DGABC",
+     "u": "https://www.dgabc.com.br/Noticia/4372357/neymar-condiciona-renovacao-com-santos-a-eleicao-e-manutencao-de-atacante"
+    }
+   ]
+  },
+  {
+   "tipo": "contrato",
+   "nome": "Gabigol",
+   "pos": "ATA",
+   "vence": "2026-12-31",
+   "status": "indefinido",
+   "nota": "Emprestado pelo Cruzeiro. O ban trava a compra e o Cruzeiro resiste a renovar o empréstimo.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "Bolavip",
+     "u": "https://br.bolavip.com/santos/saiba-impacto-transfer-bans-santos-mercado"
+    },
+    {
+     "v": "Gazeta Esportiva",
+     "u": "https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "contrato",
+   "nome": "Willian Arão",
+   "pos": "VOL",
+   "vence": "2026-12-31",
+   "status": "encaminhado",
+   "nota": "Renovação automática de 1 ano: as metas foram batidas, faltam detalhes.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "Gazeta Esportiva",
+     "u": "https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "contrato",
+   "nome": "Cebolinha",
+   "pos": "ATA",
+   "vence": "2026-12-31",
+   "status": "encaminhado",
+   "nota": "Acordo verbal para renovar; a conversa formal fica para depois da eleição.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "Bolavip",
+     "u": "https://br.bolavip.com/santos/renato-gaucho-revela-contatos-com-everton-cebolinha-e-arthur"
+    },
+    {
+     "v": "Gazeta Esportiva",
+     "u": "https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "contrato",
+   "nome": "Arthur",
+   "pos": "VOL",
+   "vence": "2026-12-31",
+   "status": "encaminhado",
+   "nota": "Acordo verbal e opção de mais 1 ano, mas o Grêmio de Renato procurou.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "Bolavip",
+     "u": "https://br.bolavip.com/santos/renato-gaucho-revela-contatos-com-everton-cebolinha-e-arthur"
+    },
+    {
+     "v": "Gazeta Esportiva",
+     "u": "https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/"
+    }
+   ]
+  },
+  {
+   "tipo": "contrato",
+   "nome": "Cuca",
+   "pos": "TÉC",
+   "status": "indefinido",
+   "nota": "Contrato até dezembro. Pediu reunião para o dia seguinte à eleição; Teixeira quer mantê-lo.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "Bolavip",
+     "u": "https://br.bolavip.com/santos/cuca-reuniao-santos-eleicao-adia"
+    }
+   ]
+  },
+  {
+   "tipo": "contrato",
+   "nome": "Escobar",
+   "pos": "LE",
+   "status": "oficial",
+   "nota": "Renovou até o fim de 2027.",
+   "data": "2026-09-08",
+   "fontes": [
+    {
+     "v": "Gazeta Esportiva",
+     "u": "https://www.gazetaesportiva.com/times/santos/mercado-da-bola-do-santos-veja-chegadas-saidas-e-negociacoes-do-peixe/"
+    }
+   ]
+  },
+  {
+   "tipo": "cobicado",
+   "nome": "Bontempo",
+   "pos": "MEI",
+   "status": "fica",
+   "nota": "O Santos pede R$ 185 milhões e já recusou o Nottingham Forest.",
+   "data": "2026-12-07",
+   "fontes": [
+    {
+     "v": "Bolavip",
+     "u": "https://br.bolavip.com/santos/santos-quer-r-185-milhoes-para-negociar-gabriel-bontempo"
+    }
+   ]
+  }
+ ]
+}</script>
 <!-- AUTO:MERCADO:FIM -->
   </div>
   </details>
@@ -957,6 +1269,66 @@ ol.classList.add('ux');
 var q=document.querySelector('#noticias .news-quando');
 if(q){var mq=q.textContent.match(/(\d{2})\/(\d{2})\/(\d{4})\s*·\s*(\d{1,2}h\d{2})/);
   if(mq){var k=dif(+mq[1],+mq[2],+mq[3]);var dia=k===0?'hoje':k===-1?'ontem':'em '+mq[1]+'/'+mq[2];q.textContent='Atualizado '+dia+' às '+mq[4]+' · '+lis.length+' notícias'}}
+})();</script>
+<script>/* Central do Mercado: lê o JSON #mercado-dados e desenha placar, abas e jogadores */(function(){
+var box=document.getElementById('cm'),src=document.getElementById('mercado-dados');if(!box||!src)return;
+var D;try{D=JSON.parse(src.textContent)}catch(e){box.innerHTML='<p class="cm-vazio">Não deu para carregar a Central agora.</p>';return}
+var IT=(D.itens||[]).filter(function(x){return x&&x.nome&&x.tipo});
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function url(u){return/^https?:\/\//.test(u||'')?esc(u):'#'}
+function ddmm(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');return m?m[3]+'/'+m[2]:''}
+function dias(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');if(!m)return null;var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((new Date(+m[1],m[2]-1,+m[3])-t)/864e5)}
+var POS={GOL:'Goleiro',LD:'Lateral-direito',LE:'Lateral-esquerdo',ZAG:'Zagueiro',VOL:'Volante',MEI:'Meia',ATA:'Atacante','TÉC':'Técnico'};
+var ST={oficial:'Oficial',encaminhado:'Encaminhado',tende:'Tende a ficar',negociando:'Negociando',interesse:'Interesse',monitorado:'Monitorado',analise:'Em análise',indefinido:'Indefinido',sai:'Sai',fica:'Fica',melou:'Melou'};
+var ORD={oficial:0,negociando:1,encaminhado:2,interesse:3,tende:4,monitorado:5,analise:6,indefinido:7,sai:8,fica:9,melou:10};
+var CALOR={negociando:3,interesse:2,monitorado:1,analise:1};
+var NOMEC=['','Frio','Morno','Quente'];
+var ABAS=[{k:'chegada',t:'Chegadas'},{k:'alvo',t:'Na mira'},{k:'saida',t:'Saídas'},{k:'contrato',t:'Contratos'},{k:'cobicado',t:'Cobiçados'}];
+function de(k){return IT.filter(function(x){return x.tipo===k})}
+var SETA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function linha(x){
+  var st=ST[x.status]?x.status:'indefinido',lab=(x.tipo==='contrato'&&st==='oficial')?'Renovou':ST[st];
+  var pos=String(x.pos||'').toUpperCase(),mv=[];
+  if(POS[pos])mv.push(POS[pos]);
+  var mov='';
+  if(x.tipo==='chegada'||x.tipo==='alvo'){if(x.de)mov=esc(x.de)+SETA+'<b>Santos</b>'}
+  else if(x.tipo==='saida'){mov='<b>Santos</b>'+SETA+(x.para?esc(x.para):'a definir')}
+  var h='<li class="cm-it"><span class="cm-pos" aria-hidden="true">'+esc(pos||'?')+'</span><div class="cm-c">';
+  h+='<div class="cm-h"><b class="cm-n">'+esc(x.nome)+'</b><span class="cm-st s-'+st+'">'+lab+'</span></div>';
+  h+='<div class="cm-mv">'+esc(mv.join(' · '))+(mov?(mv.length?' · ':'')+mov:'')+'</div>';
+  if(x.nota)h+='<p class="cm-nt">'+esc(x.nota)+'</p>';
+  var pe=[];
+  if(x.tipo==='alvo'&&CALOR[st]){var c=CALOR[st];pe.push('<span class="cm-calor c'+c+'" title="Termômetro do negócio"><i></i><i></i><i></i><u>'+NOMEC[c]+'</u></span>')}
+  if(x.tipo==='contrato'&&x.vence&&st!=='oficial'){var n=dias(x.vence);if(n!==null)pe.push('<span class="cm-prazo">'+(n>1?'vence em '+n+' dias':n===1?'vence amanhã':n===0?'vence hoje':'venceu '+ddmm(x.vence))+'</span>')}
+  var fs=(x.fontes||[]).filter(function(f){return f&&f.v}).map(function(f){return'<a href="'+url(f.u)+'" target="_blank" rel="noopener">'+esc(f.v)+'</a>'});
+  if(fs.length||x.data)pe.push('<span>'+fs.join(' · ')+(x.data?(fs.length?' · ':'')+ddmm(x.data):'')+'</span>');
+  if(pe.length)h+='<div class="cm-f">'+pe.join('')+'</div>';
+  return h+'</div></li>';
+}
+function ordena(k,l){return l.slice().sort(function(a,b){
+  if(k==='contrato'){var ra=a.status==='oficial'?1:0,rb=b.status==='oficial'?1:0;if(ra!==rb)return ra-rb;var va=a.vence||'9999',vb=b.vence||'9999';if(va!==vb)return va<vb?-1:1}
+  if(k==='alvo'){var ca=CALOR[a.status]||0,cb=CALOR[b.status]||0;if(ca!==cb)return cb-ca}
+  var oa=ORD[a.status]==null?7:ORD[a.status],ob=ORD[b.status]==null?7:ORD[b.status];if(oa!==ob)return oa-ob;
+  return(b.data||'')<(a.data||'')?-1:(b.data||'')>(a.data||'')?1:0})}
+var VAZIO={chegada:'<b>Nenhum reforço oficial ainda.</b>Com o transfer ban, o Santos não consegue registrar jogador novo.',alvo:'<b>Ninguém na mira agora.</b>',saida:'<b>Nenhuma saída confirmada.</b>',contrato:'<b>Nenhum contrato em aberto.</b>',cobicado:'<b>Ninguém sendo assediado agora.</b>'};
+var nCh=de('chegada').length,nSa=de('saida').length,nMi=de('alvo').length,nAb=de('contrato').filter(function(x){return x.status!=='oficial'}).length;
+var atual=nCh?'chegada':(nMi?'alvo':'chegada');
+var abas=ABAS.filter(function(a){return a.k==='chegada'||de(a.k).length});
+var fontes={};IT.forEach(function(x){(x.fontes||[]).forEach(function(f){if(f&&f.v&&!fontes[f.v])fontes[f.v]=f.u})});
+if(D.plano&&D.plano.fonte&&D.plano.fonte.v&&!fontes[D.plano.fonte.v])fontes[D.plano.fonte.v]=D.plano.fonte.u;
+var top='<div class="cm-top"><div class="cm-eb">Placar do mercado<small>Atualizado '+esc(String(D.atualizado||'').replace(/\/\d{4}/,''))+'</small></div>'
+ +'<div class="cm-placar" role="img" aria-label="'+nCh+' chegadas e '+nSa+' saídas"><div><b>'+nCh+'</b><span>Chegadas</span></div><i aria-hidden="true">×</i><div><b>'+nSa+'</b><span>Saídas</span></div></div>'
+ +'<div class="cm-resumo"><span>'+nMi+' na mira</span><span>'+nAb+' contratos em aberto</span></div>'
+ +(D.plano&&D.plano.texto?'<p class="cm-plano">'+esc(D.plano.texto)+(D.plano.fonte&&D.plano.fonte.v?' <a href="'+url(D.plano.fonte.u)+'" target="_blank" rel="noopener">'+esc(D.plano.fonte.v)+'</a>':'')+'</p>':'')+'</div>';
+var tabs='<div class="cm-tabs" role="tablist" aria-label="Filtrar a Central do Mercado">'+abas.map(function(a){return'<button type="button" class="cm-tab" role="tab" id="cm-t-'+a.k+'" data-k="'+a.k+'" aria-controls="cm-lista">'+a.t+' <em>'+de(a.k).length+'</em></button>'}).join('')+'</div>';
+var leg='<div class="cm-leg">Termômetro: <b>frio</b>, <b>morno</b> ou <b>quente</b>, pela chance de o negócio sair segundo a imprensa. Boato só entra com fonte.<br>Fontes: '+Object.keys(fontes).map(function(v){return'<a href="'+url(fontes[v])+'" target="_blank" rel="noopener">'+esc(v)+'</a>'}).join(', ')+'.</div>';
+box.innerHTML=top+tabs+'<div id="cm-lista" role="tabpanel"></div>'+leg;
+var lista=document.getElementById('cm-lista'),bts=box.querySelectorAll('.cm-tab');
+function mostra(k,foco){atual=k;[].forEach.call(bts,function(b){var on=b.getAttribute('data-k')===k;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;if(on&&foco)b.focus();if(on)lista.setAttribute('aria-labelledby',b.id)});
+  var l=ordena(k,de(k));lista.innerHTML=l.length?'<ul class="cm-l">'+l.map(linha).join('')+'</ul>':'<p class="cm-vazio">'+VAZIO[k]+'</p>'}
+[].forEach.call(bts,function(b,i){b.addEventListener('click',function(){mostra(b.getAttribute('data-k'))});
+  b.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(j<0||j>=bts.length)return;e.preventDefault();mostra(bts[j].getAttribute('data-k'),true)})});
+mostra(atual);
 })();</script>
 </body>
 </html>
