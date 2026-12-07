@@ -110,6 +110,23 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .central .c-t{font-family:var(--display);font-weight:900;font-size:26px;text-transform:uppercase;color:#f5c400;line-height:1}
 .central .c-s{font-size:14px;line-height:1.4;opacity:.9}
 .central .c-b{font-weight:700;font-size:14px;color:#f5c400;margin-top:2px}
+.mk-topo{display:flex;gap:10px;margin-bottom:12px;align-items:stretch}
+.mk-topo .ct{flex:none}
+.mk-ban{flex:1;min-width:0;background:#2a1111;color:#f5f6f4;border-radius:14px;border-top:4px solid #e0453a;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.35}
+.mk-ban b{font-family:var(--display);font-weight:900;font-size:20px;text-transform:uppercase;color:#ff8a80;line-height:1}
+.mk-ban a{color:#f5f6f4;opacity:.7;font-size:12px;margin-top:auto}
+.mk h3{font-family:var(--display);font-weight:900;font-size:20px;text-transform:uppercase;letter-spacing:.02em;margin:16px 0 4px;color:var(--accent)}
+.mk-plano{margin:0;font-size:15px;line-height:1.45}.mk-plano a{font-size:12px;color:var(--muted)}
+.mk-vazio{margin:0;color:var(--muted);font-size:14px}
+.mk-l{list-style:none;margin:0;padding:0}
+.mk-l li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mk-l li:last-child{border-bottom:0}
+.mk-n{font-weight:700;font-size:16px;min-width:0}.mk-n .c{display:block;color:var(--muted);font-size:13px;font-weight:400;line-height:1.35;margin-top:2px}
+.st{flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:4px 8px;border-radius:999px;white-space:nowrap;margin-top:2px}
+.st.ok{background:#1c7c3c;color:#fff}.st.fica{background:#d9efe0;color:#145a2c}.st.neg{background:#f5c400;color:#0b0c0b}
+.st.ind{background:var(--line);color:var(--ink)}.st.boato{background:transparent;color:var(--muted);border:1.5px solid var(--muted)}.st.sai{background:#fbe0de;color:#a3221a}
+:root[data-theme="dark"] .st.fica{background:#173d25;color:#8fe0ab}:root[data-theme="dark"] .st.sai{background:#4a1714;color:#ff9a90}
+@media (max-width:360px){.mk-topo{flex-direction:column}.mk-topo .ct{width:auto}}
 .toprow2{display:flex;align-items:center;gap:10px;margin-top:12px}
 .toprow2 p{flex:1;margin:0!important}
 .espaco{display:block;margin-top:4px;opacity:.8}
@@ -140,7 +157,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <a href="#agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda</a>
     <a href="#copinha"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Copinha</a>
     <a href="#libertadores"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Libertadores</a>
-    <a href="#elenco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Elenco</a>
+    <a href="#mercado"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Mercado</a>
     <a href="#balanco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Balanço 2026</a>
     <a href="dados/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Central de dados</a>
   </div>
@@ -555,22 +572,53 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   </details>
 </section>
 
-<section id="elenco">
+<section id="mercado" aria-label="Janela de transferências">
   <details>
-  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><h2>Elenco</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><h2>Janela de transferências</h2><span class="hint"></span></summary>
   <div class="body">
-  <div class="card">
-    <p style="margin:0">Seis titulares da goleada têm vínculo vencendo em dezembro. Quase tudo depende da eleição do clube, em <strong>12/12</strong>.</p>
-    <ul class="list" style="margin-top:12px">
-      <li data-date="2026-12-15"><span class="d num">15/12</span><span class="m">Coutinho<span class="c">Clube quer renovar</span></span></li>
-      <li data-date="2026-12-31"><span class="d num">31/12</span><span class="m">Neymar<span class="c">Tendência de renovar, negociação só depois da eleição</span></span></li>
-      <li data-date="2026-12-31"><span class="d num">31/12</span><span class="m">Gabigol<span class="c">Emprestado pelo Cruzeiro, sem opção de compra fixada</span></span></li>
-      <li data-date="2026-12-31"><span class="d num">31/12</span><span class="m">Cebolinha, Arthur e Willian Arão<span class="c">Em aberto; Arão tem gatilho de renovação</span></span></li>
-      <li><span class="d">Saem</span><span class="m">Gabriel Menino e Lima<span class="c">Voltam para Atlético-MG e Fluminense</span></span></li>
-    </ul>
-    <p class="sub">Fontes: <a href="https://sports.sbt.com.br/noticia/santos/veja-a-situacao-contratual-de-astros-do-santos-1">SBT Sports</a> e <a href="https://www.mixvale.com.br/2026/11/27/santos-inicia-planejamento-para-2027-e-define-as-primeiras-duas-saidas-do-elenco-veja-nomes/">Mix Vale</a>.</p>
+<!-- AUTO:MERCADO:INICIO -->
+  <div class="mk-topo">
+    <div class="ct" data-date="2027-01-04"><b class="num">–</b><span class="u">dias</span><span class="l">Abre a janela</span><small>04/01 · fecha 02/03</small></div>
+    <div class="mk-ban"><b>Transfer ban</b><span>São 5 punições da Fifa ativas. Enquanto não resolver, o Santos não consegue registrar nenhum reforço.</span><a href="https://br.bolavip.com/santos/saiba-impacto-transfer-bans-santos-mercado">Bolavip</a></div>
   </div>
-</div>
+  <div class="card mk">
+    <p class="mk-plano">O plano é trazer uns 8 reforços experientes, livres no mercado e com salário menor, e liberar até 16 jogadores. Quase tudo depende da eleição de <strong>12/12</strong>. <a href="https://tmc.com.br/esporte/mercado-da-bola-novidades-sao-paulo-corinthians-palmeiras-santos-2027/">TMC</a></p>
+
+    <h3>Chegadas</h3>
+    <p class="mk-vazio">Nenhuma confirmada ainda.</p>
+
+    <h3>Saídas</h3>
+    <ul class="mk-l">
+      <li><span class="mk-n">Lima<span class="c">Volta ao Fluminense; o Santos não quer manter</span></span><span class="st sai">Sai</span></li>
+      <li><span class="mk-n">Gabriel Menino<span class="c">Volta ao Atlético-MG; o Santos não quer manter</span></span><span class="st sai">Sai</span></li>
+    </ul>
+
+    <h3>Fim de contrato</h3>
+    <ul class="mk-l">
+      <li data-date="2026-12-15"><span class="mk-n m">Coutinho<span class="c">Vínculo até 15/12; futuro em 2027 ainda em aberto</span></span><span class="st ind">Indefinido</span></li>
+      <li data-date="2026-12-31"><span class="mk-n m">Neymar<span class="c">Quer ficar; o pai diz que a chance de sair é zero</span></span><span class="st fica">Tende a ficar</span></li>
+      <li data-date="2026-12-31"><span class="mk-n m">Willian Arão<span class="c">Renovação automática de 1 ano: metas batidas, faltam detalhes</span></span><span class="st fica">Deve ficar</span></li>
+      <li data-date="2026-12-31"><span class="mk-n m">Cebolinha<span class="c">O clube quer renovar; conversa só depois da eleição</span></span><span class="st neg">Quer renovar</span></li>
+      <li data-date="2026-12-31"><span class="mk-n m">Arthur<span class="c">Contrato prevê mais 1 ano; Renato Gaúcho também procurou</span></span><span class="st ind">Indefinido</span></li>
+      <li data-date="2026-12-31"><span class="mk-n m">Gabigol<span class="c">Emprestado pelo Cruzeiro; o ban impede a compra e o Cruzeiro resiste a novo empréstimo</span></span><span class="st ind">Indefinido</span></li>
+    </ul>
+
+    <h3>Na mira</h3>
+    <ul class="mk-l">
+      <li><span class="mk-n">Jacy<span class="c">Zagueiro do Coritiba; Neymar já conversou com ele</span></span><span class="st boato">Interesse</span></li>
+      <li><span class="mk-n">Danilo, Alex Telles e Weverton<span class="c">Botafogo e Grêmio; monitorados, sem proposta oficial</span></span><span class="st boato">Monitora</span></li>
+      <li><span class="mk-n">Nino, Joaquim e Emerson Palmieri<span class="c">Zagueiros e lateral experientes, em análise pela diretoria</span></span><span class="st boato">Em análise</span></li>
+    </ul>
+
+    <h3>Cobiçados</h3>
+    <ul class="mk-l">
+      <li><span class="mk-n">Bontempo<span class="c">O Santos pede R$ 185 milhões e já recusou o Nottingham Forest</span></span><span class="st fica">Fica por ora</span></li>
+    </ul>
+
+    <p class="sub">Fontes: <a href="https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/">Gazeta Esportiva</a>, <a href="https://tmc.com.br/esporte/mercado-da-bola-novidades-sao-paulo-corinthians-palmeiras-santos-2027/">TMC</a>, <a href="https://br.bolavip.com/santos/saiba-impacto-transfer-bans-santos-mercado">Bolavip</a>, <a href="https://www.terra.com.br/esportes/santos/santos-monitora-trio-de-peso-para-a-temporada-de-2027,c424d084b8aac2b6cb898a68c9ce16361rue86yg.html">Terra</a>, <a href="https://www.umdoisesportes.com.br/coritiba/alvo-neymar-jacy-triplicar-salario-saida-coritiba/">UmDois</a> e <a href="https://www.cnnbrasil.com.br/esportes/futebol/cbf-divulga-calendario-de-2027-com-paralisacao-para-copa-feminina-veja/">CNN Brasil</a> (datas da janela).</p>
+  </div>
+<!-- AUTO:MERCADO:FIM -->
+  </div>
   </details>
 </section>
 
