@@ -1,0 +1,35 @@
+name: Últimas do Santos
+
+on:
+  schedule:
+    # a cada 10 minutos (o GitHub pode atrasar alguns minutos)
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ultimas
+  cancel-in-progress: false
+
+jobs:
+  ultimas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Buscar as manchetes
+        run: node scripts/ultimas.mjs
+      - name: Salvar no site se tiver manchete nova
+        run: |
+          git config user.name "robo-gol-do-peixe"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/ultimas.json
+          if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
+          git commit -m "Últimas: $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')"
+          git pull --rebase -q
+          git push

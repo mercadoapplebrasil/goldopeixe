@@ -132,6 +132,25 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .tnv-bt svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .tnv-lk{text-align:center;font-size:14px;font-weight:700;color:var(--ink);padding:4px 0}
 </style>
+<style id="ultCss">
+.ult{border-top:4px solid #f5c400;padding-bottom:10px}
+.ult-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ult-h h2{margin:0;display:flex;align-items:center;gap:9px;font-size:20px}
+.ult-h i{width:10px;height:10px;border-radius:50%;background:#d92d20;animation:ultp 1.6s ease-in-out infinite}
+@keyframes ultp{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.ult-h i{animation:none}}
+.ult-h small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.ult ol{list-style:none;margin:0;padding:0}
+.ult li{border-top:1px solid var(--line)}
+.ult li:first-child{border-top:0}
+.ult li a{display:block;padding:12px 0;color:var(--ink);text-decoration:none}
+.ult li span{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.ult li b{display:block;margin-top:3px;font-size:16.5px;line-height:1.3;font-weight:700}
+.ult li:first-child b{font-size:18.5px}
+.ult li em{font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:#d92d20;color:#fff;border-radius:99px;padding:1px 8px}
+.ult-m{width:100%;min-height:44px;margin-top:6px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}
+.ult-f{margin:10px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
+</style>
 </head>
 <body>
 
@@ -455,6 +474,31 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   </div>
   </details>
 </section>
+<section class="card ult" id="ultimas" aria-label="Últimas notícias do Santos" hidden>
+<div class="ult-h"><h2><i aria-hidden="true"></i>Últimas</h2><small id="ult-q">minuto a minuto</small></div>
+<ol id="ult-l"></ol>
+<button type="button" class="ult-m" id="ult-m" hidden>Ver mais manchetes</button>
+<p class="ult-f">Manchetes da imprensa, atualizadas sozinhas a cada 10 minutos. O toque abre a matéria no site de origem.</p>
+</section>
+<script>/* Últimas: lê dados/ultimas.json (robô do GitHub) e confere de novo a cada 2 minutos */(function(){
+if(!window.fetch) return; var S=document.getElementById("ultimas"),L=document.getElementById("ult-l"),Q=document.getElementById("ult-q"),M=document.getElementById("ult-m"),tudo=false,dados=null,visto=0;
+try{visto=+localStorage.getItem("peixe-ult")||0;}catch(e){}
+function ha(d){var m=Math.max(0,Math.round((Date.now()-d)/60000)); if(m<1) return "agora"; if(m<60) return "há "+m+" min"; var h=Math.floor(m/60); if(h<24) return "há "+h+" h"; return h<48?"ontem":"há "+Math.floor(h/24)+" dias";}
+function pinta(){ if(!dados||!dados.itens||!dados.itens.length){S.hidden=true;return;} S.hidden=false; L.textContent="";
+ var it=dados.itens.slice(0,tudo?20:6), novas=0;
+ it.forEach(function(x){ var t=Date.parse(x.q), li=document.createElement("li"), a=document.createElement("a"), b=document.createElement("b"), sp=document.createElement("span");
+  if(!/^https:\/\//.test(x.u)) return; a.href=x.u; a.target="_blank"; a.rel="noopener nofollow";
+  sp.textContent=ha(t)+" · "+x.f; b.textContent=x.t; a.appendChild(sp); a.appendChild(b);
+  if(visto&&t>visto){ li.className="nova"; novas++; var n=document.createElement("em"); n.textContent="nova"; sp.appendChild(n); }
+  li.appendChild(a); L.appendChild(li); });
+ M.hidden=tudo||dados.itens.length<=6; Q.textContent="conferido "+ha(Date.parse(dados.atualizado)).replace("agora","agora mesmo");
+ var topo=Date.parse(dados.itens[0].q); setTimeout(function(){ try{localStorage.setItem("peixe-ult",String(topo));}catch(e){} },4000); }
+function busca(){ fetch("dados/ultimas.json?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){ if(d){dados=d;pinta();} }).catch(function(){}); }
+M.addEventListener("click",function(){tudo=true;pinta();});
+busca(); setInterval(function(){ if(!document.hidden) busca(); },120000); setInterval(function(){ if(dados&&!document.hidden) pinta(); },60000);
+document.addEventListener("visibilitychange",function(){ if(!document.hidden) busca(); });
+})();</script>
+
 <figure class="lance" aria-label="Animação: jogador de branco bate o pênalti, o goleiro cai para o outro lado, e ele comemora com um soco no ar">
 <svg viewBox="0 0 360 150" aria-hidden="true">
   <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0c0b"/><stop offset="1" stop-color="#1b1d1b"/></linearGradient>
@@ -1499,7 +1543,7 @@ html.gv-aberto{overflow:hidden}
 <script>/* layout de computador: em tela larga, separa o conteúdo em coluna principal e lateral; em tela estreita, devolve tudo ao lugar */(function(){
 var main=document.querySelector('main.wrap');if(!main||!window.matchMedia)return;
 var mq=matchMedia('(min-width:1024px)');
-var A=['.tools','#noticias','#mercado','#ultimo','#resumo','#agenda','#copinha','#libertadores','#patrocinadores','#balanco'];
+var A=['.tools','#noticias','#ultimas','#mercado','#ultimo','#resumo','#agenda','#copinha','#libertadores','#patrocinadores','#balanco'];
 var B=['#cmd','#vermelho','#proximo','#contagem','figure.lance','a.central','#loteca','aside[aria-label="Indicação: Torcedor Premiado"]'];
 var desk=null,marks=[];
 function pega(l){return l.map(function(q){return main.querySelector(':scope > '+q)}).filter(Boolean)}
