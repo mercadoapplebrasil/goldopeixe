@@ -37,6 +37,9 @@ Quem está todo dia no CT Rei Pelé e na Vila. É onde aparece primeiro o que ac
 - Futebol Interior · futebolinterior.com.br (fichas, base e interior)
 - Máquina do Esporte · maquinadoesporte.com.br (negócios, patrocínio, eleição)
 - Mantos do Futebol · mantosdofutebol.com.br (camisas e coleções)
+- MKT Esportivo · mktesportivo.com (balanços, receitas e patrocínio)
+- Meio & Mensagem · meioemensagem.com.br (patrocínio e marketing)
+- Propmark · propmark.com.br (patrocínio e marketing)
 
 ## Nível 4 · Agregadores e portais de torcedor
 
@@ -55,11 +58,12 @@ Só para complementar. Nunca são a única fonte de um boato.
 2. Mercado: chegadas, saídas, renovações, empréstimos, contratos vencendo
 3. Comando: técnico, comissão, diretoria de futebol
 4. Política do clube: eleição, conselho, presidente
-5. Dinheiro: premiações, patrocínio, dívidas, punições (transfer ban), SAF
-6. Base: Meninos da Vila, sub-20, Copinha
-7. Feminino: Sereias da Vila
-8. Vila Belmiro, torcida, ingressos e sócio-torcedor
-9. Produtos e lançamentos (camisas, coleções)
+5. Dinheiro: premiações, dívidas, punições (transfer ban), SAF, balanço
+6. Patrocínio: máster, material esportivo, renovações, novos parceiros e saídas (alimenta o card Patrocinadores)
+7. Base: Meninos da Vila, sub-20, Copinha
+8. Feminino: Sereias da Vila
+9. Vila Belmiro, torcida, ingressos e sócio-torcedor
+10. Produtos e lançamentos (camisas, coleções)
 
 ## Regras
 
