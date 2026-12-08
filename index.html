@@ -260,6 +260,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </header>
 <nav class="nav" aria-label="Seções">
   <div class="nav-in">
+    <button type="button" class="nav-menu" id="menu-bt" aria-expanded="false" aria-controls="gaveta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     <a href="#noticias"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>Notícias</a>
     <a href="#mercado" class="hot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Mercado</a>
     <a href="#resumo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Temporada</a>
@@ -270,9 +271,18 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <a href="#copinha"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Copinha</a>
     <a href="#libertadores"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Libertadores</a>
     <a href="#balanco"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Balanço 2026</a>
+    <a href="#patrocinadores"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Patrocinadores</a>
     <a href="dados/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Central de dados</a>
   </div>
 </nav>
+<div class="gv" id="gaveta" hidden>
+  <div class="gv-fundo" data-fecha></div>
+  <div class="gv-painel" role="dialog" aria-modal="true" aria-labelledby="gv-tt">
+    <div class="gv-topo"><b id="gv-tt">Menu</b><button type="button" class="gv-x" data-fecha aria-label="Fechar o menu">×</button></div>
+    <nav class="gv-nav" aria-label="Categorias do site"></nav>
+    <div class="gv-pe"><button type="button" class="gv-tema">Trocar tema</button></div>
+  </div>
+</div>
 
 <section id="ntf" hidden aria-label="Notificações">
   <style>
@@ -1011,9 +1021,42 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   </details>
 </section>
 
+<section id="patrocinadores" aria-label="Patrocinadores">
+  <details>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><h2>Patrocinadores</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
+  <div class="pt">
+    <div class="pt-top"><span class="pt-eb">Patrocínio em 2025</span><b class="pt-big">R$ 117,9 mi</b><span class="pt-sub">17% da receita total de R$ 678,5 mi</span></div>
+    <h3 class="pt-h">Frente da camisa</h3>
+    <ul class="pt-l">
+      <li><div class="pt-r"><b>Agibank</b><span class="cm-st s-negociando">Tampão</span></div><span class="pt-d">Master por 8 jogos, até o fim do Brasileirão</span><span class="pt-v nd">Valor não divulgado</span></li>
+      <li><div class="pt-r"><b>Novibet</b><span class="cm-st s-melou">Suspenso</span></div><span class="pt-d">Contrato até 2029, parado desde a MP de setembro que proibiu as apostas on-line</span><span class="pt-v">R$ 35 mi fixos por ano</span></li>
+    </ul>
+    <h3 class="pt-h">Material esportivo</h3>
+    <ul class="pt-l">
+      <li><div class="pt-r"><b>Umbro</b><span class="cm-st s-oficial">Ativo</span></div><span class="pt-d">Fornece o uniforme até dez/2027</span><span class="pt-v">Mínimo de R$ 3 mi por ano, 20% de royalties e 45 mil peças</span></li>
+      <li><div class="pt-r"><b>Adidas</b><span class="cm-st s-encaminhado">A partir de 2028</span></div><span class="pt-d">Contrato de 2028 a 2033</span><span class="pt-v">Pode passar de R$ 250 mi em seis anos, com fixo, royalties e bônus</span></li>
+    </ul>
+    <h3 class="pt-h">Outros espaços</h3>
+    <ul class="pt-l">
+      <li><div class="pt-r"><b>Kicaldo</b><span class="cm-st s-oficial">Ativo</span></div><span class="pt-d">Mangas, até o fim de 2027. É a parceira mais antiga, desde 2019</span><span class="pt-v nd">Valor não divulgado</span></li>
+      <li><div class="pt-r"><b>Canção Alimentos</b><span class="cm-st s-oficial">Ativo</span></div><span class="pt-d">Clavícula, renovado até dez/2027</span><span class="pt-v nd">Valor não divulgado</span></li>
+      <li><div class="pt-r"><b>Saint-Gobain</b><span class="cm-st s-oficial">Ativo</span></div><span class="pt-d">Revezamento de Quartzolit, Tekbond e Placo, até o início de 2028</span><span class="pt-v nd">Valor não divulgado</span></li>
+    </ul>
+    <h3 class="pt-h">Saíram em 2026</h3>
+    <ul class="pt-l">
+      <li><div class="pt-r"><b>7K</b><span class="cm-st s-sai">Saiu</span></div><span class="pt-d">Master até janeiro, quando o contrato foi rompido</span><span class="pt-v">Pagou R$ 51 mi em 2025; o clube deixou de receber R$ 54 mi de 2026</span></li>
+      <li><div class="pt-r"><b>EQR, Nissei, Pley by Ney, Álamo e CorpX</b><span class="cm-st s-sai">Saíram</span></div><span class="pt-d">Deixaram a camisa em agosto</span><span class="pt-v">Cerca de R$ 18 mi a menos; só a Nissei pagava uns R$ 3,5 mi por ano</span></li>
+    </ul>
+    <p class="pt-fontes">Fontes: <a href="https://maquinadoesporte.com.br/?p=245345">Máquina do Esporte</a> (Agibank, Novibet, Kicaldo, Canção e Saint-Gobain), <a href="https://www.dgabc.com.br/Noticia/4350407/veto-das-bets-quais-clubes-buscaram-o-stf-para-tentar-derrubar-mp-de-lula">DGABC</a> (suspensão e 7K), <a href="https://trivela.com.br/brasil/santos-e-umbro-entre-pessimo-e-bom-especialistas-discordam-sobre-novo-acordo/">Trivela</a> (Umbro), <a href="https://www.gazetaesportiva.com/times/santos/santos-adidas-2028-contrato-seis-anos/">Gazeta Esportiva</a> e <a href="https://timesbrasil.com.br/esportes/santos-troca-umbro-por-adidas-em-contrato-que-pode-superar-r-250-milhoes/">Times Brasil</a> (Adidas), <a href="https://diariodocomercio.com.br/mix/neymar-encerra-contrato-com-o-santos-por-divida-nao-paga/">Diário do Comércio</a> (saídas de agosto) e <a href="https://www.mktesportivo.com/2026/04/santos-acelera-receitas-em-2025-com-retorno-a-elite-e-efeito-neymar/">MKT Esportivo</a> (balanço 2025). Atualizado em 08/12/2026.</p>
+  </div>
+  </div>
+  </details>
+</section>
 
 
-<aside class="card promo" aria-label="Indicação: Torcedor Premiado">
+
+<aside class="card promo" id="premiado" aria-label="Indicação: Torcedor Premiado">
   <div class="eyebrow"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Link de indicação</span><span class="age">18+</span></div>
   <div class="ph"><img src="logos/torcedor-premiado.jpg" alt="" width="56" height="56"><div><h3>Torcedor Premiado</h3><div class="tp-sub">Ajude o Peixão 🖤🤍</div></div></div>
   <p>Clube de benefícios por assinatura e patrocinador do Santos. Você escolhe o Peixe como time do coração e ganha com os gols dele.</p>
@@ -1091,6 +1134,49 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </a>
 </main>
 <style>
+/* botão Menu e gaveta lateral por categoria */
+.nav-menu{position:sticky;left:0;z-index:2;flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid #0b0c0b;background:#0b0c0b;color:#f5c400;font:700 14px var(--body);cursor:pointer;box-shadow:12px 0 10px -6px var(--bg)}
+.nav-menu svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.nav-menu:focus-visible{outline:3px solid #f5c400;outline-offset:2px}
+:root[data-theme="dark"] .nav-menu{background:#f5f6f4;border-color:#f5f6f4;color:#111312}
+html.gv-aberto{overflow:hidden}
+.gv{position:fixed;inset:0;z-index:60}
+.gv[hidden]{display:none}
+.gv-fundo{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .2s ease}
+.gv.on .gv-fundo{opacity:1}
+.gv-painel{position:absolute;top:0;bottom:0;left:0;width:min(86vw,340px);background:#0b0c0b;color:#f5f6f4;border-right:4px solid #f5c400;display:flex;flex-direction:column;transform:translateX(-104%);transition:transform .22s ease;overflow-y:auto;overscroll-behavior:contain}
+.gv.on .gv-painel{transform:none}
+@media (prefers-reduced-motion:reduce){.gv-painel,.gv-fundo{transition:none}}
+.gv-topo{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:16px 14px 10px 16px;background:#0b0c0b}
+.gv-topo b{font-family:"Bowlby One",var(--display);font-weight:400;font-size:26px;line-height:1;color:#f5c400}
+.gv-x{width:42px;height:42px;border-radius:999px;border:1px solid #2a2f2d;background:transparent;color:#f5f6f4;font-size:26px;line-height:1;cursor:pointer}
+.gv-x:focus-visible,.gv-tema:focus-visible{outline:3px solid #f5c400;outline-offset:2px}
+.gv-cat{margin:16px 16px 4px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#9aa3a0}
+.gv-nav a{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 16px;color:#f5f6f4;text-decoration:none;border-left:3px solid transparent}
+.gv-nav a:hover,.gv-nav a:focus-visible{background:#1d201f;border-left-color:#f5c400;outline:none}
+.gv-nav a svg{width:21px;height:21px;flex:none;color:#f5c400;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gv-nav a span{display:flex;flex-direction:column;min-width:0}
+.gv-nav a b{font-size:16px;font-weight:700;line-height:1.2}
+.gv-nav a small{font-size:12.5px;color:#9aa3a0;margin-top:2px;line-height:1.3}
+.gv-pe{margin-top:auto;padding:16px;border-top:1px solid #2a2f2d}
+.gv-tema{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;border:1px solid #2a2f2d;background:transparent;color:#f5f6f4;font:700 15px var(--body);cursor:pointer}
+/* Patrocinadores */
+.pt{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pt-top{background:#0b0c0b;color:#f5f6f4;border-top:4px solid #f5c400;padding:14px 16px 16px;text-align:center}
+.pt-eb{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#f5c400}
+.pt-big{display:block;font-family:"Bowlby One",var(--display);font-weight:400;font-size:42px;line-height:1.05;color:#f5c400;margin-top:6px}
+.pt-sub{display:block;font-size:14px;color:#c9cfcc;margin-top:4px}
+.pt-h{margin:0;padding:16px 16px 2px;font-family:var(--display);font-weight:900;font-size:19px;text-transform:uppercase;letter-spacing:.02em;color:var(--accent)}
+.pt-l{list-style:none;margin:0;padding:0 16px}
+.pt-l li{padding:11px 0;border-bottom:1px solid var(--line)}
+.pt-l li:last-child{border-bottom:0}
+.pt-r{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pt-r b{font-size:16.5px;font-weight:800;line-height:1.25}
+.pt-d{display:block;font-size:14px;color:var(--muted);margin-top:2px;line-height:1.35}
+.pt-v{display:block;font-size:14.5px;font-weight:700;margin-top:3px;line-height:1.35}
+.pt-v.nd{font-weight:600;color:var(--muted);font-size:13px}
+.pt-fontes{margin:6px 0 0;padding:12px 16px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.55}
+.pt-fontes a{color:var(--muted)}
 /* computador: duas colunas a partir de 1024px (o script logo depois do fim do main monta as colunas; o celular não muda) */
 @media (min-width:1024px){
   .top-in{max-width:1200px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:48px}
@@ -1119,7 +1205,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <script>/* layout de computador: em tela larga, separa o conteúdo em coluna principal e lateral; em tela estreita, devolve tudo ao lugar */(function(){
 var main=document.querySelector('main.wrap');if(!main||!window.matchMedia)return;
 var mq=matchMedia('(min-width:1024px)');
-var A=['.tools','#noticias','#mercado','#ultimo','#resumo','#agenda','#copinha','#libertadores','#balanco'];
+var A=['.tools','#noticias','#mercado','#ultimo','#resumo','#agenda','#copinha','#libertadores','#patrocinadores','#balanco'];
 var B=['#cmd','#proximo','#contagem','figure.lance','a.central','#loteca','aside[aria-label="Indicação: Torcedor Premiado"]'];
 var desk=null,marks=[];
 function pega(l){return l.map(function(q){return main.querySelector(':scope > '+q)}).filter(Boolean)}
@@ -1436,6 +1522,41 @@ if(cmd){
   cmd.innerHTML=t;cmd.hidden=false;
   cmd.addEventListener('click',function(){var s=document.getElementById('mercado'),d=s&&s.querySelector('details');if(d)d.open=true;mostra(nCh?'chegada':(nMi?'alvo':'chegada'))});
 }
+})();</script>
+<script>/* menu lateral: seções do site separadas por categoria */(function(){
+var bt=document.getElementById('menu-bt'),gv=document.getElementById('gaveta');if(!bt||!gv)return;
+var nav=gv.querySelector('.gv-nav'),painel=gv.querySelector('.gv-painel'),tema=gv.querySelector('.gv-tema');
+var CATS=[
+ ['Destaques',[['#noticias','Notícias','Resumo do dia, atualizado 3 vezes'],['#mercado','Central do Mercado','Chegadas, saídas e quem está na mira']]],
+ ['Jogos',[['#proximo','Próximo jogo','Data, adversário e contagem'],['#ultimo','Último jogo','Placar, gols e números'],['#agenda','Agenda','Os próximos compromissos'],['#contagem','Contagem regressiva','Eleição, sorteios e estreias']]],
+ ['Competições',[['#copinha','Copinha 2027','O sub-20 em janeiro'],['#libertadores','Pré-Libertadores','Sorteio e adversário']]],
+ ['Clube',[['#resumo','Resumo da temporada','Como está o time'],['#patrocinadores','Patrocinadores','Quem está na camisa e quanto paga'],['#balanco','Balanço 2026','Números da temporada'],['dados/','Central de dados','Tudo desde agosto, jogo a jogo']]],
+ ['Parceiros',[['#loteca','Bolão Loteca','Parceiro do site'],['#premiado','Torcedor Premiado','Link de indicação']]]
+];
+var EXTRA={'#loteca':'<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 7v12"/>','#premiado':'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'};
+function ico(h){var sv=document.querySelector('.nav a[href="'+h+'"] svg');if(sv){var c=sv.cloneNode(true);c.removeAttribute('class');return c.outerHTML}
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(EXTRA[h]||'<circle cx="12" cy="12" r="8"/>')+'</svg>'}
+var h='';CATS.forEach(function(c){var itens=c[1].filter(function(x){return x[0].charAt(0)!=='#'||document.getElementById(x[0].slice(1))});if(!itens.length)return;
+  h+='<p class="gv-cat">'+c[0]+'</p>'+itens.map(function(x){return'<a href="'+x[0]+'">'+ico(x[0])+'<span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></a>'}).join('')});
+nav.innerHTML=h;
+function rotTema(){var t=document.getElementById('tema');tema.textContent=t?t.textContent.trim()||'Trocar tema':'Trocar tema'}
+var fechando=null;
+function abre(){clearTimeout(fechando);rotTema();gv.hidden=false;document.documentElement.classList.add('gv-aberto');bt.setAttribute('aria-expanded','true');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){gv.classList.add('on');var f=nav.querySelector('a');if(f)f.focus({preventScroll:true})})})}
+function fecha(volta){gv.classList.remove('on');document.documentElement.classList.remove('gv-aberto');bt.setAttribute('aria-expanded','false');
+  fechando=setTimeout(function(){gv.hidden=true},240);if(volta)bt.focus({preventScroll:true})}
+bt.addEventListener('click',abre);
+gv.addEventListener('click',function(e){if(e.target.closest('[data-fecha]'))fecha(true)});
+document.addEventListener('keydown',function(e){if(gv.hidden)return;
+  if(e.key==='Escape'){fecha(true);return}
+  if(e.key==='Tab'){var f=painel.querySelectorAll('a,button'),p=f[0],u=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus()}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus()}}});
+nav.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var hr=a.getAttribute('href');
+  if(hr.charAt(0)!=='#'){fecha(false);return}
+  e.preventDefault();var s=document.getElementById(hr.slice(1));fecha(false);if(!s)return;
+  var d=s.matches('details')?s:s.querySelector('details');if(d)d.open=true;
+  setTimeout(function(){s.scrollIntoView({behavior:'smooth',block:'start'})},80)});
+tema.addEventListener('click',function(){var t=document.getElementById('tema');if(t)t.click();rotTema()});
 })();</script>
 </body>
 </html>
