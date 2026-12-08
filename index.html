@@ -63,6 +63,52 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Gol do Peixe", "alternateName": "Gol do Peixe · Santos", "url": "https://goldopeixe.com.br/", "inLanguage": "pt-BR", "description": "Site de torcedor com notícias, jogos, resultados e agenda do Santos, sempre com fonte."}</script>
+<style id="claroPeixe">
+/* manchete: a primeira notícia abre o site */
+.news.ux li.lead strong{font-family:"Bowlby One",var(--display);font-weight:400;font-size:27px;line-height:1.12;letter-spacing:.01em}
+.news.ux li.lead p{font-size:17px}
+.desk .news.ux li.lead strong{font-size:34px}
+/* modo claro (padrão): topo, manchete, lance e Central do Mercado claros */
+:root[data-theme="light"] .top{background:#fff;color:#111312}
+:root[data-theme="light"] .top::before{background:repeating-linear-gradient(90deg,#0b0c0b 0 22px,#fff 22px 44px);border-bottom-color:#0b0c0b}
+:root[data-theme="light"] .brand span{color:#d9a400}
+:root[data-theme="light"] .slogan{color:#7a5c00}
+:root[data-theme="light"] .tema{background:#fff;color:#111312;border-color:#d9a400}
+:root[data-theme="light"] .tema svg{stroke:#946f00}
+:root[data-theme="light"] .tema .lua{fill:#946f00}
+:root[data-theme="light"] .tema:focus-visible{outline-color:#111312}
+:root[data-theme="light"] .news.ux li.lead{background:#fff;color:#111312;border-color:var(--line);border-top-color:#f5c400;box-shadow:0 6px 18px rgba(17,19,18,.08)}
+:root[data-theme="light"] .news.ux li.lead p{color:#111312}
+:root[data-theme="light"] .news.ux li.lead .pe{border-top-color:var(--line)}
+:root[data-theme="light"] .news.ux li.lead a{color:#111312}
+:root[data-theme="light"] .news.ux li.lead .shr{background:#fff;color:#111312;border-color:var(--line)}
+:root[data-theme="light"] .news.ux li.lead .qd{color:var(--muted)}
+:root[data-theme="light"] .news.ux li.lead .qd.hj{color:var(--accent)}
+:root[data-theme="light"] .news.ux li.lead .t-elenco{background:#111312;color:#f5f6f4}
+:root[data-theme="light"] .news.ux li.lead .t-clube{box-shadow:inset 0 0 0 1.5px var(--muted);color:var(--muted)}
+:root[data-theme="light"] .resumo li{background:#fff;color:#111312;box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-theme="light"] .resumo li b,:root[data-theme="light"] .resumo li a{color:#7a5c00}
+:root[data-theme="light"] .cmd{background:#fff;color:#111312;border-color:var(--line);border-top-color:#f5c400}
+:root[data-theme="light"] .cmd-eb{color:#7a5c00}
+:root[data-theme="light"] .cmd-eb svg{stroke:#7a5c00}
+:root[data-theme="light"] .cmd-eb small,:root[data-theme="light"] .cmd-lb,:root[data-theme="light"] .cmd-mira .nm small,:root[data-theme="light"] .cmd-placar small{color:var(--muted)}
+:root[data-theme="light"] .cmd-placar b{color:#111312}
+:root[data-theme="light"] .cmd-placar i{color:#9aa3a0}
+:root[data-theme="light"] .cmd-info{border-left-color:var(--line)}
+:root[data-theme="light"] .cmd-info span{color:#2b302e}
+:root[data-theme="light"] .cmd-info b{color:#7a5c00}
+:root[data-theme="light"] .cmd-info .cmd-ban{color:#b3261e}
+:root[data-theme="light"] .cmd-mira{border-top-color:var(--line)}
+:root[data-theme="light"] .cmd .cm-calor i{background:#dcdfdc}
+:root[data-theme="light"] .cmd .cm-calor.c1{color:#2f62c9}
+:root[data-theme="light"] .cmd .cm-calor.c2{color:#a86500}
+:root[data-theme="light"] .cmd .cm-calor.c3{color:#b3261e}
+/* lance de dia */
+:root[data-theme="light"] .lance{background:#bfe0f7;border-color:var(--line)}
+:root[data-theme="light"] #ceu stop:first-child{stop-color:#8fc7f2}
+:root[data-theme="light"] #ceu stop:last-child{stop-color:#dff0fb}
+:root[data-theme="light"] .lance svg>g[fill="#2a2c2a"]{fill:#7f8f9c}
+</style>
 </head>
 <body>
 
@@ -368,6 +414,24 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @keyframes flash{0%,34%{opacity:0}36%{opacity:.35}46%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.lance *{animation-play-state:paused!important;animation-delay:-3.3s!important}}
 </style>
+<section id="noticias" aria-label="Resumo de notícias">
+  <details open>
+  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg><h2>Resumo de notícias</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="body">
+  <div class="news-quando">Atualizado em <!-- AUTO:NOTQUANDO:INICIO -->08/12/2026 · 13h36<!-- AUTO:NOTQUANDO:FIM --></div>
+<!-- AUTO:NOTICIAS:INICIO -->
+  <ol class="news">
+    <li><span class="nt">08/12 · Eleição</span><strong>Candidatos falam antes da eleição</strong><p>A Tribuna abriu entrevistas com os três candidatos, e Ivan Luduvice critica a gastança da diretoria; vota-se sábado.</p><a href="https://www.atribuna.com.br/esportes/santos-fc/o-problema-do-santos-fc-e-o-gasto-desordenado-da-atual-gest-o-diz-candidato-a-presidente-do-clube-ivan-luduvice-1.539450">A Tribuna</a></li>
+    <li><span class="nt">08/12 · Dinheiro</span><strong>Punições da Fifa travam o planejamento</strong><p>O Santos espera a eleição para decidir reforços e ainda lida com cinco punições da Fifa em vigor.</p><a href="https://www.lance.com.br/santos/entenda-os-planos-do-santos-para-a-proxima-temporada-e-os-desafios-nos-bastidores.html">Lance</a></li>
+    <li><span class="nt">08/12 · Gabigol</span><strong>Gabigol explica os cabelos loiros</strong><p>No Podpah, o atacante contou que o elenco pintou o cabelo por brincadeira e negou que isso pesou na derrota.</p><a href="https://www.gazetaesportiva.com/times/santos/gabigol-revela-bastidores-dos-cabelos-loiros-no-santos-e-rebate-criticas-so-foi-uma-resenha/">Gazeta Esportiva</a></li>
+    <li><span class="nt">07/12 · Mercado</span><strong>Santos prepara oferta por Danilo</strong><p>O Peixe avalia oferecer 5 milhões de euros, perdão de dívidas e jogadores ao Botafogo, mas só depois da eleição.</p><a href="https://www.terra.com.br/esportes/santos/santos-tenta-a-contratacao-de-danilo-com-proposta-expressiva-ao-botafogo,7f1e59cbacdf1da7f14f53b21d89e130rqlljj2v.html">Terra</a></li>
+    <li><span class="nt">07/12 · Clube</span><strong>Vila fecha para trocar o gramado</strong><p>As obras vão até fevereiro, e o Santos pediu para jogar na capital no começo do Paulistão.</p><a href="https://www.lance.com.br/santos/santos-solicita-a-fpf-para-mandar-jogos-em-sao-paulo-no-inicio-do-paulistao.html">Lance</a></li>
+    <li><span class="nt">05/12 · Sereias</span><strong>Sereias levam a Copa Paulista</strong><p>O time feminino venceu o Corinthians na decisão e ficou com a taça do torneio paralelo ao Paulistão.</p><a href="https://www.atribuna.com.br/esportes/santos-fc/sereias-da-vila-batem-o-corinthians-e-conquistam-copa-paulista-1.539242">A Tribuna</a></li>
+  </ol>
+ <!-- AUTO:NOTICIAS:FIM -->
+  </div>
+  </details>
+</section>
 <figure class="lance" aria-label="Animação: jogador de branco bate o pênalti, o goleiro cai para o outro lado, e ele comemora com um soco no ar">
 <svg viewBox="0 0 360 150" aria-hidden="true">
   <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0c0b"/><stop offset="1" stop-color="#1b1d1b"/></linearGradient>
@@ -402,24 +466,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 <a class="cmd" id="cmd" href="#mercado" hidden aria-label="Central do Mercado: abrir"></a>
 
-<section id="noticias" aria-label="Resumo de notícias">
-  <details open>
-  <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg><h2>Resumo de notícias</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-  <div class="body">
-  <div class="news-quando">Atualizado em <!-- AUTO:NOTQUANDO:INICIO -->08/12/2026 · 13h36<!-- AUTO:NOTQUANDO:FIM --></div>
-<!-- AUTO:NOTICIAS:INICIO -->
-  <ol class="news">
-    <li><span class="nt">08/12 · Eleição</span><strong>Candidatos falam antes da eleição</strong><p>A Tribuna abriu entrevistas com os três candidatos, e Ivan Luduvice critica a gastança da diretoria; vota-se sábado.</p><a href="https://www.atribuna.com.br/esportes/santos-fc/o-problema-do-santos-fc-e-o-gasto-desordenado-da-atual-gest-o-diz-candidato-a-presidente-do-clube-ivan-luduvice-1.539450">A Tribuna</a></li>
-    <li><span class="nt">08/12 · Dinheiro</span><strong>Punições da Fifa travam o planejamento</strong><p>O Santos espera a eleição para decidir reforços e ainda lida com cinco punições da Fifa em vigor.</p><a href="https://www.lance.com.br/santos/entenda-os-planos-do-santos-para-a-proxima-temporada-e-os-desafios-nos-bastidores.html">Lance</a></li>
-    <li><span class="nt">08/12 · Gabigol</span><strong>Gabigol explica os cabelos loiros</strong><p>No Podpah, o atacante contou que o elenco pintou o cabelo por brincadeira e negou que isso pesou na derrota.</p><a href="https://www.gazetaesportiva.com/times/santos/gabigol-revela-bastidores-dos-cabelos-loiros-no-santos-e-rebate-criticas-so-foi-uma-resenha/">Gazeta Esportiva</a></li>
-    <li><span class="nt">07/12 · Mercado</span><strong>Santos prepara oferta por Danilo</strong><p>O Peixe avalia oferecer 5 milhões de euros, perdão de dívidas e jogadores ao Botafogo, mas só depois da eleição.</p><a href="https://www.terra.com.br/esportes/santos/santos-tenta-a-contratacao-de-danilo-com-proposta-expressiva-ao-botafogo,7f1e59cbacdf1da7f14f53b21d89e130rqlljj2v.html">Terra</a></li>
-    <li><span class="nt">07/12 · Clube</span><strong>Vila fecha para trocar o gramado</strong><p>As obras vão até fevereiro, e o Santos pediu para jogar na capital no começo do Paulistão.</p><a href="https://www.lance.com.br/santos/santos-solicita-a-fpf-para-mandar-jogos-em-sao-paulo-no-inicio-do-paulistao.html">Lance</a></li>
-    <li><span class="nt">05/12 · Sereias</span><strong>Sereias levam a Copa Paulista</strong><p>O time feminino venceu o Corinthians na decisão e ficou com a taça do torneio paralelo ao Paulistão.</p><a href="https://www.atribuna.com.br/esportes/santos-fc/sereias-da-vila-batem-o-corinthians-e-conquistam-copa-paulista-1.539242">A Tribuna</a></li>
-  </ol>
- <!-- AUTO:NOTICIAS:FIM -->
-  </div>
-  </details>
-</section>
+
 
 <section id="mercado" aria-label="Central do Mercado">
   <details>
@@ -1527,7 +1574,7 @@ aplica();if(mq.addEventListener)mq.addEventListener('change',aplica);else if(mq.
   var d=document.getElementById('desce'); if(!d) return;
   function ver(){ var y=window.scrollY||document.documentElement.scrollTop; d.classList.toggle('some', y>120); }
   window.addEventListener('scroll',ver,{passive:true}); ver();
-  d.addEventListener('click',function(e){e.preventDefault(); var t=document.getElementById('noticias'); if(t) t.scrollIntoView({behavior:'smooth'}); d.classList.add('some');});
+  d.addEventListener('click',function(e){e.preventDefault(); window.scrollBy({top:Math.round(window.innerHeight*.8),behavior:'smooth'}); d.classList.add('some');});
 })();
 
 (function(){
