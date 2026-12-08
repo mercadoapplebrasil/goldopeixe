@@ -109,6 +109,29 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 :root[data-theme="light"] #ceu stop:last-child{stop-color:#dff0fb}
 :root[data-theme="light"] .lance svg>g[fill="#2a2c2a"]{fill:#7f8f9c}
 </style>
+<style id="tnvCss">
+.tnv{border-top:4px solid #c8102e;display:flex;flex-direction:column;gap:10px}
+.tnv.ok{border-top-color:#1c7c3c}
+.tnv-eb{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#c8102e}
+:root[data-theme="dark"] .tnv-eb{color:#ff8a80}
+.tnv-eb span{display:flex;align-items:center;gap:7px}
+.tnv-eb i{width:10px;height:10px;border-radius:50%;background:#c8102e}
+.tnv.ok .tnv-eb i{background:#1c7c3c}
+.tnv-eb small{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.tnv h3{margin:0;font-family:"Bowlby One",var(--display);font-weight:400;font-size:24px;line-height:1.12;text-transform:none}
+.tnv-r{margin:0;font-size:16px;line-height:1.4}
+.tnv-n{list-style:none;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tnv-n li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;min-width:0}
+.tnv-n b{display:block;font-family:"Bowlby One",var(--display);font-weight:400;font-size:22px;line-height:1.1;white-space:nowrap}
+.tnv-n li:first-child b{color:#c8102e}
+:root[data-theme="dark"] .tnv-n li:first-child b{color:#ff8a80}
+.tnv.ok .tnv-n li:first-child b{color:inherit}
+.tnv-n li:last-child b{font-size:14px;line-height:1.7}
+.tnv-n span{display:block;margin-top:4px;font-size:12px;line-height:1.25;color:var(--muted);font-weight:600}
+.tnv-bt{display:flex;justify-content:center;align-items:center;gap:6px;min-height:46px;border-radius:10px;background:#c8102e;color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.tnv-bt svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tnv-lk{text-align:center;font-size:14px;font-weight:700;color:var(--ink);padding:4px 0}
+</style>
 </head>
 <body>
 
@@ -468,6 +491,29 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 
 
+<aside class="card tnv" id="vermelho" aria-label="Santos no Time no Vermelho">
+<div class="tnv-eb"><span><i aria-hidden="true"></i>Time no Vermelho</span><small id="tnv-qd">Conferido em 08/12</small></div>
+<h3>O Santos pode contratar?</h3>
+<p class="tnv-r" id="tnv-r"><b>Hoje, não.</b> O clube tem 5 punições da Fifa em vigor e não pode registrar jogadores novos.</p>
+<ul class="tnv-n">
+<li><b id="tnv-f">5</b><span>punições da Fifa</span></li>
+<li><b id="tnv-a">0</b><span>bloqueios da CBF</span></li>
+<li><b id="tnv-d">R$ 999 mi</b><span id="tnv-dr">de dívida, a 8ª maior</span></li>
+</ul>
+<a class="tnv-bt" href="https://timenovermelho.com.br/santos/" target="_blank" rel="noopener">Ver a ficha do Santos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="tnv-lk" href="https://timenovermelho.com.br/" target="_blank" rel="noopener">E os rivais? Veja todos os clubes punidos</a>
+</aside>
+<script>/* Time no Vermelho: números do Santos direto do site parceiro; se não carregar, ficam os da última atualização */(function(){
+if(!window.fetch) return; var $=function(i){return document.getElementById(i)};
+fetch("https://timenovermelho.com.br/data/cartoes.json?t="+Math.floor(Date.now()/3600000)).then(function(r){return r.json()}).then(function(L){
+var c=(L||[]).filter(function(x){return x.id==="santos"})[0]; if(!c) return; var f=+c.fifa||0,a=+c.anresf||0;
+$("tnv-f").textContent=f; $("tnv-a").textContent=a;
+if(c.divida){ $("tnv-d").textContent="R$ "+c.divida.num+" "+c.divida.unidade; $("tnv-dr").textContent="de dívida, a "+c.divida.rank+"ª maior"; }
+var r=$("tnv-r"); r.textContent=""; var b=document.createElement("b");
+if(f+a>0){ b.textContent="Hoje, não."; r.appendChild(b); r.appendChild(document.createTextNode(" O clube tem "+(f?f+(f===1?" punição da Fifa":" punições da Fifa"):"")+(f&&a?" e ":"")+(a?a+(a===1?" bloqueio da CBF":" bloqueios da CBF"):"")+" em vigor e não pode registrar jogadores novos.")); }
+else { b.textContent="Hoje, sim."; r.appendChild(b); r.appendChild(document.createTextNode(" O Santos não tem punição da Fifa nem bloqueio da CBF em vigor.")); document.getElementById("vermelho").classList.add("ok"); }
+var h=new Date(); $("tnv-qd").textContent="Conferido em "+("0"+h.getDate()).slice(-2)+"/"+("0"+(h.getMonth()+1)).slice(-2);
+}).catch(function(){});})();</script>
 <section id="mercado" aria-label="Central do Mercado">
   <details>
   <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><h2>Central do Mercado</h2><span class="hint"></span></summary>
@@ -1435,7 +1481,7 @@ html.gv-aberto{overflow:hidden}
 var main=document.querySelector('main.wrap');if(!main||!window.matchMedia)return;
 var mq=matchMedia('(min-width:1024px)');
 var A=['.tools','#noticias','#mercado','#ultimo','#resumo','#agenda','#copinha','#libertadores','#patrocinadores','#balanco'];
-var B=['#cmd','#proximo','#contagem','figure.lance','a.central','#loteca','aside[aria-label="Indicação: Torcedor Premiado"]'];
+var B=['#cmd','#vermelho','#proximo','#contagem','figure.lance','a.central','#loteca','aside[aria-label="Indicação: Torcedor Premiado"]'];
 var desk=null,marks=[];
 function pega(l){return l.map(function(q){return main.querySelector(':scope > '+q)}).filter(Boolean)}
 function liga(){if(desk)return;var a=pega(A),b=pega(B),todos=a.concat(b);if(!todos.length)return;
