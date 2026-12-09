@@ -2,8 +2,13 @@ name: Últimas do Santos
 
 on:
   schedule:
-    # a cada 10 minutos (o GitHub pode atrasar alguns minutos)
-    - cron: '*/10 * * * *'
+    # a cada 10 minutos, fora dos minutos cheios (o GitHub atrasa ou pula rodadas nos horários de pico)
+    - cron: '4,14,24,34,44,54 * * * *'
+  # reserva: roda também a cada publicação no site (o push do próprio robô não dispara de novo)
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'dados/ultimas.json'
   workflow_dispatch:
 
 permissions:

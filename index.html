@@ -469,6 +469,13 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @keyframes flash{0%,34%{opacity:0}36%{opacity:.35}46%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.lance *{animation-play-state:paused!important;animation-delay:-3.3s!important}}
 </style>
+<section class="card ult" id="ultimas" aria-label="Últimas notícias do Santos" hidden>
+<div class="ult-h"><h2><i aria-hidden="true"></i>Últimas</h2><small id="ult-q">minuto a minuto</small></div>
+<ol id="ult-l"></ol>
+<button type="button" class="ult-m" id="ult-m" hidden>Ver mais manchetes</button>
+<p class="ult-f">Manchetes da imprensa, buscadas sozinhas ao longo do dia. O toque abre a matéria no site de origem.</p>
+</section>
+
 <section id="noticias" aria-label="Resumo de notícias">
   <details open>
   <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg><h2>Resumo de notícias</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -487,12 +494,6 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   </div>
   </details>
 </section>
-<section class="card ult" id="ultimas" aria-label="Últimas notícias do Santos" hidden>
-<div class="ult-h"><h2><i aria-hidden="true"></i>Últimas</h2><small id="ult-q">minuto a minuto</small></div>
-<ol id="ult-l"></ol>
-<button type="button" class="ult-m" id="ult-m" hidden>Ver mais manchetes</button>
-<p class="ult-f">Manchetes da imprensa, atualizadas sozinhas a cada 10 minutos. O toque abre a matéria no site de origem.</p>
-</section>
 <script>/* Últimas: lê dados/ultimas.json (robô do GitHub) e confere de novo a cada 2 minutos */(function(){
 if(!window.fetch) return; var S=document.getElementById("ultimas"),L=document.getElementById("ult-l"),Q=document.getElementById("ult-q"),M=document.getElementById("ult-m"),tudo=false,dados=null,visto=0;
 try{visto=+localStorage.getItem("peixe-ult")||0;}catch(e){}
@@ -504,7 +505,7 @@ function pinta(){ if(!dados||!dados.itens||!dados.itens.length){S.hidden=true;re
   sp.textContent=ha(t)+" · "+x.f; b.textContent=x.t; a.appendChild(sp); a.appendChild(b);
   if(visto&&t>visto){ li.className="nova"; novas++; var n=document.createElement("em"); n.textContent="nova"; sp.appendChild(n); }
   li.appendChild(a); L.appendChild(li); });
- M.hidden=tudo||dados.itens.length<=6; Q.textContent="conferido "+ha(Date.parse(dados.atualizado)).replace("agora","agora mesmo");
+ M.hidden=tudo||dados.itens.length<=6; Q.textContent="mais nova "+ha(Date.parse(dados.itens[0].q)).replace("agora","agora mesmo");
  var topo=Date.parse(dados.itens[0].q); setTimeout(function(){ try{localStorage.setItem("peixe-ult",String(topo));}catch(e){} },4000); }
 function busca(){ fetch("dados/ultimas.json?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){ if(d){dados=d;pinta();} }).catch(function(){}); }
 M.addEventListener("click",function(){tudo=true;pinta();});
@@ -1713,7 +1714,7 @@ html.gv-aberto{overflow:hidden}
 <script>/* layout de computador: em tela larga, separa o conteúdo em coluna principal e lateral; em tela estreita, devolve tudo ao lugar */(function(){
 var main=document.querySelector('main.wrap');if(!main||!window.matchMedia)return;
 var mq=matchMedia('(min-width:1024px)');
-var A=['.tools','#noticias','#ultimas','#mercado','#ultimo','#resumo','#agenda','#copinha','#libertadores','#patrocinadores','#balanco'];
+var A=['.tools','#ultimas','#noticias','#mercado','#ultimo','#resumo','#agenda','#copinha','#libertadores','#patrocinadores','#balanco'];
 var B=['#cmd','#vermelho','#proximo','#contagem','figure.lance','a.central','#loteca','#otp','aside[aria-label="Indicação: Torcedor Premiado"]'];
 var desk=null,marks=[];
 function pega(l){return l.map(function(q){return main.querySelector(':scope > '+q)}).filter(Boolean)}
