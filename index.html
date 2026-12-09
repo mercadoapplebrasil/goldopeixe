@@ -151,6 +151,19 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ult-m{width:100%;min-height:44px;margin-top:6px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}
 .ult-f{margin:10px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
 </style>
+<style id="otpCss">
+.otp{border-top:4px solid #f5c400;display:flex;flex-direction:column;gap:10px}
+.otp-eb{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.otp h3{margin:0;font-family:"Bowlby One",var(--display);font-weight:400;font-size:22px;line-height:1.15;text-transform:none}
+.otp p{margin:0;font-size:15.5px;line-height:1.4}
+.otp-c{display:flex;flex-direction:column;gap:8px}
+.otp-c code{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:10px 8px;border:2px dashed var(--ink);border-radius:10px;font-family:ui-monospace,Menlo,monospace;font-size:15px;font-weight:800;letter-spacing:.02em;white-space:nowrap;text-align:center;user-select:all;-webkit-user-select:all}
+.otp-c button{flex:none;min-height:46px;padding:0 14px;border-radius:10px;border:0;background:#111312;color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+:root[data-theme="dark"] .otp-c button{background:#f5f6f4;color:#111312}
+.otp-go{display:flex;justify-content:center;align-items:center;gap:6px;min-height:46px;border-radius:10px;background:#f5c400;color:#111312;font-weight:800;font-size:15px;text-decoration:none}
+.otp-go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.otp .otp-f{font-size:12px;color:var(--muted);line-height:1.4}
+</style>
 </head>
 <body>
 
@@ -1532,6 +1545,16 @@ var h=new Date(); $("tnv-qd").textContent="Conferido em "+("0"+h.getDate()).slic
 
 
 
+<aside class="card otp" id="otp" aria-label="Coleção Over The Pitch e Santos: cupom de 50%">
+<div class="otp-eb">Cupom para o torcedor</div>
+<h3>Coleção Over The Pitch x Santos com 50% de desconto</h3>
+<p>A marca de Seul lançou a primeira coleção com o Santos e dá um cupom de 50% para ajudar nas taxas de importação de quem compra do Brasil.</p>
+<div class="otp-c"><code id="otp-cod">OTPxSantosFC202750</code><button type="button" id="otp-bt">Copiar cupom</button></div>
+<a class="otp-go" href="https://overthepitch.global/" target="_blank" rel="noopener">Ir para a loja<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<p class="otp-f">Regras da loja: só para cadastrados no site, vale nos produtos do Santos com entrega no Brasil, e o frete fica fora do desconto. Loja estrangeira: o preço é em moeda de fora e a compra pode pagar imposto de importação.</p>
+</aside>
+<script>(function(){var b=document.getElementById("otp-bt"),c=document.getElementById("otp-cod");if(!b)return;b.addEventListener("click",function(){var t=c.textContent,ok=function(){b.textContent="Copiado!";setTimeout(function(){b.textContent="Copiar cupom"},2000)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok();}catch(e){}}});})();</script>
 <aside class="card promo" id="premiado" aria-label="Indicação: Torcedor Premiado">
   <div class="eyebrow"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Link de indicação</span><span class="age">18+</span></div>
   <div class="ph"><img src="logos/torcedor-premiado.jpg" alt="" width="56" height="56"><div><h3>Torcedor Premiado</h3><div class="tp-sub">Ajude o Peixão 🖤🤍</div></div></div>
@@ -1682,7 +1705,7 @@ html.gv-aberto{overflow:hidden}
 var main=document.querySelector('main.wrap');if(!main||!window.matchMedia)return;
 var mq=matchMedia('(min-width:1024px)');
 var A=['.tools','#noticias','#ultimas','#mercado','#ultimo','#resumo','#agenda','#copinha','#libertadores','#patrocinadores','#balanco'];
-var B=['#cmd','#vermelho','#proximo','#contagem','figure.lance','a.central','#loteca','aside[aria-label="Indicação: Torcedor Premiado"]'];
+var B=['#cmd','#vermelho','#proximo','#contagem','figure.lance','a.central','#loteca','#otp','aside[aria-label="Indicação: Torcedor Premiado"]'];
 var desk=null,marks=[];
 function pega(l){return l.map(function(q){return main.querySelector(':scope > '+q)}).filter(Boolean)}
 function liga(){if(desk)return;var a=pega(A),b=pega(B),todos=a.concat(b);if(!todos.length)return;
