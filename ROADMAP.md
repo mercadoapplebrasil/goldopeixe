@@ -15,6 +15,7 @@ Atualizado em 09/12/2026. Rotina, padrões e notificações: ver PADRAO.md no re
 - [x] Acessibilidade conferida (axe) nos dois modos de cor, em celular e computador: sem violação (09/12)
 - [x] Kit de identidade visual (09/12) no Drive › DESENVOLVEDOR › SITES › Gol do Peixe
 - [x] Rodapé menor (09/12), com os marcadores AUTO:DATA intactos
+- [x] **Versão 1.0 (10/12/2026): lançamento público.** O número da versão fica no rodapé; mudança grande daqui pra frente vira 1.1, 1.2…
 
 ## Próximos (em ordem)
 - [ ] Página por notícia ou por jogo, para o Google ter o que indexar além da home
