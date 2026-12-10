@@ -8,6 +8,7 @@ Atualizado em 09/12/2026. Rotina, padrões e notificações: ver PADRAO.md no re
 - [x] Atualização das notícias pela rotina (a cada 4 horas, só nas áreas AUTO do index.html)
 - [x] Modo claro (padrão) e escuro; botão de atualizar no modo app
 - [x] Notificações: cartão no topo, sw.js e aviso.json (05/12)
+- [x] Item "Notificações" no menu, com painel para ligar, escolher os tipos e desligar (10/12)
 - [x] A rotina de notícias publica o aviso.json quando entra notícia ainda não avisada, das 8h às 22h (09/12)
 - [x] SEO: título descritivo, h1, WebSite em dados estruturados (05/12)
 - [x] Search Console verificado e sitemap enviado (05/12)
