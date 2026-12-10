@@ -32,7 +32,6 @@
 @font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
 /* Plano: alvinegro de placar. Coluna única de celular (máx. 560px), blocos empilhados, números grandes em fonte de placar. */
 :root{--bg:#f3f4f2;--card:#ffffff;--ink:#111312;--muted:#5d6462;--line:#dcdfdc;--accent:#946f00;--accent-ink:#ffffff;--win:#1c7c3c;--draw:#8a6d00;--loss:#b3261e;--inv:#111312;--inv-ink:#f5f6f4;--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c0e0d;--card:#171a19;--ink:#f1f3f1;--muted:#9aa3a0;--line:#2a2f2d;--accent:#f5c400;--accent-ink:#111312;--win:#5fd08a;--draw:#e0c050;--loss:#ff8a80;--inv:#f1f3f1;--inv-ink:#111312}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0c0e0d;--card:#171a19;--ink:#f1f3f1;--muted:#9aa3a0;--line:#2a2f2d;--accent:#f5c400;--accent-ink:#111312;--win:#5fd08a;--draw:#e0c050;--loss:#ff8a80;--inv:#f1f3f1;--inv-ink:#111312}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
@@ -171,8 +170,20 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .otp-go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .otp .otp-f{font-size:12px;color:var(--muted);line-height:1.4}
 </style>
+<!--padrao-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gol do Peixe">
+<meta property="og:image:alt" content="Gol do Peixe: notícias, jogos e agenda do Santos">
+<meta name="twitter:title" content="Gol do Peixe">
+<meta name="twitter:description" content="Aqui é golaço de informação do Peixe: jogos, agenda e notícias do Santos com fonte.">
+<meta name="twitter:image" content="https://goldopeixe.com.br/og.jpg">
+<style id="padrao">.pular{position:absolute;left:12px;top:-80px;z-index:99999;background:#fff;color:#111;padding:10px 16px;border-radius:10px;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}.pular:focus{top:12px;outline:3px solid #1a73e8}</style>
+<!--/padrao-->
 </head>
 <body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
 <style>
 .top{background:var(--inv);color:var(--inv-ink);padding:18px 16px 14px}
@@ -433,7 +444,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   </div>
 </section>
 
-<main class="wrap" style="padding-top:18px">
+<main id="conteudo" class="wrap" style="padding-top:18px">
 
 <style>
 .card.resumo{background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -1049,7 +1060,7 @@ var h=new Date(); $("tnv-qd").textContent="Conferido em "+("0"+h.getDate()).slic
 </style>
 <section id="contagem" class="contagem" aria-label="Contagem regressiva">
   <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Contagem regressiva</h2>
-  <div class="cts">
+  <div class="cts" tabindex="0" role="region" aria-label="Contagem regressiva: deslize para ver todas as datas">
 <!-- AUTO:CONTAGEM:INICIO -->
       <div class="ct" data-date="2026-12-12"><b class="num">–</b><span class="u">dias</span><span class="l">Eleição do Santos</span><small>12/12</small></div>
       <div class="ct" data-date="2026-12-13"><b class="num">–</b><span class="u">dias</span><span class="l">Futuro do Cuca</span><small>13/12 · reunião</small></div>
@@ -1142,7 +1153,7 @@ var h=new Date(); $("tnv-qd").textContent="Conferido em "+("0"+h.getDate()).slic
 .ext ul{list-style:none;margin:0;padding:0}
 .ext li,.ext-t{display:flex;justify-content:space-between;gap:8px;padding:2px 0;font-variant-numeric:tabular-nums}
 .ext li b{font-weight:700}
-.ext-t{border-top:1px solid var(--line);padding-top:5px;margin-top:2px;font-weight:700}.ext-t b{color:#e8762c}
+.ext-t{border-top:1px solid var(--line);padding-top:5px;margin-top:2px;font-weight:700}.ext-t b{color:#b04a08}[data-theme="dark"] .ext-t b{color:#e8762c}
 .tp-sub{font-weight:700;font-size:15px;margin-top:3px}
 .tp-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:15px}
 .ph{display:flex;align-items:center;gap:12px}.ph img{flex:none;border-radius:12px;object-fit:cover}
@@ -1912,15 +1923,14 @@ aplica();if(mq.addEventListener)mq.addEventListener('change',aplica);else if(mq.
 
 (function(){
   var b=document.getElementById('tema'); if(!b) return;
-  var root=document.documentElement, mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
-  function atual(){var t=root.getAttribute('data-theme'); return t?t:(mq&&mq.matches?'dark':'light');}
+  var root=document.documentElement;
+  function atual(){return root.getAttribute('data-theme')==='dark'?'dark':'light';}
   function pinta(){var t=atual(); var sol=b.querySelector('.sol'), lua=b.querySelector('.lua');
     /* mostra o tema para onde vai */
     sol.style.display=t==='dark'?'':'none'; lua.style.display=t==='dark'?'none':'';
     b.lastElementChild.textContent=t==='dark'?'Modo claro':'Modo escuro';
     b.setAttribute('aria-pressed',t==='dark');}
   b.addEventListener('click',function(){var n=atual()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('peixe-tema',n)}catch(e){} pinta();});
-  if(mq&&mq.addEventListener) mq.addEventListener('change',pinta);
   pinta();
 })();
 </script>
