@@ -73,5 +73,25 @@
    "u": "https://www.atribuna.com.br/esportes/santos-fc/socios-do-santos-cobram-gest-o-responsavel-e-time-competitivo-1.539994"
   }
  ],
- "resultado": null
+ "resultado": {
+  "vencedor": 3,
+  "votos": [
+   {
+    "n": 1,
+    "votos": 2732
+   },
+   {
+    "n": 2,
+    "votos": 1281
+   },
+   {
+    "n": 3,
+    "votos": 6061
+   }
+  ],
+  "fonte": "Lance!",
+  "url": "https://www.lance.com.br/santos/marcelo-teixeira-e-reeleito-presidente-do-santos.html",
+  "quando": "12/12/2026 17h37",
+  "outros": "10.190 sócios votaram; 33 brancos e 83 nulos"
+ }
 }
