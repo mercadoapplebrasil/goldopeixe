@@ -21,3 +21,9 @@
 - Regras: candidatos sempre na ordem do número da chapa, com o mesmo espaço; só fato com fonte; nada que indique favorito antes do resultado.
 - Resultado: só com divulgação oficial e fonte que traga os votos das três chapas. Preencher `resultado` em `dados/eleicao.json`: `{"vencedor": número da chapa, "votos": [{"n":1,"votos":0},{"n":2,"votos":0},{"n":3,"votos":0}], "fonte": "veículo", "url": "link", "quando": "12/12/2026 18h40", "conselho": "frase opcional sobre as cadeiras do Conselho"}`. Enquanto for `null`, o site mostra "apuração".
 - Fatos do dia (opcional): lista `lances`, cada um com `h` (hora), `t` (texto), `f` (fonte) e `u` (link).
+
+## Camisas dos craques no topo (11/12/2026)
+- A camisa NEYMAR 10 fica sempre no topo. Embaixo dela entram camisas menores dos jogadores de nível estrela que renovaram ou foram contratados OFICIALMENTE (pedido do Vila; os primeiros candidatos são Gabigol e Coutinho, quando renovarem).
+- A lista é o JSON entre `<!-- AUTO:CAMISAS:INICIO -->` e `<!-- AUTO:CAMISAS:FIM -->` (`id="camisas-dados"`), no máximo 4 itens: `{"nome":"Gabigol","num":"9","motivo":"renovou" ou "chegou","data":"AAAA-MM-DD","fonte":{"v":"Santos FC","u":"link do anúncio"}}`. Lista vazia `[]` = só a do Neymar.
+- Só entra com anúncio oficial do clube ou do jogador. Boato, "encaminhado" e "acordo verbal" não entram. Sai da lista quem deixar o clube.
+- O texto "Em breve: grupo no WhatsApp" saiu do topo; o `<span class="espaco">` fica vazio (o relógio de Brasília depende dele).
