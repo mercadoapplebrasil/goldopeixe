@@ -1,0 +1,52 @@
+{
+ "abre": "2026-12-12T10:00:00-03:00",
+ "fecha": "2026-12-12T17:00:00-03:00",
+ "homenagem": "2026-12-13",
+ "mandato": "2027-2029",
+ "chapas": [
+  {
+   "n": 1,
+   "nome": "Lutar com fé e com ardor",
+   "presidente": "Ivan Luduvice",
+   "vice": "Wladimir Mattos",
+   "lado": "Oposição"
+  },
+  {
+   "n": 2,
+   "nome": "Aliança santista",
+   "presidente": "Maurício Maruca",
+   "vice": "José Renato Quaresma",
+   "lado": "Oposição"
+  },
+  {
+   "n": 3,
+   "nome": "Aqui é Santos",
+   "presidente": "Marcelo Teixeira",
+   "vice": "Fernando Bonavides",
+   "lado": "Atual presidente, tenta a reeleição"
+  }
+ ],
+ "como": [
+  "Votação das 10h às 17h (horário de Brasília), presencial ou pela internet.",
+  "Presencial: totens no ginásio da Vila Belmiro.",
+  "Internet: site oficial da eleição, votasantosfc.com.br.",
+  "Vota o sócio do Sócio Rei com 18 anos ou mais, pelo menos 3 anos de associação e mensalidades em dia até 7/12.",
+  "Também são eleitas as 150 cadeiras do Conselho Deliberativo. Chapa com 50% dos votos leva todas; sem isso, a divisão é proporcional."
+ ],
+ "fontes": [
+  {
+   "n": "Terra",
+   "u": "https://www.terra.com.br/esportes/santos/como-funciona-a-eleicao-no-santos-entenda-formato-e-veja-candidatos-a-presidente,ccda1251fa24c4524620af5a624bcff7ilvrktqo.html"
+  },
+  {
+   "n": "CBN Santos",
+   "u": "https://www.cbnsantos.com.br/noticias/esporte/eleicao-do-santos.html"
+  },
+  {
+   "n": "Diário do Grande ABC",
+   "u": "https://www.dgabc.com.br/Noticia/4373584/como-funciona-a-eleicao-no-santos-entenda-formato-e-veja-candidatos-a-presidente"
+  }
+ ],
+ "lances": [],
+ "resultado": null
+}

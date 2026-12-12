@@ -14,3 +14,10 @@
 ## Configurar notificações (por tipo)
 - O bloco <!--ntfcfg--> no fim do index.html mostra, para quem já ativou, o menu "Configurar notificações" antes do rodapé. Tipos deste site: `noticia` e `jogo`.
 - O aviso.json pode levar `"tipo"`. Sem tipo, vale `noticia`. Em dia de jogo do Santos (início e placar final), publicar com `"tipo": "jogo"`, senão quem desligou as notícias fica sem o aviso do jogo.
+
+## Especial da eleição (12 e 13/12/2026)
+- Bloco `<!--eleicao-->` no topo do index.html, logo depois da frase de missão. Lê `dados/eleicao.json` e muda sozinho pela hora de Brasília: véspera, contagem até as 10h, votação aberta (10h às 17h), apuração, resultado e, no domingo 13/12, a homenagem ao eleito. Em 14/12 some sozinho.
+- NÃO apagar nem editar o bloco nas atualizações de notícias. As manchetes da eleição saem sozinhas do `dados/ultimas.json`.
+- Regras: candidatos sempre na ordem do número da chapa, com o mesmo espaço; só fato com fonte; nada que indique favorito antes do resultado.
+- Resultado: só com divulgação oficial e fonte que traga os votos das três chapas. Preencher `resultado` em `dados/eleicao.json`: `{"vencedor": número da chapa, "votos": [{"n":1,"votos":0},{"n":2,"votos":0},{"n":3,"votos":0}], "fonte": "veículo", "url": "link", "quando": "12/12/2026 18h40", "conselho": "frase opcional sobre as cadeiras do Conselho"}`. Enquanto for `null`, o site mostra "apuração".
+- Fatos do dia (opcional): lista `lances`, cada um com `h` (hora), `t` (texto), `f` (fonte) e `u` (link).
