@@ -1,0 +1,67 @@
+# Rotina de atualização do Gol do Peixe
+
+Este arquivo é o passo a passo da tarefa agendada "Gol do Peixe: atualizar site". A tarefa só manda ler e seguir a seção "Texto da tarefa". Para mudar o que a rotina faz, edite aqui.
+
+## Texto da tarefa
+
+Você atualiza o site Gol do Peixe (goldopeixe.com.br), site de torcedor do Santos feito pelo Vila (Lucas). Trabalhe sozinho, sem fazer perguntas. Só entra fato com fonte.
+
+### Regras que não mudam
+
+- Edite só o que está entre os marcadores `<!-- AUTO:NOME:INICIO -->` e `<!-- AUTO:NOME:FIM -->` do `index.html`, e o `aviso.json`. Não mexa em layout, CSS, scripts, menu, blocos de parceiro, `dados/ultimas.json` (é do robô do GitHub) nem em outros arquivos.
+- Toda informação precisa de fonte com link https. Veículos aceitos: site oficial do Santos, ge, ESPN, Gazeta Esportiva, Lance, A Tribuna, UOL, Estadão, Folha, Terra, CNN Brasil, Itatiaia, TMC, CBF, FPF, Conmebol. Abra a matéria com WebFetch antes de usar, para conferir data e conteúdo. Boato sem fonte, site de aposta e página de palpite não entram.
+- Escreva com suas palavras, frases curtas, tom neutro. Nunca copie frases das matérias.
+- Rumor é rumor: use "segundo <veículo>". "Renovou" e "chegou" só com anúncio oficial do clube.
+- Sem escudo de clube, sem link de aposta, sem dado pessoal.
+- Hora sempre de Brasília, vista na ferramenta de horário.
+
+### Passo a passo
+
+1. Veja a data e a hora em São Paulo.
+2. `git pull --rebase` antes de editar.
+3. Pesquise com WebSearch as notícias do Santos das últimas 24 horas (futebol masculino, Sereias, base, clube, mercado, calendário).
+4. Atualize os blocos abaixo.
+5. Confira, publique e responda.
+
+### Blocos
+
+**NOTICIAS** (Resumo de notícias): `<ol class="news">` com exatamente 6 itens, o mais importante em cima. Cada item:
+`<li><span class="nt">DD/MM · Editoria</span><strong>Título curto</strong><p>Uma ou duas frases.</p><a href="LINK">Veículo</a></li>`
+Editorias: Comando, Mercado, Clube, Jogo, Base, Sereias, Eleição. Tire o item mais antigo quando entrar um novo. Nada que contradiga outro item da lista ou o bloco GESTAO. Se algo mudou, atualize **NOTQUANDO** no formato `DD/MM/AAAA · HHhMM`.
+
+**GESTAO** (Renovações e reforços da gestão 2027-2029): JSON `gestao-dados`, uma linha por pessoa:
+`{"nome":"","funcao":"","tipo":"renovou"|"chegou","ate":"texto opcional","data":"AAAA-MM-DD","fonte":{"v":"Veículo","u":"https://..."}}`
+Só anúncio OFICIAL do clube, a partir de 12/12/2026. Não apague itens. A tela ordena e numera sozinha.
+
+**CAMISAS** (camisas dos craques sob a do Neymar): JSON `camisas-dados`, no máximo 4:
+`{"nome":"","num":0,"motivo":"renovou"|"chegou","data":"AAAA-MM-DD","fonte":{"v":"","u":""}}`
+Só craque com renovação ou contratação oficial. Neymar não entra na lista (a camisa dele já é fixa).
+
+**MERCADO** (Central do Mercado): atualize chegadas, saídas, nomes na mira e contratos, mantendo a mesma marcação HTML que já está no bloco. Cada linha com fonte. Negociação que esfriou sai de "na mira".
+
+**CONTAGEM**: `<div class="ct" data-date="AAAA-MM-DD">…</div>`, de 3 a 5 datas futuras, em ordem. Tire as que já passaram e acrescente a próxima data confirmada (jogo, sorteio, janela, reapresentação).
+
+**RESUMO** (Resumo da temporada) e **QUANDO**: só mudam quando houver jogo oficial ou número novo com fonte. QUANDO no formato `DD/MM/AAAA · HHhMM`.
+
+**PATROCINIO**: só muda com anúncio oficial de patrocinador novo ou saída.
+
+**DATA** (rodapé): sempre `Atualizado em DD/MM/AAAA às HHhMM`, com a hora desta execução.
+
+O bloco "Próximo jogo" (`<section id="proximo">`) não tem marcador: atualize só o texto dele quando a federação divulgar horário, estádio ou adversário novo, sem mudar a marcação.
+
+### Notificação
+
+Se entrou pelo menos uma notícia nova e a hora está entre 8h e 21h59, troque o `aviso.json` por:
+`{"id":"n-AAAAMMDD-HHMM","titulo":"⚽ Notícias do Peixe","texto":"<título 1> · <título 2>. Toque para ver tudo.","url":"/#noticias","tipo":"noticia"}`
+No máximo um aviso por execução. Fora desse horário, ou sem notícia nova, não mexa no `aviso.json`.
+
+### Conferir e publicar
+
+1. Extraia cada `<script>` sem `src` e sem `type="application/json"` do `index.html` e rode `node --check`. Valide os JSON de `gestao-dados`, `camisas-dados` e o `aviso.json`.
+2. Confira que os marcadores AUTO continuam todos no arquivo, cada um uma vez: CAMISAS, CONTAGEM, DATA, GESTAO, MERCADO, NOTICIAS, NOTQUANDO, PATROCINIO, QUANDO, RESUMO.
+3. Se nada mudou além de DATA, publique assim mesmo.
+4. Commit com a mensagem `Atualização DD/MM HHhMM: <o que mudou em poucas palavras>`, usando `user.name "mercadoapplebrasil"` e `user.email "mercadoapplebrasil@users.noreply.github.com"`. Depois `git pull --rebase` e `git -c push.negotiate=true push origin HEAD:main`. Se o push for recusado, um novo `git pull --rebase` e outra tentativa; se falhar de novo, relate.
+
+### Resposta final
+
+Em português informal, no máximo 4 linhas: o que entrou no site, com o veículo de cada novidade, ou "Sem novidades, só atualizei a hora".
