@@ -475,41 +475,6 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </section>
 
 <main id="conteudo" class="wrap" style="padding-top:18px">
-<!--cuca--><style>
-#cuca{background:#0f3d2a;color:#f4f7f2;border-radius:18px;padding:18px 16px 16px;margin:0 0 18px;border:3px solid #c9a227;position:relative;overflow:hidden}
-#cuca[hidden]{display:none}
-#cuca svg.cu-campo{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
-#cuca>*:not(svg){position:relative}
-#cuca .cu-selo{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#f4f7f2;color:#0f3d2a;border-radius:99px;padding:5px 11px}
-#cuca h2{font-family:"Bowlby One",var(--display);font-weight:400;font-size:clamp(34px,9vw,60px);line-height:.98;text-transform:uppercase;color:#fff;margin:10px 0 6px}
-#cuca h2 em{font-style:normal;color:#f5c400}
-#cuca p.cu-sub{font-size:16px;line-height:1.45;margin:0;color:#dfe8df;max-width:60ch}
-#cuca .cu-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px}
-@media(max-width:560px){#cuca .cu-n{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#cuca .cu-n div{background:rgba(0,0,0,.28);border:1px dashed rgba(255,255,255,.45);border-radius:12px;padding:10px 8px;text-align:center}
-#cuca .cu-n b{display:block;font-family:"Bowlby One",var(--display);font-weight:400;font-size:28px;line-height:1;color:#f5c400;font-variant-numeric:tabular-nums}
-#cuca .cu-n span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#cfdccf}
-#cuca h3{font-family:var(--display);font-size:19px;text-transform:uppercase;letter-spacing:.04em;color:#f5c400;margin:16px 0 8px}
-#cuca ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-#cuca li{font-size:14.5px;line-height:1.4;padding-left:22px;position:relative;color:#eef3ee}
-#cuca li:before{content:"✕";position:absolute;left:0;top:0;color:#f5c400;font-weight:800}
-#cuca li:nth-child(even):before{content:"○"}
-#cuca .cu-f{font-size:12px;color:#b9cbb9;margin:14px 0 0;line-height:1.5}#cuca .cu-f a{color:#f5c400}
-#cuca .cu-seta{stroke-dasharray:6 7;animation:cuseta 1.6s linear infinite}
-@keyframes cuseta{to{stroke-dashoffset:-26}}
-@media(prefers-reduced-motion:reduce){#cuca .cu-seta{animation:none}}
-</style>
-<section id="cuca" hidden aria-label="Cuca renova com o Santos">
-<svg class="cu-campo" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="8" y="8" width="384" height="244" rx="4"/><path d="M200 8v244"/><circle cx="200" cy="130" r="38"/><rect x="8" y="70" width="60" height="120"/><rect x="332" y="70" width="60" height="120"/><path class="cu-seta" d="M90 200 C150 150 210 190 300 80" stroke="#f5c400" stroke-width="3"/><path d="M300 80l-14 3m14-3l-4 14" stroke="#f5c400" stroke-width="3"/></svg>
-<span class="cu-selo">Prancheta · <span id="cu-dia"></span></span>
-<h2>O professor <em>fica</em></h2>
-<p class="cu-sub">Cuca renovou com o Santos e segue no comando até 31 de dezembro de 2027. O anúncio saiu em 14/12, dois dias depois da eleição do clube.</p>
-<div class="cu-n"><div><b>2027</b><span>contrato até dezembro</span></div><div><b>49</b><span>jogos em 2026</span></div><div><b>21</b><span>vitórias</span></div><div><b>7º</b><span>no Brasileirão</span></div></div>
-<h3>A temporada na prancheta</h3>
-<ul><li>Chegou em março de 2026, na quarta passagem pelo clube.</li><li>Em 2026: 21 vitórias, 16 empates e 12 derrotas em 49 jogos.</li><li>Terminou o Brasileirão em 7º, com 56 pontos.</li><li>A campanha valeu vaga na pré-Libertadores de 2027.</li><li>Ao todo, são 122 jogos dele no comando do Santos.</li></ul>
-<p class="cu-f">Fontes: <a href="https://www.ogol.com.br/noticias/cuca-renova-com-o-santos-para-2027/1287314" target="_blank" rel="noopener">oGol</a> (números), <a href="https://metropoles.com/esportes/santos-anuncia-a-renovacao-de-contrato-de-cuca-ate-o-final-de-2027" target="_blank" rel="noopener">Metrópoles</a> e <a href="https://arede.info/esporte/699357/cuca-renova-com-o-santos-ate-o-fim-de-2027-apos-reuniao-com-marcelo-teixeira" target="_blank" rel="noopener">aRede</a> (contrato e campanha). Especial de 14 e 15/12.</p>
-</section>
-<script>(function(){try{var d=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());var q=/[?&]cuca=1/.test(location.search);if(d==="2026-12-14"||d==="2026-12-15"||q){var s=document.getElementById("cuca");s.hidden=false;document.getElementById("cu-dia").textContent=d==="2026-12-15"?"terça, 15/12":"segunda, 14/12"}}catch(e){}})();</script><!--/cuca-->
 <!--eleicao--><style>
 #eleicao{background:#0b0c0b;color:#f5f6f4;border-radius:18px;padding:18px 16px 16px;margin:0 0 18px;border-top:6px solid #f5c400;position:relative;overflow:hidden}
 #eleicao[hidden]{display:none}
@@ -691,6 +656,66 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   </div>
   </details>
 </section>
+<section id="proximo">
+  <div class="card next">
+    <div class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximo jogo · Paulistão, 1ª rodada</div>
+    <div class="match">Santos <i class="vs" aria-label="contra">×</i> Guarani</div>
+    <div class="when">Domingo, 10/01/2027. Horário e estádio a definir pela FPF. A Vila Belmiro vai trocar o gramado, então o local pode mudar.</div>
+    <div class="count"><b class="num" id="dias">37</b><span>dias para a estreia</span></div>
+  </div>
+</section>
+<section id="contagem" class="contagem" aria-label="Contagem regressiva">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Contagem regressiva</h2>
+  <div class="cts" tabindex="0" role="region" aria-label="Contagem regressiva: deslize para ver todas as datas">
+<!-- AUTO:CONTAGEM:INICIO -->
+      <div class="ct" data-date="2026-12-17"><b class="num">–</b><span class="u">dias</span><span class="l">Sorteio da pré-Libertadores</span><small>17/12 · Conmebol</small></div>
+      <div class="ct" data-date="2027-01-02"><b class="num">–</b><span class="u">dias</span><span class="l">Começa a Copinha</span><small>02/01 · Araras</small></div>
+      <div class="ct" data-date="2027-01-10"><b class="num">–</b><span class="u">dias</span><span class="l">Estreia no Paulistão</span><small>10/01 · x Guarani</small></div>
+      <div class="ct" data-date="2027-02-17"><b class="num">–</b><span class="u">dias</span><span class="l">Pré-Libertadores</span><small>17/02 · 2ª fase, ida</small></div>
+<!-- AUTO:CONTAGEM:FIM -->
+  </div>
+</section>
+<!--gestao--><style>
+#gestao{padding:14px 16px}
+#gestao .g-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#gestao h2{font-family:var(--display);font-size:22px;line-height:1.05;text-transform:uppercase;margin:0}
+#gestao .g-sub{font-size:12.5px;color:var(--muted);font-weight:600}
+#gestao .g-n{display:flex;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
+#gestao .g-n span{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+#gestao .g-n b{color:#b58900;font-variant-numeric:tabular-nums}
+html[data-theme="dark"] #gestao .g-n b{color:#f5c400}
+#gestao ol{list-style:none;margin:8px 0 0;padding:0}
+#gestao li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+#gestao .g-o{width:34px;height:34px;border-radius:50%;background:#0b0c0b;color:#f5c400;display:grid;place-items:center;font-family:var(--display);font-size:15px;font-weight:900}
+#gestao .g-nome{font-weight:800;font-size:16px;line-height:1.2}
+#gestao .g-det{font-size:13px;color:var(--muted);line-height:1.35}
+#gestao .g-det a{color:inherit}
+#gestao .g-tag{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#f5c400;color:#0b0c0b;white-space:nowrap}
+#gestao .g-tag.ch{background:#0b0c0b;color:#f5c400}
+#gestao .g-fim{font-size:12px;color:var(--muted);margin:6px 0 0}
+</style>
+<section class="card" id="gestao" aria-label="Renovações e reforços da gestão 2027-2029" hidden>
+  <div class="g-top"><h2>Renovações e reforços</h2><span class="g-sub">Gestão 2027-2029 · desde a eleição de 12/12</span></div>
+  <div class="g-n" id="g-n"></div>
+  <ol id="g-l"></ol>
+  <p class="g-fim">Só entra o que o clube oficializou, na ordem em que saiu.</p>
+</section>
+<!-- AUTO:GESTAO:INICIO --><script type="application/json" id="gestao-dados">[
+ {"nome":"Cuca","funcao":"Técnico","tipo":"renovou","ate":"dezembro de 2027","data":"2026-12-14","fonte":{"v":"ESPN","u":"https://www.espn.com.br/futebol/santos/artigo/_/id/17640437/santos-renovacao-cuca-contrato-detalhes"}}
+]</script><!-- AUTO:GESTAO:FIM -->
+<script>
+/* Renovações e reforços da gestão eleita em 12/12/2026 (pedido do Vila, 15/12/2026). Lista no JSON gestao-dados:
+   {nome, funcao, tipo:"renovou"|"chegou", ate (texto, opcional), data "AAAA-MM-DD", fonte:{v,u}}. Só anúncio OFICIAL do clube.
+   A ordem na tela é a da data; o número é a ordem na gestão (Cuca foi a 1ª). */
+(function(){ var S=document.getElementById("gestao"),L=[]; try{ L=JSON.parse(document.getElementById("gestao-dados").textContent)||[]; }catch(e){}
+  if(!S||!L.length) return; L.sort(function(a,b){ return a.data<b.data?-1:a.data>b.data?1:0; });
+  var e=function(t){ var d=document.createElement("div"); d.textContent=t==null?"":t; return d.innerHTML; };
+  var r=L.filter(function(x){return x.tipo==="renovou"}).length, c=L.length-r;
+  document.getElementById("g-n").innerHTML="<span><b>"+r+"</b> "+(r===1?"renovação":"renovações")+"</span><span><b>"+c+"</b> "+(c===1?"reforço":"reforços")+"</span>";
+  var o=L.map(function(x,i){ var d=x.data.split("-"), ok=x.fonte&&/^https:\/\//.test(x.fonte.u);
+    return {i:i,h:'<li><span class="g-o" aria-hidden="true">'+(i+1)+'ª</span><div><div class="g-nome">'+e(x.nome)+'</div><div class="g-det">'+e(x.funcao)+(x.ate?" · até "+e(x.ate):"")+" · "+d[2]+"/"+d[1]+(ok?' · <a href="'+e(x.fonte.u)+'" target="_blank" rel="noopener">'+e(x.fonte.v)+"</a>":"")+'</div></div><span class="g-tag'+(x.tipo==="chegou"?" ch":"")+'">'+(x.tipo==="chegou"?"Chegou":"Renovou")+"</span></li>"}; });
+  document.getElementById("g-l").innerHTML=o.reverse().map(function(x){return x.h}).join(""); S.hidden=false; })();
+</script><!--/gestao-->
 <script>/* Últimas: lê dados/ultimas.json (robô do GitHub) e confere de novo a cada 2 minutos */(function(){
 if(!window.fetch) return; var S=document.getElementById("ultimas"),L=document.getElementById("ult-l"),Q=document.getElementById("ult-q"),M=document.getElementById("ult-m"),tudo=false,dados=null,visto=0;
 try{visto=+localStorage.getItem("peixe-ult")||0;}catch(e){}
@@ -1397,17 +1422,6 @@ var h=new Date(); $("tnv-qd").textContent="Conferido em "+("0"+h.getDate()).slic
 .cd{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
 .cd.soon{background:#d5261f;color:#fff}.cd.done{background:var(--line);color:var(--muted)}
 </style>
-<section id="contagem" class="contagem" aria-label="Contagem regressiva">
-  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Contagem regressiva</h2>
-  <div class="cts" tabindex="0" role="region" aria-label="Contagem regressiva: deslize para ver todas as datas">
-<!-- AUTO:CONTAGEM:INICIO -->
-      <div class="ct" data-date="2026-12-17"><b class="num">–</b><span class="u">dias</span><span class="l">Sorteio da pré-Libertadores</span><small>17/12 · Conmebol</small></div>
-      <div class="ct" data-date="2027-01-02"><b class="num">–</b><span class="u">dias</span><span class="l">Começa a Copinha</span><small>02/01 · Araras</small></div>
-      <div class="ct" data-date="2027-01-10"><b class="num">–</b><span class="u">dias</span><span class="l">Estreia no Paulistão</span><small>10/01 · x Guarani</small></div>
-      <div class="ct" data-date="2027-02-17"><b class="num">–</b><span class="u">dias</span><span class="l">Pré-Libertadores</span><small>17/02 · 2ª fase, ida</small></div>
-<!-- AUTO:CONTAGEM:FIM -->
-  </div>
-</section>
 
 <style>
 .next{background:#0b0c0b;color:#f5f6f4;border:0;border-left:6px solid #f5c400}
@@ -1419,14 +1433,6 @@ var h=new Date(); $("tnv-qd").textContent="Conferido em "+("0"+h.getDate()).slic
 .count{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(128,128,128,.35)}
 .count b{font-family:var(--display);font-size:40px;line-height:1}
 </style>
-<section id="proximo">
-  <div class="card next">
-    <div class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximo jogo · Paulistão, 1ª rodada</div>
-    <div class="match">Santos <i class="vs" aria-label="contra">×</i> Guarani</div>
-    <div class="when">Domingo, 10/01/2027. Horário e estádio a definir pela FPF. A Vila Belmiro vai trocar o gramado, então o local pode mudar.</div>
-    <div class="count"><b class="num" id="dias">37</b><span>dias para a estreia</span></div>
-  </div>
-</section>
 
 <div class="tools"><button type="button" id="tg" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l5-5 5 5M7 16l5 5 5-5"/></svg><span>Expandir tudo</span></button></div>
 
@@ -1551,7 +1557,7 @@ var h=new Date(); $("tnv-qd").textContent="Conferido em "+("0"+h.getDate()).slic
 <aside class="card promo lot" id="loteca" aria-label="Parceiro: Bolão Loteca">
   <div class="eyebrow"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Parceiro do site</span><span class="age">18+</span></div>
   <div class="ph"><img src="logos/bolao-loteca-192.png" alt="" width="56" height="56"><div><h3>Bolão <span>Loteca</span></h3><div class="sub2">A loteria esportiva oficial da Caixa: acerte 13 ou 14 dos 14 jogos</div></div></div>
-  <button type="button" class="mini" aria-expanded="true" aria-controls="lot-mais"><span>Ocultar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button type="button" class="mini" aria-expanded="false" aria-controls="lot-mais"><span>Ver mais</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="mais" id="lot-mais">
   <div class="facts" id="lot-facts"></div>
   <div class="jogo" id="lot-jogo"></div>
@@ -1871,7 +1877,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
   <div class="eyebrow"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Link de indicação</span><span class="age">18+</span></div>
   <div class="ph"><img src="logos/torcedor-premiado.jpg" alt="" width="56" height="56"><div><h3>Torcedor Premiado</h3><div class="tp-sub">Ajude o Peixão 🖤🤍</div></div></div>
   <p>Clube de benefícios por assinatura e patrocinador do Santos. Você escolhe o Peixe como time do coração e ganha com os gols dele.</p>
-  <button type="button" class="mini" aria-expanded="true" aria-controls="tp-mais"><span>Ocultar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button type="button" class="mini" aria-expanded="false" aria-controls="tp-mais"><span>Ver mais</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="mais" id="tp-mais">
   <ul class="tp-list">
     <li><b>100 Vale Bonus</b> a cada gol do Santos em jogo oficial</li>
@@ -1879,9 +1885,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
     <li>Créditos viram <b>descontos e benefícios</b> em marcas parceiras</li>
     <li>Parte da assinatura vai para o clube escolhido</li>
   </ul>
-  </div>
-  <a class="btn" href="https://torcedorpremiado.com.br/i/ZMM72ERQ" rel="sponsored noopener">Assinar e ganhar a cada gol do Peixe</a>
-  <figure class="prova">
+<figure class="prova">
     <img src="logos/prova-vale-bonus.jpg" alt="Extrato do app do Torcedor Premiado em dezembro de 2026: 4 gols, 400 Vale Bonus, mais 100 por gol" width="720" height="226" loading="lazy">
     <figcaption>Print real de um assinante em dezembro.</figcaption>
     <div class="ext">
@@ -1895,7 +1899,9 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
       <div class="ext-t"><span>4 gols</span><b>400 VB</b></div>
     </div>
   </figure>
-</aside>
+  </div>
+  <a class="btn" href="https://torcedorpremiado.com.br/i/ZMM72ERQ" rel="sponsored noopener">Assinar e ganhar a cada gol do Peixe</a>
+  </aside>
 
 <section class="bal" id="balanco" aria-label="Balanço 2026">
   <h2>Balanço 2026 <small>temporada encerrada</small></h2>
@@ -2101,7 +2107,7 @@ aplica();if(mq.addEventListener)mq.addEventListener('change',aplica);else if(mq.
   [].forEach.call(document.querySelectorAll('.mini'),function(b){
     var box=document.getElementById(b.getAttribute('aria-controls'));
     function set(open){box.hidden=!open; b.setAttribute('aria-expanded',open); b.firstChild.textContent=open?'Ocultar':'Ver mais';}
-    set(true);
+    set(false); /* 15/12/2026: começam recolhidos, a página ficava comprida demais */
     b.addEventListener('click',function(){set(box.hidden)});
   });
 })();

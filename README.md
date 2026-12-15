@@ -27,3 +27,11 @@
 - A lista é o JSON entre `<!-- AUTO:CAMISAS:INICIO -->` e `<!-- AUTO:CAMISAS:FIM -->` (`id="camisas-dados"`), no máximo 4 itens: `{"nome":"Gabigol","num":"9","motivo":"renovou" ou "chegou","data":"AAAA-MM-DD","fonte":{"v":"Santos FC","u":"link do anúncio"}}`. Lista vazia `[]` = só a do Neymar.
 - Só entra com anúncio oficial do clube ou do jogador. Boato, "encaminhado" e "acordo verbal" não entram. Sai da lista quem deixar o clube.
 - O texto "Em breve: grupo no WhatsApp" saiu do topo; o `<span class="espaco">` fica vazio (o relógio de Brasília depende dele).
+
+## Renovações e reforços da gestão 2027-2029 (15/12/2026)
+
+Bloco `<!--gestao-->`, logo depois de Próximo jogo e Contagem. A lista fica no JSON `gestao-dados`, entre `<!-- AUTO:GESTAO:INICIO -->` e `<!-- AUTO:GESTAO:FIM -->`:
+`{"nome","funcao","tipo":"renovou"|"chegou","ate":"texto opcional","data":"AAAA-MM-DD","fonte":{"v","u"}}`.
+Só entra anúncio OFICIAL do clube. A tela ordena pela data e numera na ordem da gestão (Cuca, renovado em 14/12/2026, é a 1ª). O especial "O professor fica" (`scripts/gp_cuca.py`) saiu do ar em 15/12 a pedido do Vila.
+
+Na mesma data: Próximo jogo e Contagem subiram para logo depois das notícias, e os blocos de parceiro (Bolão Loteca e Torcedor Premiado) passaram a abrir recolhidos ("Ver mais").
