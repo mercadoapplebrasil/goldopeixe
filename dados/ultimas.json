@@ -1,6 +1,36 @@
 {
- "atualizado": "2026-12-18T22:48:24.001Z",
+ "atualizado": "2026-12-19T01:45:42.025Z",
  "itens": [
+  {
+   "t": "Santos vai embolsar boa quantia graças a Miguelito",
+   "f": "Terra",
+   "u": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVndPV3U4eVJqM0pacnBFWHJfeFJxYTNtWjk2bnVrVzBJWmNnOGR2bmoyUTF3aG1ZYmtxODktOFI2V3g5NUFQWURFbGR4em1CSWNlcTh1OHFZNzhZUlJNcmd0bmtXQnRpZmtiYnhWTjdRM25OT2RsNTRxTksxU0RVSWRNeVdaMFFTU00wMVNKM2tPamtkOXpsazZ4SWNib29KOFlvZ0FnNFVvUlJPZ3R2dlhlYUpVQkZPNjNDcmNzSHQwQjI5MHpLeHhGMThidGxKZkdR?oc=5",
+   "q": "2026-12-19T01:16:00.000Z"
+  },
+  {
+   "t": "Arthur é contatado pelo Grêmio, mas está feliz no Santos e vai assinar renovação",
+   "f": "Bolavip Brasil",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBRamFKZGxWdFgyUXotLUtfSlhLTWN6LTMzZFRTNjQxU0NRNkx5TEh3cFRRUlVJbng2a1JzdGdKaU1KOGRSczR4TTZTN0ZrXzhPY0tvRF9OeDhQZ3NjdXIwdnhkVGdNZ1lpbEdjcmxJcDVqeFVPRm9F?oc=5",
+   "q": "2026-12-19T00:05:48.000Z"
+  },
+  {
+   "t": "Ganso, Claudinho e Neymar: após manutenção de Cuca, Santos mira renovações e reforços",
+   "f": "Estadão",
+   "u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQy1xRVVndkp2SVk0M3c0LWdfWEk0X0xONVpOcGZ3MllycVA3emt2Q3R2dS1rS0VBY2tXX3YwdVVFRGpNallHNDJuU3R3R2ZVNWJZN01JRjdOWExnWnZONG83NkJSNG5SYm1CT1ZfdXR6SXR0UHg3QUlHeXpXZGstamNFYWtRckVhNVl4OWd6NWRjQ2o2b3dLckNJcDdOY3RjdUxlaHV3VnkxcnV3QTBacWgzLTdLSHN5dElkUXNJVkJaWGFhN3ZSUTJXdEpFSS1tTTdLSUNPb2Q?oc=5",
+   "q": "2026-12-18T23:35:29.000Z"
+  },
+  {
+   "t": "Santos pode receber bolada milionária graças ao Palmeiras",
+   "f": "Terra",
+   "u": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNSEJXRlA4Z3U2SUw4aTBmV1lDZk54R2VMSWZPbjdnU3BhWlhLVkZFYkg4N3FQaF9iRU9UUUdhcEdfRXo1VXRJZjkyQTZjVENqSkQ1bW5NZFdnc2lwVmRXczlycTRneWJ2UGZ3SnJuZmR4YjI1T3lzdkVSdjZobllId2RkUTdNNXFPX2xNaFppOW5ubHRYOE91QVdlNkFkWDh5a29ZNHRGQTdFVFozYWt0THpqZkJFM3JRRDA3c21TanhRaXFvMVVwTk1LT1JjLWRoaWhVdnBlNHF3enlB?oc=5",
+   "q": "2026-12-18T22:56:00.000Z"
+  },
+  {
+   "t": "Santos terá representante na Seleção Brasileira em 2027",
+   "f": "Terra",
+   "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPWFJXNjZsVDNtWWFqVG1FSXF3TXpKajJkSUx6YWo0ZzdTTF9ndmlrOFpITVQyLUlDM192R3FwYk13aXV0ekZ0Y1p1SjQtZ2xIYkY1eFZZSkhMSUJrdVhXT3NWcWRRSmUwcWM1SklwbUNoc1dibVQ0WFlvdVRxeVdMY3dSS3plcUY0dldtNGNyN2M5VU4xdTdOZHJORlAtNDJ2YldxTXdJaTJNakx1bVhjTThJdFM0ay1lYmFyZkFST3JKQkV5c3YyaWlIWEQ5N2N4WjF2TkxXT0JPUQ?oc=5",
+   "q": "2026-12-18T22:46:00.000Z"
+  },
   {
    "t": "Federação Paulista impõe restrição ao Santos",
    "f": "Terra",
@@ -12,12 +42,6 @@
    "f": "Terra",
    "u": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPbTNJWmNwMWduV1p0dmoxVVozUS1rQkoxdjR4NlRDcFMtVTdUTzNIMU15SXlfc1FQcUtydGswdnRmVy1OWFVDV21vY2dmeG4zUzBaNUxlRXo2RjVackczV3pwR2lxY3ZvLV9yNWFtLWNKOGpiTkNBdmpaSXNiUmx6QWY5R0E2MkdXeTRHRUUtVk1UZDNhN2x5akEzX21qYnRjU25xU01BT2ZXV1J1eHpTQjZfVzJqcGR4akNWNXdxdFRUOW0xQmhScmhZaVQwalRscUdfZjh2cTc0RWRs?oc=5",
    "q": "2026-12-18T21:35:00.000Z"
-  },
-  {
-   "t": "Santos e Athletico conhecem adversários na fase preliminar da Libertadores",
-   "f": "Terra",
-   "u": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPLVRsT1RDTE9UcVVrU2E1ek1vNDhhZHUyQmMtRWZRUEpmdGowWkctRENTbU5LZGhNb3Q5RG1WM3h3YWdhOGpqT3NFZU9hMHh4alNlZ2lKdGZmUWlPQjRyMk1LYkhaQ3BfbTVIMlZlTl9yX21UU2U0Y0NYaDFQaDBONTFJVGE2Rk93MzRqLUJpOExrbWVsUnJYR2RSVFp1LU93MG9odjZtT2p5M0pBR2hCMWxFQjlLMFJUa28ySlZDbkxWcFd6VmlUOTZHR051R0RoVWJXMmFvX0o3QlpRRmNhRi0xQnJkdzE2cDBoU0c5QXRMRy1Ucmt1bjhTLVI1Qk5kMEdlVGVn?oc=5",
-   "q": "2026-12-18T21:28:00.000Z"
   },
   {
    "t": "Ex-técnico de Neymar na infância, treinador do Fast-AM revela último jogo do craque: \"Chegou de bicicleta e fez cinco gols\"",
@@ -50,16 +74,22 @@
    "q": "2026-12-18T20:17:00.000Z"
   },
   {
-   "t": "Santos e Athletico têm datas e horários de jogos da Pré-Libertadores definidos; confira",
-   "f": "Terra",
-   "u": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNNWtrMHNlOVFHYTQ2dHFVMndWSlZoTk4wTy1WVWZndGI2SkdjTVlwbDJBb3hQWlVuUTFBdVZhdDRHMWhZWWZmclRNMGlHdWptWHBReTk0X3o5Qk80UDkwX0R2Y2w5YV9VVkdkUTA3all2RkpEMGJaOVZPZ00yUlVPX2JSNWR6QWlLVTZ3RUlUaG5hNUJTeW9tSG5pckdxT0hib3gtM2g3cVFQUGluNXZ2aWVDRjZyUHVoX2tpYmtraGZBcEZNamgxbEFNLVk2RVQtVFM1Ullkb0tySFVvWkVfQ1l0Zi02RkdxSkpiZExJSzlnX3dnRUVydDVfbXo5SDNZY0k0?oc=5",
-   "q": "2026-12-18T19:11:00.000Z"
+   "t": "Santos e Athletico-PR conhecem datas e horários dos jogos da Pré-Libertadores; veja",
+   "f": "Gazeta Esportiva",
+   "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdGJIaHBMLXFfRDYyRUNmSkJPSDlOYk1LN3dQR3BUZ2dkOUNCUHg4bWVqTEwza3dTTm1YR2pWZmljRU9Fa0ZScUw0UGh0Sk9IWVFLTlg2U2FaVGtkbTd2cjI5bWQzbW4yQjNOOU5nWTVRYXh4ZGNFRmVWV1ZoV2pocFJ0cVdjRk9EM3BjeVZpREVRclh0WS1sVF9JYmJPTHRXMktCdFktSdIBrAFBVV95cUxQazhSOXZZVFc1YmtWTTdrQk5zVUlOTnZtQjRnRjZMNlh2cENUQklZbnpudzh0NTZOaGYwYjZSUklPUnFtM3dhdFRDRGM3a1J0em9XOVk1Um9vQUJNVTRKVTBkMktWS0ExVnV3X2hFckZQZ21nZ3BGVmRROW01YzhzczZyamNHb1ZYRFVkMHdZaXZjcWZ1ckZXZDhKem9HY2FkRHFxSENSNHVfN2ND?oc=5",
+   "q": "2026-12-18T19:44:00.000Z"
   },
   {
    "t": "Goleiro do Santos celebra vaga na Seleção para o Sul-Americano sub-20: “Sempre um sonho”",
    "f": "Gazeta Esportiva",
    "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWTZMY3NIUXZ4SjRCdE40QVZMb3AxdWpZUmEtMnpwNmRFZkx6QjNjSE85TDJzMVlzU0preU43RktCcG9UczdRUUdtVmJqWTF0c1R6N2ZzSF9rWGJLX2Mxa3g5cXFIV3JibUhIak1GVkt6aEhsYmI2TU5zaDRKQ3pUZnVVWFptYjVBVkVIZi01eURJZ0JDUkdxSVBWanB1XzZwNmk2UFVB0gGrAUFVX3lxTE41S25JQXlNUkJzQWYxMzBJSzI4bjJXZnZQblhibHUwem1FX01aZ0Zvck14NkZsMnV5bUtQODdkc1pCMFhVbzZNS2NGMkxpaFV2cEFJSUwyaGowMzB6bzFxVktkcHZSbThFR3BwWk5RZm5aQUpQVnp2YVg1Y05IM2lwLTJfRzZORGgtR1N3QkhiTzQwOUd3RTZQdkJldWZ3cjZEYmNEZXBibjdCRQ?oc=5",
    "q": "2026-12-18T19:10:00.000Z"
+  },
+  {
+   "t": "Bom reforço? Everton Cebolinha renova com o Santos até 2029",
+   "f": "UOL",
+   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRzR6WUxteGYwMjlCN3M5MXRnakZSUk9EXy1xWmlxXzRPdGVHdmRkUWI2QUs0NlYzMHh4Vm10RklzMWViZGI1anVDWDFQTG5FS3hoSlQ5WHpSZW81S21Bd1I4eThxY2kzYTY4S0tmb2RzV2JqRzlZSTVVTTFPaXMxTUtwb2lKUEtidTNYcUVab1JzVkpXUGpqSno0ems?oc=5",
+   "q": "2026-12-18T18:38:00.000Z"
   },
   {
    "t": "Meia do Bahia relembra discussão acalorada com Neymar: \"a gente não se falou\"",
@@ -86,40 +116,10 @@
    "q": "2026-12-18T16:58:44.000Z"
   },
   {
-   "t": "Londrina anuncia a contratação de Willian Bigode, ex-Palmeiras, Santos e Athletico",
-   "f": "ge",
-   "u": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQR0cwcDJYSnFuMzhvOWVZMG56N05wT3MybUdka3JyOXFCN1FGRFJsRWNZOHM5elAxclJhbWdRZkhoU0lucFRULXI3c0pJS0tLUEJxNlI1U3FBbXpmc2pGdl9idHpRM29BRXh1SUtjU2RLUU1IRVBteDg4czBteTJDdjVpVGJWTXZJN1l1OTMyaTlZVFBHQzNvNU90YVRsSjFKSmFqN05aVTJBSXl1bEVvVjJJZXIyY0Z6UFlpUGlIeUFvdXlKbGxyQ3VGNnFMU2RpeFh2ZG9haVVZU29VNUEyOVFMNVNsX1HSAfYBQVVfeXFMT1poc1FsVzhyRGtzcG1WdmtsM3RLN18tTmszUGNLVkpTZ1ZOYXpUYnllSkxhSmRtUU5aOHJIdkxhM0dOQ1JpN3M2eFRlTUNHakYxb2lNcnhtV0JwY29DR0x0WUIzNkU5c0tqYWh1QzNuakxneTJDZ2l5VC1BSjRxSzI1cG1lUEQ4MFR3bmgzSXlCZ0U0Ty0wTEsydjE2Y2tReHE4cE1iaTRhLVJPNnFIcTRHbjdIMDJqMmx0VE9mdkpERHpZcE9LdUNrZF9qRGNHdFR2OVhpRlRqQkl5Nm92NGhFTFZoek5Ic2ZXOFRXczZIU0xXWFRB?oc=5",
-   "q": "2026-12-18T14:58:29.000Z"
-  },
-  {
-   "t": "Em meio a renovações de Neymar e 'Vingadores', Santos atrasa salários e 13º de jogadores",
-   "f": "Terra",
-   "u": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOSFRiT2lRWEwzTjNWUWhXZzZmVGJYS29VQnZmQW5CaEgyUVFmWnZtVjZkNzZDQXhZVnp1NjduaEgzcEpuZ0pSak1nRGZuWUVTQkQ2V19jQU9rUnlTQkx1RDFETGl1enlEN2dNUXdacFZjUkFoaGFxM0lLMFlmSlZ2R2JPMUYzck83NlBQcHpxcmZvUmhEbWJkLWVuajAtOHpwRVlZQUdsSnJPUFpnOU8xbjVhTWVaRFJpd3EwY2xDU0IzN1NIZzRKcmd5TDFKY0RRRE9LZnJXdnEyMUMtemNuUmVubHZ2cGhDWEpPaExEb0thU1pCUzZYOFFmWVpTekFm?oc=5",
-   "q": "2026-12-18T14:02:00.000Z"
-  },
-  {
-   "t": "Santos renova contrato com Everton Cebolinha até o fim de 2029",
-   "f": "Band",
-   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWFljZEc1WnBfcU5laEkydmJGM2I0MktWUU44c1BfWm5VTE80ek9hOXFwY3lESXZSNWRYR2trUlBaRXJTTm1XQ0otX0N3TTBRSk5SVThmVnFPNmViazdWMGgyQmlCRnFfVThZSm56dWZKeXNkRnd6VFJvcTZTUV9lZll4bjdwYzZPampVWDMydGE1SExjR2w2cWZJNS0yQzJQaGpoZWZB?oc=5",
-   "q": "2026-12-18T13:01:53.000Z"
-  },
-  {
-   "t": "Neymar, Gabigol e novo CEO: os planos do Santos para a temporada 2027",
-   "f": "Bolavip Brasil",
-   "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPY3RCc1h3aWhsT3o5eUZrSUwtZWg3XzFadmhERXhCdTlUeVg2bjVFblRUb3ZWaDhRbWhPN2poZVFZUGhDZ0ZUZFdIV1drb1JGSDFaWkJLNnFDdXN2c3BkVmk5SWZaaFpIaURnSWhVZ3ZGbXlyMTJ1UlJNR3NwcmRadjBEYWpHU0hGT0NXcXB3?oc=5",
-   "q": "2026-12-18T10:30:00.000Z"
-  },
-  {
-   "t": "Conheça o Everton de Viña del Mar, adversário do Santos na Libertadores",
-   "f": "Terra",
-   "u": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOVndpVjIzaXRNbU4xdjBVSG1FOS1GSXlVb0ZSVi1VRGpzM0NBbWx5OHNWLWRIZ0pYb3dWVlcyaFB2Tm43eFVoY1NUTXFGQjNydDdNWkR2OHJMX0lndDhfT2g5ZFlVNmF3YkpZVjVIbUI3a2k3UUZfOXE4cEhTeFl1X0x3MmF5dTZRbUN4MEVYR1cxQ21HQk0xalQ5UlpoY2U0cF9VRTZ5RkNueC1jdzViR3pKck1Ia09wMi1odFBlT3JfcnRLRjNQZjNRQkVISUxHNmR2RFlWSEZhM0JnOVk2T0lBX25vczJkOXZmdVhn?oc=5",
-   "q": "2026-12-18T10:02:00.000Z"
-  },
-  {
-   "t": "Santos tem apenas dois remanescentes da última participação na Libertadores",
-   "f": "Gazeta Esportiva",
-   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxON3Rja0d5WWRTb2d1YjRENWw3OGR0ZEpsbDl6X1F0SlltWG9EanJDMWFreHc0Z0pidGZPaEQ4RFFYMnBJbVRfRXJGT1g0VnpXRFVQQzNoVWdsUUY0SHFWdDJKZmhiN2pRbkJKWTZ4TVA1amR5bmk1YWZOQS12N1RtYnd1VEp1dG8tZWU1bGZHbHpzWmF6eEJOak8xWGrSAaIBQVVfeXFMTmtETnRBck80VlVJYVZXRXlTTWpKa0ZwY3JsRmxDQXUxZm1oMlRpbVFVSHNJWEh0SHJEa2lUNHVGZGMwYzVTTUN6S3lPcXdXMksyMFdNd2ZQMW1ySnRCRFZUX3U1OVc1NURJbHlzNHUyNkFVdXdlUTl2OFpPbU5MSDVfR3hVcUNjcDVmWDZ2b1BUeERyRks5Ty1jXzhab3ZOdm93?oc=5",
-   "q": "2026-12-18T10:00:00.000Z"
+   "t": "Torcida do Palmeiras manda recado a Neymar após provocação",
+   "f": "LANCE!",
+   "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRTRJNUVuOGNLVDlKblUyUGhYZDhiRk5WNDVhLUhoY01qX29aYzVuX2Y5VlRQOWE5MEM0eHRjcW5lQ19LeVpWRU1tZk9FdjdzdUZkcnFWRmRkbi1TS25sZUZTVUx3blFueTItUFNIelNtaGo4TnBHaHd4Q002VGtxVW5jRFQ3R21XRUtYTEp5eGVkV2dRNC1nenBVYWdraE1XVVI2Mw?oc=5",
+   "q": "2026-12-18T15:16:44.000Z"
   }
  ]
 }
