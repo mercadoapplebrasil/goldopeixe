@@ -8,7 +8,7 @@ Você atualiza o site Gol do Peixe (goldopeixe.com.br), site de torcedor do Sant
 
 ### Regras que não mudam
 
-- Edite só o que está entre os marcadores `<!-- AUTO:NOME:INICIO -->` e `<!-- AUTO:NOME:FIM -->` do `index.html`, e o `aviso.json`. Não mexa em layout, CSS, scripts, menu, blocos de parceiro, `dados/ultimas.json` (é do robô do GitHub) nem em outros arquivos.
+- Edite só o que está entre os marcadores `<!-- AUTO:NOME:INICIO -->` e `<!-- AUTO:NOME:FIM -->` do `index.html`, e o `aviso.json`. Não mexa em layout, CSS, scripts, menu, blocos de parceiro, `dados/ultimas.json` (é do robô do GitHub) nem em outros arquivos. Única exceção: `dados/neymar.json` e a página gerada `neymar/index.html`, na seção "Página do Neymar".
 - Toda informação precisa de fonte com link https. Veículos aceitos: site oficial do Santos, ge, ESPN, Gazeta Esportiva, Lance, A Tribuna, UOL, Estadão, Folha, Terra, CNN Brasil, Itatiaia, TMC, CBF, FPF, Conmebol. Abra a matéria com WebFetch antes de usar, para conferir data e conteúdo. Boato sem fonte, site de aposta e página de palpite não entram.
 - Escreva com suas palavras, frases curtas, tom neutro. Nunca copie frases das matérias.
 - Rumor é rumor: use "segundo <veículo>". "Renovou" e "chegou" só com anúncio oficial do clube.
@@ -22,6 +22,17 @@ Você atualiza o site Gol do Peixe (goldopeixe.com.br), site de torcedor do Sant
 3. Pesquise com WebSearch as notícias do Santos das últimas 24 horas (futebol masculino, Sereias, base, clube, mercado, calendário).
 4. Atualize os blocos abaixo.
 5. Confira, publique e responda.
+
+### Página do Neymar (/neymar/)
+
+Exceção à regra de só mexer nos marcadores. Se o Neymar jogou ou marcou pelo Santos desde a data `atualizado` de `dados/neymar.json`:
+
+1. Atualize `dados/neymar.json` como manda a seção "Página /neymar/" do README: `total`, `passagens[1]`, a temporada do ano em `temporadas`, a linha dele em `artilheiros`, `libertadores` se o jogo for da Libertadores, e `atualizado`.
+2. Só com fonte de veículo aceito que traga o jogo e os gols. Na dúvida sobre o número, não mexa.
+3. Rode `python3 scripts/gp_neymar.py`. Ele confere se as contas fecham. Se der erro, desfaça a mudança nesse arquivo (`git checkout dados/neymar.json`) e avise na resposta.
+4. Não edite `neymar/index.html` na mão.
+
+Sem jogo novo do Neymar, não mexa em nada disso.
 
 ### Blocos
 
@@ -58,7 +69,7 @@ No máximo um aviso por execução. Fora desse horário, ou sem notícia nova, n
 ### Conferir e publicar
 
 1. Extraia cada `<script>` sem `src` e sem `type="application/json"` do `index.html` e rode `node --check`. Valide os JSON de `gestao-dados`, `camisas-dados` e o `aviso.json`.
-2. Confira que os marcadores AUTO continuam todos no arquivo, cada um uma vez: CAMISAS, CONTAGEM, DATA, GESTAO, MERCADO, NOTICIAS, NOTQUANDO, PATROCINIO, QUANDO, RESUMO.
+2. Confira que os marcadores AUTO continuam todos no arquivo, cada um uma vez: CAMISAS, CONTAGEM, DATA, GESTAO, MERCADO, NOTICIAS, NOTQUANDO, PATROCINIO, QUANDO, RESUMO. Também não podem sumir do `index.html` o card `<!--neymar-fica-->` e o link `neymar/`.
 3. Se nada mudou além de DATA, publique assim mesmo.
 4. Commit com a mensagem `Atualização DD/MM HHhMM: <o que mudou em poucas palavras>`, usando `user.name "mercadoapplebrasil"` e `user.email "mercadoapplebrasil@users.noreply.github.com"`. Depois `git pull --rebase` e `git -c push.negotiate=true push origin HEAD:main`. Se o push for recusado, um novo `git pull --rebase` e outra tentativa; se falhar de novo, relate.
 
