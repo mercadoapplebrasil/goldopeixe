@@ -1,76 +1,367 @@
 {
  "_leia": "Central de dados do Neymar (página /neymar/). Depois de editar, rode: python3 scripts/gp_neymar.py. Regras no README. A contagem principal é a do Santos FC.",
  "atualizado": "22/12/2026",
- "contrato": {"ate": "2027-12-31", "anuncio": "21/12/2026", "fonte": {"v": "Lance", "u": "https://www.lance.com.br/santos/santos-anuncia-renovacao-de-contrato-de-neymar.html"}},
- "total": {"gols": 162, "jogos": 291, "posicao": 9, "fonte": {"v": "Lance", "u": "https://www.lance.com.br/santos/santos-anuncia-renovacao-de-contrato-de-neymar.html"}},
+ "contrato": {
+  "ate": "2027-12-31",
+  "anuncio": "21/12/2026",
+  "fonte": {
+   "v": "Lance",
+   "u": "https://www.lance.com.br/santos/santos-anuncia-renovacao-de-contrato-de-neymar.html"
+  }
+ },
+ "total": {
+  "gols": 162,
+  "jogos": 291,
+  "posicao": 9,
+  "fonte": {
+   "v": "Lance",
+   "u": "https://www.lance.com.br/santos/santos-anuncia-renovacao-de-contrato-de-neymar.html"
+  }
+ },
  "passagens": [
-  {"nome": "1ª passagem", "anos": "2009 a 2013", "gols": 138, "jogos": 230, "extra": "115 vitórias, 59 empates e 56 derrotas · 63 assistências · 6 títulos", "fonte": {"v": "Lance", "u": "https://www.lance.com.br/lancepedia/neymar-no-santos-numeros-primeira-passagem.html"}},
-  {"nome": "2ª passagem", "anos": "2025 e 2026", "gols": 24, "jogos": 61, "extra": "Volta em janeiro de 2025 · top 10 da artilharia em 2026 · vaga na Libertadores de 2027", "fonte": {"v": "conta do site", "u": ""}}
+  {
+   "nome": "1ª passagem",
+   "anos": "2009 a 2013",
+   "gols": 138,
+   "jogos": 230,
+   "extra": "115 vitórias, 59 empates e 56 derrotas · 63 assistências · 6 títulos",
+   "fonte": {
+    "v": "Lance",
+    "u": "https://www.lance.com.br/lancepedia/neymar-no-santos-numeros-primeira-passagem.html"
+   }
+  },
+  {
+   "nome": "2ª passagem",
+   "anos": "2025 e 2026",
+   "gols": 24,
+   "jogos": 61,
+   "extra": "Volta em janeiro de 2025 · top 10 da artilharia em 2026 · vaga na Libertadores de 2027",
+   "fonte": {
+    "v": "conta do site",
+    "u": ""
+   }
+  }
  ],
  "temporadas": [
-  {"ano": 2009, "gols": 14, "jogos": null},
-  {"ano": 2010, "gols": 42, "jogos": null},
-  {"ano": 2011, "gols": 24, "jogos": null},
-  {"ano": 2012, "gols": 43, "jogos": null},
-  {"ano": 2013, "gols": 13, "jogos": null},
-  {"ano": 2025, "gols": 12, "jogos": 30},
-  {"ano": 2026, "gols": 12, "jogos": 31}
+  {
+   "ano": 2009,
+   "gols": 14,
+   "jogos": null
+  },
+  {
+   "ano": 2010,
+   "gols": 42,
+   "jogos": null
+  },
+  {
+   "ano": 2011,
+   "gols": 24,
+   "jogos": null
+  },
+  {
+   "ano": 2012,
+   "gols": 43,
+   "jogos": null
+  },
+  {
+   "ano": 2013,
+   "gols": 13,
+   "jogos": null
+  },
+  {
+   "ano": 2025,
+   "gols": 12,
+   "jogos": 30
+  },
+  {
+   "ano": 2026,
+   "gols": 12,
+   "jogos": 31
+  }
  ],
  "temporadas_nota": "De 2009 a 2013, a divisão por ano é do FutDados e soma 136 gols; o Santos conta 138 no período. Em 2025 e 2026 vale a contagem do clube.",
  "temporadas_fontes": [
-  {"v": "FutDados", "u": "https://futdados.com/todos-os-gols-neymar/"},
-  {"v": "Diário do Peixe", "u": "https://www.diariodopeixe.com.br/noticias/neymar-entra-no-top-10-dos-maiores-artilheiros-da-historia-do-santos/"},
-  {"v": "ogol", "u": "https://www.ogol.com.br/equipe/santos/todos-os-jogos"}
+  {
+   "v": "FutDados",
+   "u": "https://futdados.com/todos-os-gols-neymar/"
+  },
+  {
+   "v": "Diário do Peixe",
+   "u": "https://www.diariodopeixe.com.br/noticias/neymar-entra-no-top-10-dos-maiores-artilheiros-da-historia-do-santos/"
+  },
+  {
+   "v": "ogol",
+   "u": "https://www.ogol.com.br/equipe/santos/todos-os-jogos"
+  }
  ],
  "artilheiros": [
-  {"nome": "Pelé", "gols": 1091},
-  {"nome": "Pepe", "gols": 403},
-  {"nome": "Coutinho", "gols": 368},
-  {"nome": "Toninho Guerreiro", "gols": 279},
-  {"nome": "Feitiço", "gols": 214},
-  {"nome": "Dorval", "gols": 194},
-  {"nome": "Araken Patusca", "gols": 184},
-  {"nome": "Edu", "gols": 184},
-  {"nome": "Neymar", "gols": 162, "ele": true},
-  {"nome": "Pagão", "gols": 157}
+  {
+   "nome": "Pelé",
+   "gols": 1091
+  },
+  {
+   "nome": "Pepe",
+   "gols": 403
+  },
+  {
+   "nome": "Coutinho",
+   "gols": 368
+  },
+  {
+   "nome": "Toninho Guerreiro",
+   "gols": 279
+  },
+  {
+   "nome": "Feitiço",
+   "gols": 214
+  },
+  {
+   "nome": "Dorval",
+   "gols": 194
+  },
+  {
+   "nome": "Araken Patusca",
+   "gols": 184
+  },
+  {
+   "nome": "Edu",
+   "gols": 184
+  },
+  {
+   "nome": "Neymar",
+   "gols": 162,
+   "ele": true
+  },
+  {
+   "nome": "Pagão",
+   "gols": 157
+  }
  ],
  "artilheiros_fontes": [
-  {"v": "Santos FC", "u": "https://www.santosfc.com.br/pepe-edu-e-neymar-jr-que-estao-no-top-10-artilheiros-do-santos-fc-recebem-homenagem/"},
-  {"v": "Diário do Peixe", "u": "https://www.diariodopeixe.com.br/noticias/neymar-entra-no-top-10-dos-maiores-artilheiros-da-historia-do-santos/"}
+  {
+   "v": "Santos FC",
+   "u": "https://www.santosfc.com.br/pepe-edu-e-neymar-jr-que-estao-no-top-10-artilheiros-do-santos-fc-recebem-homenagem/"
+  },
+  {
+   "v": "Diário do Peixe",
+   "u": "https://www.diariodopeixe.com.br/noticias/neymar-entra-no-top-10-dos-maiores-artilheiros-da-historia-do-santos/"
+  }
  ],
- "libertadores": {"gols": 14, "jogos": 25, "pele_gols": 17, "pele_jogos": 15, "fonte": {"v": "Terra", "u": "https://www.terra.com.br/esportes/santos/marca-de-pele-e-titulo-inedito-os-desafios-de-neymar-no-santos-em-2027,a56cf9a66fcf5b3227fc2f923966b2eeib3fazi7.html"}},
+ "libertadores": {
+  "gols": 14,
+  "jogos": 25,
+  "pele_gols": 17,
+  "pele_jogos": 15,
+  "fonte": {
+   "v": "Terra",
+   "u": "https://www.terra.com.br/esportes/santos/marca-de-pele-e-titulo-inedito-os-desafios-de-neymar-no-santos-em-2027,a56cf9a66fcf5b3227fc2f923966b2eeib3fazi7.html"
+  }
+ },
  "meta_jogos": 300,
  "titulos": [
-  {"ano": "2010", "nome": "Campeonato Paulista"},
-  {"ano": "2010", "nome": "Copa do Brasil", "nota": "artilheiro, com 11 gols"},
-  {"ano": "2011", "nome": "Campeonato Paulista"},
-  {"ano": "2011", "nome": "Copa Libertadores", "nota": "o tri do Santos, depois de 48 anos"},
-  {"ano": "2012", "nome": "Campeonato Paulista"},
-  {"ano": "2012", "nome": "Recopa Sul-Americana", "nota": "contra a Universidad de Chile"}
+  {
+   "ano": "2010",
+   "nome": "Campeonato Paulista"
+  },
+  {
+   "ano": "2010",
+   "nome": "Copa do Brasil",
+   "nota": "artilheiro, com 11 gols"
+  },
+  {
+   "ano": "2011",
+   "nome": "Campeonato Paulista"
+  },
+  {
+   "ano": "2011",
+   "nome": "Copa Libertadores",
+   "nota": "o tri do Santos, depois de 48 anos"
+  },
+  {
+   "ano": "2012",
+   "nome": "Campeonato Paulista"
+  },
+  {
+   "ano": "2012",
+   "nome": "Recopa Sul-Americana",
+   "nota": "contra a Universidad de Chile"
+  }
  ],
  "premios": [
   "Prêmio Puskás de 2011, pelo gol contra o Flamengo na Vila Belmiro",
   "10º na Bola de Ouro de 2011 e 13º na de 2012, jogando no Brasil",
   "Artilheiro da Copa do Brasil de 2010, com 11 gols"
  ],
- "titulos_fonte": {"v": "Lance", "u": "https://www.lance.com.br/lancepedia/neymar-no-santos-numeros-primeira-passagem.html"},
+ "titulos_fonte": {
+  "v": "Lance",
+  "u": "https://www.lance.com.br/lancepedia/neymar-no-santos-numeros-primeira-passagem.html"
+ },
  "linha": [
-  {"q": "Março de 2009", "t": "Estreia no profissional aos 17 anos, contra o Oeste, no Pacaembu, pelo Paulistão.", "f": {"v": "Lance", "u": "https://www.lance.com.br/santos/puskas-e-aplausos-rivais-grandes-jogos-de-neymar-com-o-santos-no-brasileirao.html"}},
-  {"q": "2010", "t": "Primeiros títulos: Paulista e Copa do Brasil, da qual foi o artilheiro com 11 gols.", "f": {"v": "Lance", "u": "https://www.lance.com.br/lancepedia/neymar-no-santos-numeros-primeira-passagem.html"}},
-  {"q": "Junho de 2011", "t": "Campeão da Libertadores, com gol na final contra o Peñarol, no Pacaembu.", "f": {"v": "Flashscore", "u": "https://br.soccerway.com/noticias/futebol-paulista-50-anos-em-5-relembre-os-momentos-marcantes-da-1-passagem-de-neymar-pelo-santos/xx4SNMce"}},
-  {"q": "27/07/2011", "t": "O gol contra o Flamengo, na Vila Belmiro, que levou o Prêmio Puskás.", "f": {"v": "Lance", "u": "https://www.lance.com.br/santos/puskas-e-aplausos-rivais-grandes-jogos-de-neymar-com-o-santos-no-brasileirao.html"}},
-  {"q": "2012", "t": "Tri paulista e Recopa Sul-Americana. Foi o ano em que mais fez gols pelo clube: 43.", "f": {"v": "Lance", "u": "https://www.lance.com.br/lancepedia/neymar-no-santos-numeros-primeira-passagem.html"}},
-  {"q": "Maio de 2013", "t": "Despedida no 0 a 0 com o Flamengo, no Mané Garrincha, antes de ir para o Barcelona.", "f": {"v": "Lance", "u": "https://www.lance.com.br/santos/puskas-e-aplausos-rivais-grandes-jogos-de-neymar-com-o-santos-no-brasileirao.html"}},
-  {"q": "Janeiro de 2025", "t": "Volta ao Santos, quase 12 anos depois.", "f": {"v": "Lance", "u": "https://www.lance.com.br/santos/puskas-e-aplausos-rivais-grandes-jogos-de-neymar-com-o-santos-no-brasileirao.html"}},
-  {"q": "Dezembro de 2025", "t": "Três gols no Juventude e a marca de 150 gols pelo clube.", "f": {"v": "Diário do Peixe", "u": "https://www.diariodopeixe.com.br/noticias/neymar-atinge-150-gols-pelo-santos-e-se-aproxima-do-top-10-artilheiros-da-historia-do-clube/"}},
-  {"q": "26/02/2026", "t": "Dois gols no Vasco, na Vila: passa Tite e entra no top 10 dos artilheiros do Santos.", "f": {"v": "Terra", "u": "https://www.terra.com.br/esportes/santos/marca-de-pele-e-titulo-inedito-os-desafios-de-neymar-no-santos-em-2027,a56cf9a66fcf5b3227fc2f923966b2eeib3fazi7.html"}},
-  {"q": "29/11/2026", "t": "Dois gols no 3 a 2 sobre o Vitória: 162 pelo Santos e mais de 500 na carreira.", "f": {"v": "Revista Oeste", "u": "https://revistaoeste.com/brasil/a-marca-historica-de-neymar/"}},
-  {"q": "21/12/2026", "t": "Renova até 31 de dezembro de 2027 e vai jogar a Libertadores pelo Peixe.", "f": {"v": "Lance", "u": "https://www.lance.com.br/santos/santos-anuncia-renovacao-de-contrato-de-neymar.html"}}
+  {
+   "q": "Março de 2009",
+   "t": "Estreia no profissional aos 17 anos, contra o Oeste, no Pacaembu, pelo Paulistão.",
+   "f": {
+    "v": "Lance",
+    "u": "https://www.lance.com.br/santos/puskas-e-aplausos-rivais-grandes-jogos-de-neymar-com-o-santos-no-brasileirao.html"
+   }
+  },
+  {
+   "q": "2010",
+   "t": "Primeiros títulos: Paulista e Copa do Brasil, da qual foi o artilheiro com 11 gols.",
+   "f": {
+    "v": "Lance",
+    "u": "https://www.lance.com.br/lancepedia/neymar-no-santos-numeros-primeira-passagem.html"
+   }
+  },
+  {
+   "q": "Junho de 2011",
+   "t": "Campeão da Libertadores, com gol na final contra o Peñarol, no Pacaembu.",
+   "f": {
+    "v": "Flashscore",
+    "u": "https://br.soccerway.com/noticias/futebol-paulista-50-anos-em-5-relembre-os-momentos-marcantes-da-1-passagem-de-neymar-pelo-santos/xx4SNMce"
+   }
+  },
+  {
+   "q": "27/07/2011",
+   "t": "O gol contra o Flamengo, na Vila Belmiro, que levou o Prêmio Puskás.",
+   "f": {
+    "v": "Lance",
+    "u": "https://www.lance.com.br/santos/puskas-e-aplausos-rivais-grandes-jogos-de-neymar-com-o-santos-no-brasileirao.html"
+   }
+  },
+  {
+   "q": "2012",
+   "t": "Tri paulista e Recopa Sul-Americana. Foi o ano em que mais fez gols pelo clube: 43.",
+   "f": {
+    "v": "Lance",
+    "u": "https://www.lance.com.br/lancepedia/neymar-no-santos-numeros-primeira-passagem.html"
+   }
+  },
+  {
+   "q": "Maio de 2013",
+   "t": "Despedida no 0 a 0 com o Flamengo, no Mané Garrincha, antes de ir para o Barcelona.",
+   "f": {
+    "v": "Lance",
+    "u": "https://www.lance.com.br/santos/puskas-e-aplausos-rivais-grandes-jogos-de-neymar-com-o-santos-no-brasileirao.html"
+   }
+  },
+  {
+   "q": "Janeiro de 2025",
+   "t": "Volta ao Santos, quase 12 anos depois.",
+   "f": {
+    "v": "Lance",
+    "u": "https://www.lance.com.br/santos/puskas-e-aplausos-rivais-grandes-jogos-de-neymar-com-o-santos-no-brasileirao.html"
+   }
+  },
+  {
+   "q": "Dezembro de 2025",
+   "t": "Três gols no Juventude e a marca de 150 gols pelo clube.",
+   "f": {
+    "v": "Diário do Peixe",
+    "u": "https://www.diariodopeixe.com.br/noticias/neymar-atinge-150-gols-pelo-santos-e-se-aproxima-do-top-10-artilheiros-da-historia-do-clube/"
+   }
+  },
+  {
+   "q": "26/02/2026",
+   "t": "Dois gols no Vasco, na Vila: passa Tite e entra no top 10 dos artilheiros do Santos.",
+   "f": {
+    "v": "Terra",
+    "u": "https://www.terra.com.br/esportes/santos/marca-de-pele-e-titulo-inedito-os-desafios-de-neymar-no-santos-em-2027,a56cf9a66fcf5b3227fc2f923966b2eeib3fazi7.html"
+   }
+  },
+  {
+   "q": "29/11/2026",
+   "t": "Dois gols no 3 a 2 sobre o Vitória: 162 pelo Santos e mais de 500 na carreira.",
+   "f": {
+    "v": "Revista Oeste",
+    "u": "https://revistaoeste.com/brasil/a-marca-historica-de-neymar/"
+   }
+  },
+  {
+   "q": "21/12/2026",
+   "t": "Renova até 31 de dezembro de 2027 e vai jogar a Libertadores pelo Peixe.",
+   "f": {
+    "v": "Lance",
+    "u": "https://www.lance.com.br/santos/santos-anuncia-renovacao-de-contrato-de-neymar.html"
+   }
+  }
  ],
  "contagens": [
   "A página usa a contagem do Santos FC: 162 gols em 291 jogos, somando as duas passagens.",
   "Outros veículos contam menos jogos. O Terra, por exemplo, fala em 284 jogos, e em 23 gols em 59 jogos desde a volta.",
   "A nota do clube sobre a renovação cita 33 partidas em 2026; aqui a 2ª passagem é o total do clube menos a 1ª passagem (61 jogos).",
   "Na lista de artilheiros também há diferença: a Placar dá 177 gols a Araken Patusca, e o Santos, 184."
+ ],
+ "hattricks": [
+  {
+   "data": "14/04/2010",
+   "jogo": "Santos 8x1 Guarani",
+   "comp": "Copa do Brasil",
+   "gols": 5
+  },
+  {
+   "data": "21/11/2010",
+   "jogo": "Goiás 1x4 Santos",
+   "comp": "Brasileirão",
+   "gols": 3
+  },
+  {
+   "data": "29/10/2011",
+   "jogo": "Santos 4x1 Athletico-PR",
+   "comp": "Brasileirão",
+   "gols": 4
+  },
+  {
+   "data": "09/02/2012",
+   "jogo": "Botafogo-SP 1x4 Santos",
+   "comp": "Paulistão",
+   "gols": 3
+  },
+  {
+   "data": "07/03/2012",
+   "jogo": "Santos 3x1 Internacional",
+   "comp": "Libertadores",
+   "gols": 3
+  },
+  {
+   "data": "29/03/2012",
+   "jogo": "Santos 5x0 Guaratinguetá",
+   "comp": "Paulistão",
+   "gols": 3
+  },
+  {
+   "data": "29/04/2012",
+   "jogo": "São Paulo 1x3 Santos",
+   "comp": "Paulistão",
+   "gols": 3
+  },
+  {
+   "data": "03/11/2012",
+   "jogo": "Cruzeiro 0x4 Santos",
+   "comp": "Brasileirão",
+   "gols": 3
+  },
+  {
+   "data": "13/04/2013",
+   "jogo": "União Barbarense 0x4 Santos",
+   "comp": "Paulistão",
+   "gols": 4
+  },
+  {
+   "data": "03/12/2025",
+   "jogo": "Juventude 0x3 Santos",
+   "comp": "Brasileirão",
+   "gols": 3
+  }
+ ],
+ "hattricks_fontes": [
+  {
+   "v": "Placar",
+   "u": "https://placar.com.br/brasileirao/neymar-volta-a-fazer-hat-trick-apos-mais-de-tres-anos/"
+  },
+  {
+   "v": "Diário do Peixe",
+   "u": "https://www.diariodopeixe.com.br/noticias/neymar-volta-a-marcar-um-hat-trick-apos-3-anos-e-8-meses/"
+  }
  ]
 }

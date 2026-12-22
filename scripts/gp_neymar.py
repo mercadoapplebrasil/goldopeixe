@@ -136,6 +136,12 @@ html[data-theme="dark"] .ny-met .pb i{background:#f5c400}
 .ny-lc time{font-size:13px;font-weight:700;color:var(--mute);line-height:1.5}
 .ny-lc b{font-weight:700}
 .ny-lc small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35}
+.ny-ht{list-style:none;padding:0;margin:0}
+.ny-ht li{display:grid;grid-template-columns:58px 1fr 40px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin:0;max-width:none}
+.ny-ht time{font-size:13px;font-weight:700;color:var(--mute);line-height:1.3}
+.ny-ht b{font-weight:700;line-height:1.3}
+.ny-ht small{display:block;color:var(--mute);font-size:13.5px}
+.ny-ht strong{font-family:var(--fd);font-weight:800;font-size:34px;line-height:1;text-align:right;color:var(--ac)}
 .ny-dias{font-family:var(--fd);font-weight:800;font-size:44px;line-height:1;color:var(--ac)}
 .ny-volta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 '''
@@ -153,7 +159,7 @@ capa = (f'<section class="ny-capa" aria-label="Resumo">{CAMISA}<span class="tg">
 indice = ('<ul class="ny-ind" aria-label="Nesta página">'
           '<li><a href="#passagens">Passagens</a></li><li><a href="#anos">Ano a ano</a></li>'
           '<li><a href="#artilharia">Artilharia</a></li><li><a href="#metas">Metas de 2027</a></li>'
-          '<li><a href="#titulos">Títulos</a></li><li><a href="#linha">Linha do tempo</a></li>'
+          '<li><a href="#hattricks">Hat-tricks</a></li><li><a href="#titulos">Títulos</a></li><li><a href="#linha">Linha do tempo</a></li>'
           '<li><a href="#lances">Lances de 2026</a></li><li><a href="#contagens">Sobre os números</a></li></ul>')
 
 pas = ""
@@ -217,6 +223,15 @@ prem = "".join(f"<li>{e(p)}</li>" for p in D["premios"])
 sec_tit = (f'<section class="card" id="titulos"><h2>{len(D["titulos"])} títulos pelo Santos</h2><ul class="ny-tit">{tit}</ul>'
            f'<h3 class="h3">Prêmios e marcas</h3><ul>{prem}</ul><p class="ff">{fonte(D["titulos_fonte"])}.</p></section>')
 
+H = D.get("hattricks", [])
+hl = "".join(f'<li><time>{e(h["data"][:5])}<br>{e(h["data"][6:])}</time><span><b>{e(h["jogo"])}</b>'
+             f'<small>{e(h["comp"])}</small></span><strong>{h["gols"]}</strong></li>' for h in reversed(H))
+n3 = sum(1 for h in H if h["gols"] == 3); n4 = sum(1 for h in H if h["gols"] == 4); n5 = sum(1 for h in H if h["gols"] >= 5)
+sec_ht = (f'<section class="card" id="hattricks"><h2>{len(H)} hat-tricks pelo Santos</h2>'
+          f'<p class="sub">Jogos com três gols ou mais: {n3} com três, {n4} com quatro e {n5} com cinco. '
+          f'Somam {sum(h["gols"] for h in H)} gols. O número à direita é quantos ele fez no jogo.</p>'
+          f'<ul class="ny-ht">{hl}</ul><p class="ff">{fontes(D["hattricks_fontes"])}</p></section>') if H else ""
+
 lt = "".join(f'<li><b>{e(x["q"])}</b><span>{e(x["t"])}</span><a href="{e(x["f"]["u"])}" rel="noopener">{e(x["f"]["v"])}</a></li>'
              for x in D["linha"])
 sec_lt = f'<section class="card" id="linha"><h2>Linha do tempo</h2><ol class="ny-lt">{lt}</ol></section>'
@@ -271,7 +286,7 @@ rod = rod.replace('<p><a href="/">Página inicial</a> · <a href="/privacidade/"
                   '<p><a href="/">Página inicial</a> · <a href="/dados/">Central de Dados</a> · <a href="/privacidade/">Privacidade</a></p>'
                   '<p>Site independente de torcedor, sem ligação com o Santos FC nem com o jogador.</p>', 1)
 rod = rod.replace("</body>", JS + '\n<script src="/extras.js?v=6" defer></script>\n</body>', 1)
-corpo = ('<main id="conteudo"><div class="wrap ny">' + capa + indice + sec_pas + sec_anos + sec_art + sec_met
+corpo = ('<main id="conteudo"><div class="wrap ny">' + capa + indice + sec_pas + sec_anos + sec_art + sec_met + sec_ht
          + sec_tit + sec_lt + sec_lc + sec_ct + volta + "</div></main>")
 (R / "neymar").mkdir(exist_ok=True)
 (R / "neymar" / "index.html").write_text(cab + corpo + rod, encoding="utf-8")

@@ -44,6 +44,7 @@ Na mesma data: Próximo jogo e Contagem subiram para logo depois das notícias, 
 - `neymar/index.html` é GERADA: edite `dados/neymar.json` e rode `python3 scripts/gp_neymar.py`. Não edite o HTML na mão. A casca (topo, rodapé, tema) é copiada de `privacidade/index.html`.
 - A contagem principal é a do Santos FC (162 gols em 291 jogos em 22/12/2026). O script confere se as passagens fecham com o total e se a posição bate com a lista de artilheiros; se não fechar, ele para com erro.
 - Quando o Neymar jogar ou marcar: some em `total` (gols, jogos), na 2ª passagem (`passagens[1]`), na temporada do ano (`temporadas`, criar 2027 quando começar e trocar "2025 e 2026" em `passagens[1].anos`), em `artilheiros` (linha do Neymar) e, se for Libertadores, em `libertadores`. Mude `atualizado`. Marca nova (passou alguém, 300 jogos) entra também em `linha`, com fonte.
+- Hat-trick novo (3 gols ou mais num jogo): acrescentar em `hattricks` do `dados/neymar.json`, com data, jogo (mandante primeiro), competição e gols.
 - O bloco "Lances de 2026" lê `dados/central.json` na hora, sozinho.
 - `neymar/og.jpg` é a imagem de compartilhamento (162, 291, 9º); refazer quando os números mudarem bastante.
 - Sem foto do jogador e sem escudo: só a camisa desenhada do topo do site.
