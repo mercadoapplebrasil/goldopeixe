@@ -631,6 +631,24 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @keyframes flash{0%,34%{opacity:0}36%{opacity:.35}46%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.lance *{animation-play-state:paused!important;animation-delay:-3.3s!important}}
 </style>
+<!--neymar-fica (21/12/2026, pedido do Vila): card da renovação. Tirar quando o Vila pedir.-->
+<style>
+.nfica{background:#111312;color:#f5f6f4;border:1px solid #2a2f2d;border-radius:14px;padding:18px 16px;margin:0 0 14px;position:relative;overflow:hidden}
+.nfica .tg{display:block;width:fit-content;background:#f5c400;color:#111312;font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:6px}
+.nfica h2{font:800 clamp(34px,10vw,54px)/.95 var(--display);text-transform:uppercase;margin:12px 0 8px;color:inherit}
+.nfica h2 b{color:#f5c400;font-weight:800}
+.nfica p{margin:0 0 10px;font:400 16px/1.45 var(--body);max-width:34em}
+.nfica a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;min-height:44px}
+.nfica .dez{position:absolute;right:-8px;bottom:-34px;font:800 170px/1 var(--display);opacity:.09;pointer-events:none}
+</style>
+<section class="nfica" id="neymar-fica" aria-label="Neymar renova com o Santos">
+<span class="tg">Oficial · 21/12/2026</span>
+<h2>Neymar fica<br><b>até 2027</b></h2>
+<p>O Santos anunciou na noite desta segunda a renovação do camisa 10 até 31 de dezembro de 2027. Ele joga a Libertadores pelo Peixe no ano que vem.</p>
+<a href="https://www.terra.com.br/esportes/santos/neymar-renova-com-o-santos-por-mais-uma-temporada-e-fica-ate-o-fim-de-2027,5f243c2ed6c47bc04cd78f27c7469ef85d2jltcd.html" rel="noopener">Fonte: Terra</a>
+<span class="dez" aria-hidden="true">10</span>
+</section>
+<!--/neymar-fica-->
 <section class="card ult" id="ultimas" aria-label="Últimas notícias do Santos" hidden>
 <div class="ult-h"><h2><i aria-hidden="true"></i>Últimas</h2><small id="ult-q">minuto a minuto</small><button type="button" class="ult-at" id="ult-at" aria-label="Atualizar as manchetes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span>Atualizar</span></button></div>
 <ol id="ult-l"></ol>
@@ -642,11 +660,11 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <details open>
   <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg><h2>Resumo de notícias</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <div class="body">
-  <div class="news-quando">Atualizado em <!-- AUTO:NOTQUANDO:INICIO -->21/12/2026 · 08h12<!-- AUTO:NOTQUANDO:FIM --></div>
+  <div class="news-quando">Atualizado em <!-- AUTO:NOTQUANDO:INICIO -->21/12/2026 · 23h36<!-- AUTO:NOTQUANDO:FIM --></div>
 <!-- AUTO:NOTICIAS:INICIO -->
   <ol class="news">
+    <li><span class="nt">21/12 · Mercado</span><strong>Neymar renova até o fim de 2027</strong><p>O Santos anunciou na noite de segunda a renovação do camisa 10 até 31/12/2027. Com isso, ele disputa a Libertadores pelo clube no ano que vem.</p><a href="https://www.terra.com.br/esportes/santos/neymar-renova-com-o-santos-por-mais-uma-temporada-e-fica-ate-o-fim-de-2027,5f243c2ed6c47bc04cd78f27c7469ef85d2jltcd.html">Terra</a></li>
     <li><span class="nt">21/12 · Clube</span><strong>Dívida passa de R$ 1,2 bilhão</strong><p>Segundo A Tribuna, o endividamento do clube segue subindo. O Conselho Fiscal divulga nesta segunda o balanço do 3º trimestre.</p><a href="https://www.atribuna.com.br/esportes/santos-fc/divida-do-santos-passa-de-r-1-2-bilh-o-balanco-financeiro-sera-apresentado-ao-conselho-deliberativo-1.540967">A Tribuna</a></li>
-    <li><span class="nt">20/12 · Mercado</span><strong>Neymar deixa renovação com a diretoria</strong><p>À TNT Sports, o camisa 10 disse que a decisão cabe ao presidente e ao CEO. Ele também falou da possível volta de Ganso, que encerra contrato com o Fluminense.</p><a href="https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-paulista/santos/neymar-fala-sobre-possivel-retorno-de-ganso-ao-santos-e-abre-o-jogo-sobre-renovacao/">Itatiaia</a></li>
     <li><span class="nt">19/12 · Jogo</span><strong>Brasileirão começa em Curitiba</strong><p>A CBF soltou a tabela básica de 2027: o Santos estreia fora contra o Athletico-PR, em 27 ou 28/01. O primeiro clássico é contra o Palmeiras, em casa, na 6ª rodada.</p><a href="https://www.gazetaesportiva.com/campeonatos/brasileiro-serie-a/cbf-tabela-brasileirao-2027-jogos-datas-confrontos/">Gazeta Esportiva</a></li>
     <li><span class="nt">19/12 · Mercado</span><strong>Palmieri espera liberação</strong><p>Segundo a Gazeta Esportiva, já há acerto com o lateral, e falta o Olympique liberá-lo sem custo. O elenco se reapresenta em 28/12.</p><a href="https://www.gazetaesportiva.com/times/santos/santos-mercado-da-bola-reforcos-cuca-2027/">Gazeta Esportiva</a></li>
     <li><span class="nt">18/12 · Jogo</span><strong>Pré-Libertadores com data e hora</strong><p>A Conmebol marcou a ida contra o Everton para 16/02, em Viña del Mar, e a volta para 23/02, na Vila. Os dois jogos começam às 21h30.</p><a href="https://www.gazetaesportiva.com/times/santos/libertadores-2027-datas-horarios-jogos-santos-athletico-pr/">Gazeta Esportiva</a></li>
@@ -703,7 +721,8 @@ html[data-theme="dark"] #gestao .g-n b{color:#f5c400}
 </section>
 <!-- AUTO:GESTAO:INICIO --><script type="application/json" id="gestao-dados">[
  {"nome": "Cuca", "funcao": "Técnico", "tipo": "renovou", "ate": "dezembro de 2027", "data": "2026-12-14", "fonte": {"v": "ESPN", "u": "https://www.espn.com.br/futebol/santos/artigo/_/id/17640437/santos-renovacao-cuca-contrato-detalhes"}},
- {"nome": "Everton Cebolinha", "funcao": "Atacante", "tipo": "renovou", "ate": "dezembro de 2029", "data": "2026-12-17", "fonte": {"v": "Gazeta Esportiva", "u": "https://www.gazetaesportiva.com/times/santos/santos-anuncia-renovacao-de-contrato-com-everton-cebolinha-ate-2029/"}}
+ {"nome": "Everton Cebolinha", "funcao": "Atacante", "tipo": "renovou", "ate": "dezembro de 2029", "data": "2026-12-17", "fonte": {"v": "Gazeta Esportiva", "u": "https://www.gazetaesportiva.com/times/santos/santos-anuncia-renovacao-de-contrato-com-everton-cebolinha-ate-2029/"}},
+ {"nome": "Neymar", "funcao": "Meia-atacante", "tipo": "renovou", "ate": "dezembro de 2027", "data": "2026-12-21", "fonte": {"v": "Terra", "u": "https://www.terra.com.br/esportes/santos/neymar-renova-com-o-santos-por-mais-uma-temporada-e-fica-ate-o-fim-de-2027,5f243c2ed6c47bc04cd78f27c7469ef85d2jltcd.html"}}
 ]</script><!-- AUTO:GESTAO:FIM -->
 <script>
 /* Renovações e reforços da gestão eleita em 12/12/2026 (pedido do Vila, 15/12/2026). Lista no JSON gestao-dados:
@@ -1205,21 +1224,13 @@ var h=new Date(); $("tnv-qd").textContent="Conferido em "+("0"+h.getDate()).slic
    "nome": "Neymar",
    "pos": "MEI",
    "vence": "2026-12-31",
-   "status": "tende",
-   "nota": "Quer ficar, mas liga a decisão à eleição e à permanência de Gabigol.",
-   "data": "2026-12-12",
+   "status": "oficial",
+   "nota": "Renovou até 31 de dezembro de 2027, anunciado pelo clube em 21/12.",
+   "data": "2026-12-21",
    "fontes": [
     {
-     "v": "Gazeta Esportiva",
-     "u": "https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/"
-    },
-    {
-     "v": "DGABC",
-     "u": "https://www.dgabc.com.br/Noticia/4372357/neymar-condiciona-renovacao-com-santos-a-eleicao-e-manutencao-de-atacante"
-    },
-    {
-     "v": "TMC",
-     "u": "https://tmc.com.br/esporte/marcelo-teixeira-fala-pela-primeira-vez-apos-reeleicao-no-santos/"
+     "v": "Terra",
+     "u": "https://www.terra.com.br/esportes/santos/neymar-renova-com-o-santos-por-mais-uma-temporada-e-fica-ate-o-fim-de-2027,5f243c2ed6c47bc04cd78f27c7469ef85d2jltcd.html"
     }
    ]
   },
@@ -1395,7 +1406,7 @@ var h=new Date(); $("tnv-qd").textContent="Conferido em "+("0"+h.getDate()).slic
       <li><b>Temporada</b><span>Brasileirão encerrado: 7º lugar com 56 pontos, fechado com a goleada de 4x0 no Botafogo e três gols de Cebolinha. <a href="https://www.gazetaesportiva.com/times/santos/santos-goleia-botafogo-libertadores-rebaixamento/">Gazeta Esportiva</a></span></li>
       <li><b>Libertadores</b><span>Pega o Everton, do Chile, na 2ª fase preliminar: ida em 16/02, em Viña del Mar, e volta em 23/02, na Vila, sempre às 21h30. Quem passar vai à 3ª fase, em março. <a href="https://www.gazetaesportiva.com/times/santos/libertadores-2027-datas-horarios-jogos-santos-athletico-pr/">Gazeta Esportiva</a></span></li>
       <li><b>Bastidores</b><span>Marcelo Teixeira foi reeleito presidente com 6.061 votos e comanda o clube de 2027 a 2029. Votaram 10.190 sócios. <a href="https://www.lance.com.br/santos/marcelo-teixeira-e-reeleito-presidente-do-santos.html">Lance</a></span></li>
-      <li><b>Elenco</b><span>Oito contratos acabavam em dezembro. Cebolinha renovou até 2029 em 17/12; Coutinho, Gabigol e Arthur seguem em aberto, e Arthur já tem renovação apalavrada. <a href="https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/">Gazeta Esportiva</a> e <a href="https://www.gazetaesportiva.com/times/santos/santos-anuncia-renovacao-de-contrato-com-everton-cebolinha-ate-2029/">Gazeta Esportiva</a></span></li>
+      <li><b>Elenco</b><span>Oito contratos acabavam em dezembro. Cebolinha renovou até 2029 em 17/12 e Neymar até o fim de 2027 em 21/12; Coutinho, Gabigol e Arthur seguem em aberto, e Arthur já tem renovação apalavrada. <a href="https://www.gazetaesportiva.com/times/santos/santos-tem-oito-jogadores-em-fim-de-contrato-e-precisa-definir-elenco-para-2027/">Gazeta Esportiva</a> e <a href="https://www.gazetaesportiva.com/times/santos/santos-anuncia-renovacao-de-contrato-com-everton-cebolinha-ate-2029/">Gazeta Esportiva</a></span></li>
       <li><b>Próximos</b><span>O sub-20 estreia na Copinha em 03/01, em Araras. O time estreia no Paulistão em 10/01, contra o Guarani, longe da Vila, que só volta em fevereiro com gramado novo; o clube indicou o Primeiro de Maio, em São Bernardo, e espera o aval da FPF. <a href="https://www.terra.com.br/esportes/santos/santos-inicia-troca-do-gramado-da-vila-belmiro-e-preve-retorno-em-fevereiro,be020f42a0968813132d72e8030cb5e49nqb92bk.html">Terra</a></span></li>
     </ul>
 <!-- AUTO:RESUMO:FIM -->

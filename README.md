@@ -35,3 +35,7 @@ Bloco `<!--gestao-->`, logo depois de Próximo jogo e Contagem. A lista fica no 
 Só entra anúncio OFICIAL do clube. A tela ordena pela data e numera na ordem da gestão (Cuca, renovado em 14/12/2026, é a 1ª). O especial "O professor fica" (`scripts/gp_cuca.py`) saiu do ar em 15/12 a pedido do Vila.
 
 Na mesma data: Próximo jogo e Contagem subiram para logo depois das notícias, e os blocos de parceiro (Bolão Loteca e Torcedor Premiado) passaram a abrir recolhidos ("Ver mais").
+
+## Card "Neymar fica até 2027" (21/12/2026)
+- Bloco `<!--neymar-fica-->` logo antes de "Últimas", pedido do Vila na noite do anúncio oficial. NÃO apagar nas atualizações de notícias; sai só quando o Vila pedir.
+- Neymar também entrou na lista da gestão (3ª renovação) e está como `oficial` na Central do Mercado.
