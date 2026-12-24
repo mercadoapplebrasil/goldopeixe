@@ -37,7 +37,7 @@ Só entra anúncio OFICIAL do clube. A tela ordena pela data e numera na ordem d
 Na mesma data: Próximo jogo e Contagem subiram para logo depois das notícias, e os blocos de parceiro (Bolão Loteca e Torcedor Premiado) passaram a abrir recolhidos ("Ver mais").
 
 ## Card "Neymar fica até 2027" (21/12/2026)
-- Bloco `<!--neymar-fica-->` logo antes de "Últimas", pedido do Vila na noite do anúncio oficial. NÃO apagar nas atualizações de notícias; sai só quando o Vila pedir.
+- Faixa `<!--neymar-central-->` logo antes da Central do Mercado: leva para `/neymar/` e lê os números de `dados/neymar.json`. O card grande da renovação (`neymar-fica`) saiu em 23/12/2026, a pedido do Vila. NÃO apagar a faixa nas atualizações.
 - Neymar também entrou na lista da gestão (3ª renovação) e está como `oficial` na Central do Mercado.
 
 ## Página /neymar/ (Central de dados do Neymar no Peixe, 22/12/2026)

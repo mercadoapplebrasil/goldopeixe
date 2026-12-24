@@ -69,7 +69,7 @@ No máximo um aviso por execução. Fora desse horário, ou sem notícia nova, n
 ### Conferir e publicar
 
 1. Extraia cada `<script>` sem `src` e sem `type="application/json"` do `index.html` e rode `node --check`. Valide os JSON de `gestao-dados`, `camisas-dados` e o `aviso.json`.
-2. Confira que os marcadores AUTO continuam todos no arquivo, cada um uma vez: CAMISAS, CONTAGEM, DATA, GESTAO, MERCADO, NOTICIAS, NOTQUANDO, PATROCINIO, QUANDO, RESUMO. Também não podem sumir do `index.html` o card `<!--neymar-fica-->` e o link `neymar/`.
+2. Confira que os marcadores AUTO continuam todos no arquivo, cada um uma vez: CAMISAS, CONTAGEM, DATA, GESTAO, MERCADO, NOTICIAS, NOTQUANDO, PATROCINIO, QUANDO, RESUMO. Também não podem sumir do `index.html` a faixa `<!--neymar-central-->` (logo antes da Central do Mercado) e o link `neymar/`.
 3. Se nada mudou além de DATA, publique assim mesmo.
 4. Commit com a mensagem `Atualização DD/MM HHhMM: <o que mudou em poucas palavras>`, usando `user.name "mercadoapplebrasil"` e `user.email "mercadoapplebrasil@users.noreply.github.com"`. Depois `git pull --rebase` e `git -c push.negotiate=true push origin HEAD:main`. Se o push for recusado, um novo `git pull --rebase` e outra tentativa; se falhar de novo, relate.
 
