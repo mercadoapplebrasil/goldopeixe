@@ -46,7 +46,7 @@ Só anúncio OFICIAL do clube, a partir de 12/12/2026. Não apague itens. A tela
 
 **CAMISAS** (camisas dos craques sob a do Neymar): JSON `camisas-dados`, no máximo 4:
 `{"nome":"","num":0,"motivo":"renovou"|"chegou","data":"AAAA-MM-DD","fonte":{"v":"","u":""}}`
-Só craque com renovação ou contratação oficial. Neymar não entra na lista (a camisa dele já é fixa).
+Todo JOGADOR que entrar no bloco GESTAO (renovação ou contratação oficial) ganha camisa aqui na mesma atualização, com o número que ele usa. Técnico e dirigente não. Passou de 4, sai o mais antigo. Neymar não entra na lista (a camisa dele já é fixa).
 
 **MERCADO** (Central do Mercado): atualize chegadas, saídas, nomes na mira e contratos, mantendo a mesma marcação HTML que já está no bloco. Cada linha com fonte. Negociação que esfriou sai de "na mira".
 
