@@ -656,6 +656,29 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   </div>
   </details>
 </section>
+<!--blog-do-dia (26/12/2026, pedido do Vila): post do dia do Portal Santista, lido de portalsantistafc.com.br/posts.json. Some se o blog não responder.-->
+<style>
+.blogdia{background:var(--card);border:1px solid var(--line);border-left:5px solid #111312;border-radius:14px;padding:16px;gap:6px}
+.blogdia[hidden]{display:none}
+.blogdia .bd-t{font:700 12px/1.3 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.blogdia h2{font:800 clamp(22px,6.2vw,30px)/1.1 var(--display);text-transform:uppercase;margin:2px 0 0}
+.blogdia p{margin:0;font:400 16px/1.5 var(--body)}
+.blogdia .bd-ir{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;padding:0 18px;border-radius:999px;background:#111312;color:#f5c400;font:700 16px/1 var(--body);text-decoration:none}
+</style>
+<section class="blogdia" id="blog-do-dia" aria-label="Post do dia do Portal Santista" hidden>
+<span class="bd-t" id="bd-t">Post do dia · Portal Santista</span>
+<h2 id="bd-h"></h2>
+<p id="bd-p"></p>
+<a class="bd-ir" href="https://portalsantistafc.com.br/#post" rel="noopener">Ler o post no Portal Santista →</a>
+</section>
+<script>(function(){fetch("https://portalsantistafc.com.br/posts.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(l){
+var p=l&&l[0];if(!p||!p.titulo)return;var d=(p.data||"").split("-");
+document.getElementById("bd-t").textContent=(p.extra?"Post extra":"Post do dia")+(d.length===3?" · "+d[2]+"/"+d[1]:"")+" · Portal Santista";
+document.getElementById("bd-h").textContent=p.titulo;
+var t=(p.paragrafos&&p.paragrafos[0])||"";if(t.length>230)t=t.slice(0,t.lastIndexOf(" ",230))+"…";
+document.getElementById("bd-p").textContent=t;
+document.getElementById("blog-do-dia").hidden=false;}).catch(function(){});})();</script>
+<!--/blog-do-dia-->
 <section id="proximo">
   <div class="card next">
     <div class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximo jogo · Paulistão, 1ª rodada</div>
