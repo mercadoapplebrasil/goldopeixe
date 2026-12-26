@@ -36,7 +36,7 @@ Sem jogo novo do Neymar, não mexa em nada disso.
 
 ### Blocos
 
-**NOTICIAS** (Resumo de notícias): `<ol class="news">` com exatamente 6 itens, o mais importante em cima. Cada item:
+**NOTICIAS** (Resumo de notícias; desde 26/12/2026 a seção fica escondida na tela, com `hidden`, mas continue atualizando igual, porque é a fonte do post do dia do Portal Santista; não tire o `hidden` nem apague a seção): `<ol class="news">` com exatamente 6 itens, o mais importante em cima. Cada item:
 `<li><span class="nt">DD/MM · Editoria</span><strong>Título curto</strong><p>Uma ou duas frases.</p><a href="LINK">Veículo</a></li>`
 Editorias: Comando, Mercado, Clube, Jogo, Base, Sereias, Eleição. Tire o item mais antigo quando entrar um novo. Nada que contradiga outro item da lista ou o bloco GESTAO. Se algo mudou, atualize **NOTQUANDO** no formato `DD/MM/AAAA · HHhMM`.
 
