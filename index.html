@@ -630,6 +630,24 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @keyframes flash{0%,34%{opacity:0}36%{opacity:.35}46%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.lance *{animation-play-state:paused!important;animation-delay:-3.3s!important}}
 </style>
+<!--gabigol-24h (28/12/2026, pedido do Vila): card por 24 horas; some sozinho no horário de data-fim. Texto de acordo encaminhado: trocar para "renovou" só com anúncio oficial do clube.-->
+<style>
+.gfica{background:#111312;color:#f5f6f4;border:1px solid #2a2f2d;border-radius:14px;padding:18px 16px;margin:0 0 14px;position:relative;overflow:hidden}
+.gfica[hidden]{display:none}
+.gfica .tg{display:block;width:fit-content;background:#f5c400;color:#111312;font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:6px}
+.gfica h2{font:800 clamp(34px,10vw,54px)/1.08 var(--display);text-transform:uppercase;margin:12px 0 8px;color:inherit}
+.gfica h2 b{color:#f5c400;font-weight:800}
+.gfica p{margin:0 0 6px;font:400 16px/1.45 var(--body);max-width:34em;position:relative;z-index:1}
+.gfica a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;min-height:44px;position:relative;z-index:1}
+</style>
+<section class="gfica" id="gabigol-24h" data-fim="2026-12-29T19:00:00-03:00" aria-label="Gabigol perto de ficar no Santos" hidden>
+<span class="tg">Encaminhado · 28/12/2026</span>
+<h2>Gabigol perto de ficar<br><b>até o fim de 2027</b></h2>
+<p>Santos e Cruzeiro encaminharam um novo empréstimo do atacante por mais um ano. O Peixe assume todo o salário. Faltam os últimos detalhes e o anúncio oficial.</p>
+<a href="https://www.terra.com.br/esportes/santos/gabigol-fica-santos-tem-avanco-com-cruzeiro,ce5292421e9f17cb6c8f31b4a19bfadebmtrqwox.html" target="_blank" rel="noopener">Fonte: Terra</a>
+</section>
+<script>(function(){var c=document.getElementById("gabigol-24h"),f=Date.parse(c.getAttribute("data-fim"));function v(){c.hidden=!(Date.now()<f);}v();setInterval(v,60000);document.addEventListener("visibilitychange",v);})();</script>
+<!--/gabigol-24h-->
 <section class="card ult" id="ultimas" aria-label="Últimas notícias do Santos" hidden>
 <div class="ult-h"><h2><i aria-hidden="true"></i>Últimas</h2><small id="ult-q">minuto a minuto</small><button type="button" class="ult-at" id="ult-at" aria-label="Atualizar as manchetes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span>Atualizar</span></button></div>
 <ol id="ult-l"></ol>
