@@ -25,7 +25,7 @@
 
 ## Camisas dos craques no topo (11/12/2026)
 - A camisa NEYMAR 10 fica sempre no topo. Embaixo dela entram camisas menores dos jogadores de nível estrela que renovaram ou foram contratados OFICIALMENTE (pedido do Vila; os primeiros candidatos são Gabigol e Coutinho, quando renovarem).
-- Desde 28/12/2026 a lista sai do JSON `gestao-dados` (Renovações e reforços), com os campos `camisa` (número) e `apelido` (opcional). O técnico aparece com "TÉC". Mostra as 6 mais recentes.
+- Desde 28/12/2026 a lista sai do JSON `gestao-dados` (Renovações e reforços), com os campos `camisa` (número) e `apelido` (opcional). O técnico aparece de agasalho, sem número (pedido do Vila). Mostra as 6 mais recentes.
 - Só entra com anúncio oficial do clube ou do jogador. Boato, "encaminhado" e "acordo verbal" não entram. Sai da lista quem deixar o clube.
 - O texto "Em breve: grupo no WhatsApp" saiu do topo; o `<span class="espaco">` fica vazio (o relógio de Brasília depende dele).
 

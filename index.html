@@ -390,7 +390,7 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <script>
 /* Camisas dos craques (11/12/2026, pedido do Vila): a do Neymar fica sempre no topo; embaixo entram as camisas dos jogadores de nível estrela
    que renovaram ou foram contratados OFICIALMENTE. Desde 28/12/2026 a lista sai direto do gestao-dados (Renovações e reforços):
-   quem entra lá ganha camisa sozinho. Técnico leva "TÉC"; jogador sem o campo "camisa" leva uma estrela até o número entrar. */
+   quem entra lá ganha camisa sozinho. Técnico aparece de agasalho; jogador sem o campo "camisa" leva uma estrela até o número entrar. */
 document.addEventListener("DOMContentLoaded",function(){
   var n=document.querySelector(".toprow2 svg.camisa"); if(!n) return;
   var L=[]; try{ L=JSON.parse(document.getElementById("gestao-dados").textContent)||[]; }catch(e){}
@@ -400,11 +400,15 @@ document.addEventListener("DOMContentLoaded",function(){
   var h=document.createElement("strong"); h.className="cam-tt"; h.innerHTML="Renovações e<br>contratações"; col.appendChild(h); col.appendChild(n);
   var m=document.createElement("div"); m.className="cam-mais"; m.setAttribute("role","list"); m.setAttribute("aria-label","Renovações e reforços oficiais");
   var P="M20 6 L8 12 L3 26 L13 30 L15 24 V58 H49 V24 L51 30 L61 26 L56 12 L44 6 Q32 15 20 6Z";
-  m.innerHTML=L.map(function(c,i){ var id="cjx"+i, tec=/^t[ée]cnic/i.test(c.funcao||""), num=tec?"TÉC":c.camisa!=null?c.camisa:"★", t=esc(c.nome)+(tec?", técnico":c.camisa!=null?", camisa "+esc(c.camisa):"")+": "+(c.tipo==="chegou"?"contratado":"renovou")+" oficialmente";
-    return '<a role="listitem" href="'+esc(c.fonte.u)+'" target="_blank" rel="noopener" title="'+t+" · fonte: "+esc(c.fonte.v||"")+'"><svg viewBox="0 0 64 64" role="img" aria-label="'+t+'"><defs><clipPath id="'+id+'"><path d="'+P+'"/></clipPath></defs>'+
+  /* agasalho de técnico: mangas compridas, gola alta, zíper e apito */
+  var AG='<path d="M22 9 L11 14 L3 50 L12 53 L17 30 V59 H47 V30 L52 53 L61 50 L53 14 L42 9Z" fill="#0b0c0b" stroke="#f5c400" stroke-width="2.6" stroke-linejoin="round"/>'+
+    '<path d="M13.500 16 L6 49 M50.500 16 L58 49" stroke="#f5f6f4" stroke-width="2.600"/><path d="M23 4 H41 L42 13 L32 18 L22 13Z" fill="#f5f6f4" stroke="#f5c400" stroke-width="2" stroke-linejoin="round"/>'+
+    '<path d="M32 6 V58" stroke="#f5c400" stroke-width="2"/><path d="M24 13 L38 32 M40 13 L38 32" stroke="#f5f6f4" stroke-width="1.500" fill="none"/><circle cx="38.500" cy="35" r="4" fill="#f5c400"/><rect x="38" y="31" width="8" height="3.500" fill="#f5c400"/>';
+  m.innerHTML=L.map(function(c,i){ var id="cjx"+i, tec=/^t[ée]cnic/i.test(c.funcao||""), num=c.camisa!=null?c.camisa:"★", t=esc(c.nome)+(tec?", técnico":c.camisa!=null?", camisa "+esc(c.camisa):"")+": "+(c.tipo==="chegou"?"contratado":"renovou")+" oficialmente";
+    return '<a role="listitem" href="'+esc(c.fonte.u)+'" target="_blank" rel="noopener" title="'+t+" · fonte: "+esc(c.fonte.v||"")+'"><svg viewBox="0 0 64 64" role="img" aria-label="'+t+'"><defs><clipPath id="'+id+'"><path d="'+P+'"/></clipPath></defs>'+(tec?AG:
       '<g clip-path="url(#'+id+')"><rect width="64" height="64" fill="#f5f6f4"/><rect x="15" width="6" height="64" fill="#0b0c0b"/><rect x="29" width="6" height="64" fill="#0b0c0b"/><rect x="43" width="6" height="64" fill="#0b0c0b"/><rect x="0" width="7" height="64" fill="#0b0c0b"/><rect x="57" width="7" height="64" fill="#0b0c0b"/></g>'+
       '<path d="'+P+'" fill="none" stroke="#f5c400" stroke-width="2.6" stroke-linejoin="round"/><rect x="16" y="20" width="32" height="26" rx="3" fill="#0b0c0b"/>'+
-      '<text x="32" y="'+(tec?38:41)+'" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="'+(tec?13:20)+'" fill="#f5c400">'+esc(num)+'</text></svg><small>'+esc(c.apelido||c.nome)+'</small></a>'; }).join("");
+      '<text x="32" y="41" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="20" fill="#f5c400">'+esc(num)+'</text>')+'</svg><small>'+esc(c.apelido||c.nome)+'</small></a>'; }).join("");
   col.appendChild(m);
 });
 </script><!--/camisas-->
