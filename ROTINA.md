@@ -41,12 +41,10 @@ Sem jogo novo do Neymar, não mexa em nada disso.
 Editorias: Comando, Mercado, Clube, Jogo, Base, Sereias, Eleição. Tire o item mais antigo quando entrar um novo. Nada que contradiga outro item da lista ou o bloco GESTAO. Se algo mudou, atualize **NOTQUANDO** no formato `DD/MM/AAAA · HHhMM`.
 
 **GESTAO** (Renovações e reforços da gestão 2027-2029): JSON `gestao-dados`, uma linha por pessoa:
-`{"nome":"","funcao":"","tipo":"renovou"|"chegou","ate":"texto opcional","data":"AAAA-MM-DD","fonte":{"v":"Veículo","u":"https://..."}}`
-Só anúncio OFICIAL do clube, a partir de 12/12/2026. Não apague itens. A tela ordena e numera sozinha.
+`{"nome":"","funcao":"","camisa":0,"apelido":"opcional","tipo":"renovou"|"chegou","ate":"texto opcional","data":"AAAA-MM-DD","fonte":{"v":"Veículo","u":"https://..."}}`
+Só anúncio OFICIAL do clube, a partir de 12/12/2026. Não apague itens. A tela ordena e numera sozinha. Olhe este bloco em toda execução: confira na busca se saiu anúncio oficial de quem está em negociação.
 
-**CAMISAS** (camisas dos craques sob a do Neymar): JSON `camisas-dados`, no máximo 4:
-`{"nome":"","num":0,"motivo":"renovou"|"chegou","data":"AAAA-MM-DD","fonte":{"v":"","u":""}}`
-Todo JOGADOR que entrar no bloco GESTAO (renovação ou contratação oficial) ganha camisa aqui na mesma atualização, com o número que ele usa. Técnico e dirigente não. Passou de 4, sai o mais antigo. Neymar não entra na lista (a camisa dele já é fixa).
+**Camisas do topo**: saem sozinhas do bloco GESTAO, técnico incluído (não existe mais o bloco CAMISAS). Por isso, ao pôr alguém em GESTAO, preencha `camisa` com o número que a pessoa usa no Santos, conferido em fonte (técnico não leva), e `apelido` se o nome for comprido.
 
 **MERCADO** (Central do Mercado): atualize chegadas, saídas, nomes na mira e contratos, mantendo a mesma marcação HTML que já está no bloco. Cada linha com fonte. Negociação que esfriou sai de "na mira".
 
@@ -68,8 +66,8 @@ No máximo um aviso por execução. Fora desse horário, ou sem notícia nova, n
 
 ### Conferir e publicar
 
-1. Extraia cada `<script>` sem `src` e sem `type="application/json"` do `index.html` e rode `node --check`. Valide os JSON de `gestao-dados`, `camisas-dados` e o `aviso.json`.
-2. Confira que os marcadores AUTO continuam todos no arquivo, cada um uma vez: CAMISAS, CONTAGEM, DATA, GESTAO, MERCADO, NOTICIAS, NOTQUANDO, PATROCINIO, QUANDO, RESUMO. Também não podem sumir do `index.html` a faixa `<!--neymar-central-->` (logo antes da Central do Mercado) e o link `neymar/`, nem o bloco `<!--blog-do-dia-->` (post do dia do Portal Santista, logo depois do Resumo de notícias; ele se atualiza sozinho).
+1. Extraia cada `<script>` sem `src` e sem `type="application/json"` do `index.html` e rode `node --check`. Valide os JSON de `gestao-dados` e o `aviso.json`.
+2. Confira que os marcadores AUTO continuam todos no arquivo, cada um uma vez: CONTAGEM, DATA, GESTAO, MERCADO, NOTICIAS, NOTQUANDO, PATROCINIO, QUANDO, RESUMO. Também não podem sumir do `index.html` a faixa `<!--neymar-central-->` (logo antes da Central do Mercado) e o link `neymar/`, nem o bloco `<!--blog-do-dia-->` (post do dia do Portal Santista, logo depois do Resumo de notícias; ele se atualiza sozinho).
 3. Se nada mudou além de DATA, publique assim mesmo.
 4. Commit com a mensagem `Atualização DD/MM HHhMM: <o que mudou em poucas palavras>`, usando `user.name "mercadoapplebrasil"` e `user.email "mercadoapplebrasil@users.noreply.github.com"`. Depois `git pull --rebase` e `git -c push.negotiate=true push origin HEAD:main`. Se o push for recusado, um novo `git pull --rebase` e outra tentativa; se falhar de novo, relate.
 

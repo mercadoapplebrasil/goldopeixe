@@ -380,31 +380,33 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <!--camisas--><style>
 .espaco:empty{display:none}
 .cam-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cam-tt{font:800 11.5px/1.15 var(--body);letter-spacing:.03em;text-transform:uppercase;text-align:center;margin-bottom:4px}
 .cam-mais{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;max-width:150px}
 .cam-mais a,.cam-mais span.cm1{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit}
 .cam-mais svg{width:44px;height:44px;display:block}
 .cam-mais small{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.1;margin-top:1px;opacity:.9}
 @media(max-width:520px){.cam-mais svg{width:38px;height:38px}.cam-mais{max-width:128px;gap:4px}}
 </style>
-<!-- AUTO:CAMISAS:INICIO --><script type="application/json" id="camisas-dados">[{"nome": "Cebolinha", "num": 7, "motivo": "renovou", "data": "2026-12-17", "fonte": {"v": "Gazeta Esportiva", "u": "https://www.gazetaesportiva.com/times/santos/santos-anuncia-renovacao-de-contrato-com-everton-cebolinha-ate-2029/"}}, {"nome": "Arthur", "num": 6, "motivo": "renovou", "data": "2026-12-23", "fonte": {"v": "Itatiaia", "u": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-paulista/santos/santos-anuncia-renovacao-de-arthur-saiba-detalhes/"}}]</script><!-- AUTO:CAMISAS:FIM -->
 <script>
 /* Camisas dos craques (11/12/2026, pedido do Vila): a do Neymar fica sempre no topo; embaixo entram as camisas dos jogadores de nível estrela
-   que renovaram ou foram contratados OFICIALMENTE. A lista vem do JSON camisas-dados, mantido pela atualização automática. */
-(function(){
+   que renovaram ou foram contratados OFICIALMENTE. Desde 28/12/2026 a lista sai direto do gestao-dados (Renovações e reforços):
+   quem entra lá ganha camisa sozinho. Técnico leva "TÉC"; jogador sem o campo "camisa" leva uma estrela até o número entrar. */
+document.addEventListener("DOMContentLoaded",function(){
   var n=document.querySelector(".toprow2 svg.camisa"); if(!n) return;
-  var L=[]; try{ L=JSON.parse(document.getElementById("camisas-dados").textContent)||[]; }catch(e){}
-  L=L.filter(function(c){ return c&&c.nome&&c.num!=null&&c.fonte&&c.fonte.u; }).slice(0,4); if(!L.length) return;
+  var L=[]; try{ L=JSON.parse(document.getElementById("gestao-dados").textContent)||[]; }catch(e){}
+  L=L.filter(function(c){ return c&&c.nome&&c.nome!=="Neymar"&&c.fonte&&/^https:\/\//.test(c.fonte.u); }).sort(function(a,b){ return a.data<b.data?-1:a.data>b.data?1:0; }).slice(-6); if(!L.length) return;
   var esc=function(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
-  var col=document.createElement("div"); col.className="cam-col"; n.parentNode.insertBefore(col,n); col.appendChild(n);
-  var m=document.createElement("div"); m.className="cam-mais"; m.setAttribute("role","list"); m.setAttribute("aria-label","Craques com contrato oficial");
+  var col=document.createElement("div"); col.className="cam-col"; n.parentNode.insertBefore(col,n);
+  var h=document.createElement("strong"); h.className="cam-tt"; h.innerHTML="Renovações e<br>contratações"; col.appendChild(h); col.appendChild(n);
+  var m=document.createElement("div"); m.className="cam-mais"; m.setAttribute("role","list"); m.setAttribute("aria-label","Renovações e reforços oficiais");
   var P="M20 6 L8 12 L3 26 L13 30 L15 24 V58 H49 V24 L51 30 L61 26 L56 12 L44 6 Q32 15 20 6Z";
-  m.innerHTML=L.map(function(c,i){ var id="cjx"+i, t=esc(c.nome)+", camisa "+esc(c.num)+": "+(c.motivo==="chegou"?"contratado":"renovou")+" oficialmente";
+  m.innerHTML=L.map(function(c,i){ var id="cjx"+i, tec=/^t[ée]cnic/i.test(c.funcao||""), num=tec?"TÉC":c.camisa!=null?c.camisa:"★", t=esc(c.nome)+(tec?", técnico":c.camisa!=null?", camisa "+esc(c.camisa):"")+": "+(c.tipo==="chegou"?"contratado":"renovou")+" oficialmente";
     return '<a role="listitem" href="'+esc(c.fonte.u)+'" target="_blank" rel="noopener" title="'+t+" · fonte: "+esc(c.fonte.v||"")+'"><svg viewBox="0 0 64 64" role="img" aria-label="'+t+'"><defs><clipPath id="'+id+'"><path d="'+P+'"/></clipPath></defs>'+
       '<g clip-path="url(#'+id+')"><rect width="64" height="64" fill="#f5f6f4"/><rect x="15" width="6" height="64" fill="#0b0c0b"/><rect x="29" width="6" height="64" fill="#0b0c0b"/><rect x="43" width="6" height="64" fill="#0b0c0b"/><rect x="0" width="7" height="64" fill="#0b0c0b"/><rect x="57" width="7" height="64" fill="#0b0c0b"/></g>'+
       '<path d="'+P+'" fill="none" stroke="#f5c400" stroke-width="2.6" stroke-linejoin="round"/><rect x="16" y="20" width="32" height="26" rx="3" fill="#0b0c0b"/>'+
-      '<text x="32" y="41" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="20" fill="#f5c400">'+esc(c.num)+'</text></svg><small>'+esc(c.nome)+'</small></a>'; }).join("");
+      '<text x="32" y="'+(tec?38:41)+'" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif" font-size="'+(tec?13:20)+'" fill="#f5c400">'+esc(num)+'</text></svg><small>'+esc(c.apelido||c.nome)+'</small></a>'; }).join("");
   col.appendChild(m);
-})();
+});
 </script><!--/camisas-->
 </header>
 <nav class="nav" aria-label="Seções">
@@ -744,9 +746,9 @@ html[data-theme="dark"] #gestao .g-n b{color:#f5c400}
 </section>
 <!-- AUTO:GESTAO:INICIO --><script type="application/json" id="gestao-dados">[
  {"nome": "Cuca", "funcao": "Técnico", "tipo": "renovou", "ate": "dezembro de 2027", "data": "2026-12-14", "fonte": {"v": "ESPN", "u": "https://www.espn.com.br/futebol/santos/artigo/_/id/17640437/santos-renovacao-cuca-contrato-detalhes"}},
- {"nome": "Everton Cebolinha", "funcao": "Atacante", "tipo": "renovou", "ate": "dezembro de 2029", "data": "2026-12-17", "fonte": {"v": "Gazeta Esportiva", "u": "https://www.gazetaesportiva.com/times/santos/santos-anuncia-renovacao-de-contrato-com-everton-cebolinha-ate-2029/"}},
- {"nome": "Neymar", "funcao": "Meia-atacante", "tipo": "renovou", "ate": "dezembro de 2027", "data": "2026-12-21", "fonte": {"v": "Terra", "u": "https://www.terra.com.br/esportes/santos/neymar-renova-com-o-santos-por-mais-uma-temporada-e-fica-ate-o-fim-de-2027,5f243c2ed6c47bc04cd78f27c7469ef85d2jltcd.html"}},
- {"nome": "Arthur", "funcao": "Volante", "tipo": "renovou", "ate": "dezembro de 2028", "data": "2026-12-23", "fonte": {"v": "Itatiaia", "u": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-paulista/santos/santos-anuncia-renovacao-de-arthur-saiba-detalhes/"}}
+ {"nome": "Everton Cebolinha", "funcao": "Atacante", "tipo": "renovou", "ate": "dezembro de 2029", "data": "2026-12-17", "fonte": {"v": "Gazeta Esportiva", "u": "https://www.gazetaesportiva.com/times/santos/santos-anuncia-renovacao-de-contrato-com-everton-cebolinha-ate-2029/"}, "camisa": 7, "apelido": "Cebolinha"},
+ {"nome": "Neymar", "funcao": "Meia-atacante", "tipo": "renovou", "ate": "dezembro de 2027", "data": "2026-12-21", "fonte": {"v": "Terra", "u": "https://www.terra.com.br/esportes/santos/neymar-renova-com-o-santos-por-mais-uma-temporada-e-fica-ate-o-fim-de-2027,5f243c2ed6c47bc04cd78f27c7469ef85d2jltcd.html"}, "camisa": 10},
+ {"nome": "Arthur", "funcao": "Volante", "tipo": "renovou", "ate": "dezembro de 2028", "data": "2026-12-23", "fonte": {"v": "Itatiaia", "u": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-paulista/santos/santos-anuncia-renovacao-de-arthur-saiba-detalhes/"}, "camisa": 6}
 ]</script><!-- AUTO:GESTAO:FIM -->
 <script>
 /* Renovações e reforços da gestão eleita em 12/12/2026 (pedido do Vila, 15/12/2026). Lista no JSON gestao-dados:
