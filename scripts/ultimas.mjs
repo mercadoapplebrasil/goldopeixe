@@ -9,12 +9,16 @@ const JANELA_H = 48, MAX = 20;
 // o título precisa falar do clube; e não pode ser de outro "Santos"
 const SIM = /\b(santos|peixe|alvinegro praiano|vila belmiro|neymar|gabigol|sereias da vila|cuca)\b/i;
 const NAO = /\b(porto de santos|baixada santista|prefeitura|c[âa]mara de santos|santos dumont|dos santos|silva santos|santos laguna|todos os santos|santos juliana|juan manuel santos|pra[çc]a|bairro|morador(es)?|cidade de santos|em santos$|pol[ií]cia|acidente|chuva|praia|tr[âa]nsito|bet365|palpites?|odds|onde assistir|escala[çc][ãa]o prov[áa]vel)\b/i;
+// Nilton Santos é o estádio do Botafogo: o nome sai do título antes de conferir se a notícia fala do clube
+const ESTADIO = /\bn[ií]lton santos\b/gi;
+const falaDoClube = t => SIM.test(t.replace(ESTADIO, ' '));
 const FONTES = /^(ge|globoesporte|uol|lance!?|gazeta esportiva|terra|espn|espn brasil|a tribuna|di[áa]rio do peixe|cnn brasil|trivela|goal|placar|santos fc|santos futebol clube|meu peixe|estad[ãa]o|folha|folha de s\.paulo|r7|band|bandsports|itatiaia|o globo|extra|metr[óo]poles|veja|jovem pan|torcedores\.com|bolavip brasil|somos f[ãa]nb?oys|90min|onefootball|tnt sports|sportv|gazeta do povo|correio braziliense|o tempo|superesportes|goal\.com|ge\.globo\.com|uol esporte|yahoo esportes|transfermarkt|netflu|esporte news mundo|central do timão|portal do santista|santista roxo|bnews|ig esporte|sport witness|as|marca|ole|sbt news|rede tv|redetv!|poder360|exame|istoé|isto[ée] dinheiro|infomoney|máquina do esporte|m[áa]quina do esporte)$/i;
 
 const desfaz = s => s.replace(/<!\[CDATA\[(.*?)\]\]>/gs, '$1').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').trim();
 const tag = (x, t) => { const m = x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? desfaz(m[1]) : ''; };
-const PARADAS = new Set(['santos','para','com','que','por','uma','dos','das','sobre','apos','contra','pelo','pela','mais','como','seu','sua','deve','diz','fica','ser','tem','vai']);
-const palavras = t => new Set(t.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !PARADAS.has(w)));
+const PARADAS = new Set(['santos','para','com','que','por','uma','dos','das','sobre','apos','contra','pelo','pela','mais','como','seu','sua','deve','diz','fica','ser','tem','vai','nao','ate','sao']);
+// tira o acento antes do resto; sem isso "técnico" virava "te" + "cnico"
+const palavras = t => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !PARADAS.has(w)));
 // mesma notícia em outro veículo: metade ou mais das palavras em comum com uma manchete já escolhida
 const repetida = (a, lista) => lista.some(b => { let n = 0; for (const w of a) if (b.has(w)) n++; return n / Math.min(a.size, b.size) >= 0.5; });
 
@@ -39,7 +43,7 @@ todos.sort((a, b) => b.q.localeCompare(a.q));
 for (const i of todos) {
   if (!i.t || !i.u || !i.f || i.t.length < 25 || i.t.length > 170) continue;
   if (new Date(i.q) < limite || new Date(i.q) > Date.now() + 600e3) continue;
-  if (!SIM.test(i.t) || NAO.test(i.t) || !FONTES.test(i.f)) continue;
+  if (!falaDoClube(i.t) || NAO.test(i.t) || !FONTES.test(i.f)) continue;
   const k = palavras(i.t); if (k.size < 3 || repetida(k, vistos)) continue; vistos.push(k);
   itens.push(i); if (itens.length >= MAX) break;
 }
