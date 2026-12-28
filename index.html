@@ -2112,14 +2112,30 @@ aplica();if(mq.addEventListener)mq.addEventListener('change',aplica);else if(mq.
   function sync(){var all=ds.every(function(d){return d.open}); b.lastElementChild.textContent=all?'Ocultar tudo':'Expandir tudo'; b.setAttribute('aria-pressed',all);}
   ds.forEach(function(d){d.addEventListener('toggle',sync)});
   b.addEventListener('click',function(){var all=ds.every(function(d){return d.open}); ds.forEach(function(d){d.open=!all}); sync();});
-  function go(){var s=document.getElementById(location.hash.slice(1)); var d=s&&s.querySelector('details'); if(d){d.open=true; s.scrollIntoView();}}
+  /* aviso no celular abre em /#noticias. O Resumo está escondido desde 26/12, então vai para as Últimas;
+     se elas não carregarem em 3 s, vai para o post do dia. Acompanha por 6 s, porque os blocos de cima ainda estão carregando,
+     e para assim que a pessoa mexe na tela. O endereço só é limpo no fim: se a página se recarregar sozinha (extras.js), volta ao lugar certo. */
+  var indo=0;
+  function noticias(){
+    clearInterval(indo); var t0=Date.now(), EV=['touchstart','pointerdown','wheel','keydown'];
+    function para(){clearInterval(indo); EV.forEach(function(e){window.removeEventListener(e,para)}); if(location.hash==='#noticias'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
+    function vai(){
+      var u=document.getElementById('ultimas'), p=document.getElementById('blog-do-dia'), s=u&&!u.hidden?u:(Date.now()-t0>3000&&p&&!p.hidden?p:null);
+      if(s) s.scrollIntoView({behavior:'instant',block:'start'});
+      if(Date.now()-t0>6000) para();
+    }
+    EV.forEach(function(e){window.addEventListener(e,para,{passive:true})});
+    indo=setInterval(vai,200); vai();
+  }
+  function go(){if(location.hash==='#noticias'){noticias();return} var s=document.getElementById(location.hash.slice(1)); var d=s&&s.querySelector('details'); if(d){d.open=true; s.scrollIntoView();}}
   window.addEventListener('hashchange',go);
   [].forEach.call(document.querySelectorAll('.nav a'),function(a){a.addEventListener('click',function(){var s=document.getElementById(a.getAttribute('href').slice(1)); var d=s&&s.querySelector('details'); if(d) d.open=true;});});
   /* sempre começa do topo, sem lembrar onde a pessoa estava */
   try{if('scrollRestoration' in history) history.scrollRestoration='manual';}catch(e){}
-  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  var doAviso=location.hash==='#noticias';
+  if(location.hash&&!doAviso){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   function topo(){window.scrollTo(0,0)}
-  topo(); window.addEventListener('load',topo); window.addEventListener('pageshow',function(e){if(e.persisted) topo()});
+  if(doAviso) noticias(); else{topo(); window.addEventListener('load',topo);} window.addEventListener('pageshow',function(e){if(e.persisted) topo()});
   sync();
 })();
 

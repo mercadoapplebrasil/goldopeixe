@@ -6,7 +6,8 @@
 - Dia de jogo do Santos: publicar aviso.json no início e no fim do jogo (placar), do mesmo jeito.
 
 ## Últimas (manchetes automáticas)
-- Robô no GitHub: `.github/workflows/ultimas.yml` roda `scripts/ultimas.mjs` a cada 10 minutos e também a cada publicação no site (reserva, porque o agendamento do GitHub falha) e grava `dados/ultimas.json` (título, fonte, hora e link, do Google Notícias). Sem Claude no meio.
+- Robô no GitHub: `.github/workflows/ultimas.yml` está agendado para rodar `scripts/ultimas.mjs` a cada 10 minutos (na prática o GitHub pula a maioria: em 12/2026 foram umas 5 a 8 rodadas por dia) e roda também a cada publicação no site (reserva, porque o agendamento do GitHub falha) e grava `dados/ultimas.json` (título, fonte, hora e link, do Google Notícias). Sem Claude no meio.
+- O endereço `/#noticias`, usado nos avisos, abre nas Últimas (o Resumo de notícias está escondido desde 26/12).
 - O bloco "Últimas" do index.html lê esse arquivo e confere de novo a cada 2 minutos. Não mexer no `dados/ultimas.json` na mão.
 - Filtros no script: SIM (fala do clube), NAO (cidade de Santos, apostas), FONTES (veículos aceitos) e a regra de notícia repetida.
 - O resumo escrito (AUTO:NOTICIAS, com manchete) continua sendo da atualização agendada.
