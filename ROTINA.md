@@ -8,7 +8,7 @@ Você atualiza o site Gol do Peixe (goldopeixe.com.br), site de torcedor do Sant
 
 ### Regras que não mudam
 
-- Edite só o que está entre os marcadores `<!-- AUTO:NOME:INICIO -->` e `<!-- AUTO:NOME:FIM -->` do `index.html`, e o `aviso.json`. Não mexa em layout, CSS, scripts, menu, blocos de parceiro, `dados/ultimas.json` (é do robô do GitHub) nem em outros arquivos. Única exceção: `dados/neymar.json` e a página gerada `neymar/index.html`, na seção "Página do Neymar".
+- Edite só o que está entre os marcadores `<!-- AUTO:NOME:INICIO -->` e `<!-- AUTO:NOME:FIM -->` do `index.html`, e o `aviso.json`. Não mexa em layout, CSS, scripts, menu, blocos de parceiro, `dados/ultimas.json` (é do robô do GitHub) nem em outros arquivos. Exceções: `dados/neymar.json` e a página gerada `neymar/index.html`, na seção "Página do Neymar"; `dados/jogos.json` e o `santos.ics` gerado, na seção "Calendário dos jogos".
 - Toda informação precisa de fonte com link https. Veículos aceitos: site oficial do Santos, ge, ESPN, Gazeta Esportiva, Lance, A Tribuna, UOL, Estadão, Folha, Terra, CNN Brasil, Itatiaia, TMC, CBF, FPF, Conmebol. Abra a matéria com WebFetch antes de usar, para conferir data e conteúdo. Boato sem fonte, site de aposta e página de palpite não entram.
 - Escreva com suas palavras, frases curtas, tom neutro. Nunca copie frases das matérias.
 - Rumor é rumor: use "segundo <veículo>". "Renovou" e "chegou" só com anúncio oficial do clube.
@@ -33,6 +33,20 @@ Exceção à regra de só mexer nos marcadores. Se o Neymar jogou ou marcou pelo
 4. Não edite `neymar/index.html` na mão.
 
 Sem jogo novo do Neymar, não mexa em nada disso.
+
+### Calendário dos jogos (santos.ics)
+
+A torcida assina o `santos.ics` no celular, então erro aqui aparece no calendário de todo mundo. Em toda execução:
+
+1. Pesquise se a CBF, a FPF ou a Conmebol definiu ou mudou data, horário ou estádio de jogo do time principal masculino, ou se saiu jogo novo (mata-mata do Paulistão, fase seguinte da Libertadores, Copa do Brasil). Confira com atenção os jogos dos próximos 30 dias.
+2. Só com fonte de veículo aceito, aberta com WebFetch, edite `dados/jogos.json`:
+   - horário definido: preencha `hora` ("HH:MM", Brasília), acerte `data` e apague `ate`;
+   - sem horário: `hora` fica `null`; se houver mais de um dia possível, `data` é o primeiro e `ate` é o último;
+   - NUNCA mude o `id` de um jogo que já existe (é ele que faz o calendário atualizar em vez de duplicar). Jogo novo ganha `id` novo, no mesmo padrão;
+   - jogo passado fica no arquivo;
+   - se mudou alguma coisa, atualize `atualizado` com a hora de Brasília ("AAAA-MM-DDTHH:MM") e, se for outra matéria, `fontes`.
+3. Rode sempre `python3 scripts/gp_agenda.py`, mesmo sem mudança: ele refaz o `santos.ics` e o bloco AGENDA do site. Se der erro, `git checkout dados/jogos.json` e avise na resposta.
+4. Não edite o `santos.ics` nem o bloco AGENDA na mão.
 
 ### Blocos
 
@@ -67,7 +81,7 @@ No máximo um aviso por execução. Fora desse horário, ou sem notícia nova, n
 ### Conferir e publicar
 
 1. Extraia cada `<script>` sem `src` e sem `type="application/json"` do `index.html` e rode `node --check`. Valide os JSON de `gestao-dados` e o `aviso.json`.
-2. Confira que os marcadores AUTO continuam todos no arquivo, cada um uma vez: CONTAGEM, DATA, GESTAO, MERCADO, NOTICIAS, NOTQUANDO, PATROCINIO, QUANDO, RESUMO. Também não podem sumir do `index.html` a faixa `<!--neymar-central-->` (logo antes da Central do Mercado) e o link `neymar/`, nem o bloco `<!--blog-do-dia-->` (post do dia do Portal Santista, logo depois do Resumo de notícias; ele se atualiza sozinho).
+2. Confira que os marcadores AUTO continuam todos no arquivo, cada um uma vez: AGENDA, CONTAGEM, DATA, GESTAO, MERCADO, NOTICIAS, NOTQUANDO, PATROCINIO, QUANDO, RESUMO. Também não podem sumir do `index.html` o bloco `<!--calendario`, a faixa `<!--neymar-central-->` (logo antes da Central do Mercado) e o link `neymar/`, nem o bloco `<!--blog-do-dia-->` (post do dia do Portal Santista, logo depois do Resumo de notícias; ele se atualiza sozinho).
 3. Se nada mudou além de DATA, publique assim mesmo.
 4. Commit com a mensagem `Atualização DD/MM HHhMM: <o que mudou em poucas palavras>`, usando `user.name "mercadoapplebrasil"` e `user.email "mercadoapplebrasil@users.noreply.github.com"`. Depois `git pull --rebase` e `git -c push.negotiate=true push origin HEAD:main`. Se o push for recusado, um novo `git pull --rebase` e outra tentativa; se falhar de novo, relate.
 

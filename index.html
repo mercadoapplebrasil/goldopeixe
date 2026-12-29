@@ -711,6 +711,29 @@ document.getElementById("blog-do-dia").hidden=false;}).catch(function(){});})();
     <div class="count"><b class="num" id="dias">37</b><span>dias para a estreia</span></div>
   </div>
 </section>
+<!--calendario (29/12/2026, pedido do Vila): assina o santos.ics, gerado por scripts/gp_agenda.py a partir de dados/jogos.json-->
+<style>
+#calendario .card{display:flex;flex-direction:column;gap:10px}
+#calendario h2{font-family:var(--display);font-size:24px;line-height:1.05;text-transform:uppercase;margin:0}
+#calendario p{margin:0;font-size:15px}
+#calendario .cal-b{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;text-decoration:none;text-align:center}
+#calendario .cal-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#calendario .cal-2 .cal-b{background:none;border:1.5px solid var(--line);color:var(--ink);font-size:15px}
+#calendario .sub{font-size:13.5px}
+</style>
+<section id="calendario" aria-label="Calendário dos jogos do Santos">
+  <div class="card">
+    <h2>Jogos do Santos no seu calendário</h2>
+    <p>Assine uma vez. Quando sai horário novo, o calendário se atualiza sozinho.</p>
+    <a class="cal-b" href="webcal://goldopeixe.com.br/santos.ics">Assinar no iPhone</a>
+    <div class="cal-2">
+      <a class="cal-b" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fgoldopeixe.com.br%2Fsantos.ics" target="_blank" rel="noopener">Google Agenda</a>
+      <a class="cal-b" href="santos.ics" download="jogos-do-santos.ics">Baixar arquivo</a>
+    </div>
+    <p class="sub">No Android, se o Google Agenda não abrir a assinatura, faça pelo computador. O arquivo baixado não se atualiza.</p>
+  </div>
+</section>
+<!--/calendario-->
 <section id="contagem" class="contagem" aria-label="Contagem regressiva">
   <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>Contagem regressiva</h2>
   <div class="cts" tabindex="0" role="region" aria-label="Contagem regressiva: deslize para ver todas as datas">
@@ -1851,19 +1874,23 @@ document.getElementById("nlink-d").textContent=x;}).catch(function(){});})();</s
   <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><h2>Agenda</h2><span class="hint"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <div class="body">
   <div class="card">
+    <!-- AUTO:AGENDA:INICIO -->
     <ul class="list">
-      <li data-date="2027-01-10"><span class="d num">10/01</span><span class="m">Santos x Guarani<span class="c">Paulistão, 1ª rodada</span></span></li>
-      <li data-date="2027-01-13"><span class="d num">13/01</span><span class="m">Palmeiras x Santos<span class="c">Paulistão, 2ª rodada</span></span></li>
-      <li data-date="2027-01-17"><span class="d num">17/01</span><span class="m">Santos x Juventus<span class="c">Paulistão, 3ª rodada</span></span></li>
-      <li data-date="2027-01-20"><span class="d num">20/01</span><span class="m">Santos x São Paulo<span class="c">Paulistão, 4ª rodada</span></span></li>
-      <li data-date="2027-01-24"><span class="d num">24/01</span><span class="m">Corinthians x Santos<span class="c">Paulistão, 5ª rodada · Neo Química Arena</span></span></li>
-      <li data-date="2027-01-31"><span class="d num">31/01</span><span class="m">Bragantino x Santos<span class="c">Paulistão, 6ª rodada</span></span></li>
-      <li data-date="2027-02-06"><span class="d num">06/02</span><span class="m">Santos x Portuguesa<span class="c">Paulistão, 7ª rodada</span></span></li>
-      <li data-date="2027-02-14"><span class="d num">14/02</span><span class="m">Mirassol x Santos<span class="c">Paulistão, 8ª rodada · os 8 primeiros vão às quartas</span></span></li>
-      <li data-date="2027-02-17"><span class="d num">17/02</span><span class="m">Everton x Santos<span class="c">Libertadores, 2ª fase preliminar, ida · no Chile</span></span></li>
-      <li data-date="2027-02-24"><span class="d num">24/02</span><span class="m">Santos x Everton<span class="c">Libertadores, 2ª fase preliminar, volta</span></span></li>
+      <li data-date="2027-01-10"><span class="d num">10/01</span><span class="m">Santos x Guarani<span class="c">Paulistão, 1ª rodada · 16h · Martins Pereira, São José dos Campos</span></span></li>
+      <li data-date="2027-01-13"><span class="d num">13/01</span><span class="m">Palmeiras x Santos<span class="c">Paulistão, 2ª rodada · 19h30</span></span></li>
+      <li data-date="2027-01-16"><span class="d num">16/01</span><span class="m">Santos x Juventus<span class="c">Paulistão, 3ª rodada · 16h</span></span></li>
+      <li data-date="2027-01-20"><span class="d num">20/01</span><span class="m">Santos x São Paulo<span class="c">Paulistão, 4ª rodada · 19h45</span></span></li>
+      <li data-date="2027-01-24"><span class="d num">24/01</span><span class="m">Corinthians x Santos<span class="c">Paulistão, 5ª rodada · 20h30 · Neo Química Arena, São Paulo</span></span></li>
+      <li data-date="2027-01-27"><span class="d num">27/01</span><span class="m">Athletico-PR x Santos<span class="c">Brasileirão, 1ª rodada · entre 27/01 e 28/01, a confirmar</span></span></li>
+      <li data-date="2027-01-31"><span class="d num">31/01</span><span class="m">Red Bull Bragantino x Santos<span class="c">Paulistão, 6ª rodada · 20h30</span></span></li>
+      <li data-date="2027-02-03"><span class="d num">03/02</span><span class="m">Santos x Atlético-MG<span class="c">Brasileirão, 2ª rodada · entre 03/02 e 04/02, a confirmar</span></span></li>
+      <li data-date="2027-02-07"><span class="d num">07/02</span><span class="m">Santos x Portuguesa<span class="c">Paulistão, 7ª rodada · 16h</span></span></li>
+      <li data-date="2027-02-10"><span class="d num">10/02</span><span class="m">Novorizontino x Santos<span class="c">Brasileirão, 3ª rodada · entre 10/02 e 11/02, a confirmar</span></span></li>
+      <li data-date="2027-02-14"><span class="d num">14/02</span><span class="m">Mirassol x Santos<span class="c">Paulistão, 8ª rodada · 20h30</span></span></li>
+      <li data-date="2027-02-16"><span class="d num">16/02</span><span class="m">Everton (Chile) x Santos<span class="c">Libertadores, 2ª fase preliminar, ida · 21h30 · Viña del Mar, Chile</span></span></li>
     </ul>
-    <p class="sub">Horários do Paulistão ainda não divulgados pela FPF. Antes, o sub-20 estreia na Copinha em 03/01, em Araras.</p>
+    <p class="sub">Horários de Brasília, sujeitos a mudança. A lista completa está no <a href="#calendario">calendário para assinar</a>. Fontes: <a href="https://www.gazetaesportiva.com/campeonatos/paulista/fpf-divulga-tabela-detalhada-do-paulistao-de-2027-confira-datas-e-horarios/">Gazeta Esportiva · Paulistão</a>, <a href="https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-paulista/santos/veja-a-tabela-completa-do-santos-no-campeonato-brasileiro-de-2027/">Itatiaia · Brasileirão</a>, <a href="https://www.gazetaesportiva.com/times/santos/libertadores-2027-datas-horarios-jogos-santos-athletico-pr/">Gazeta Esportiva · Libertadores</a>.</p>
+<!-- AUTO:AGENDA:FIM -->
   </div>
 </div>
   </details>
@@ -1901,12 +1928,12 @@ document.getElementById("nlink-d").textContent=x;}).catch(function(){});})();</s
   <div class="card">
     <p style="margin:0">O Santos volta à Libertadores depois de seis anos, pela fase preliminar. <strong>O sorteio de 17/12 definiu o adversário: o Everton, do Chile.</strong> Só 4 dos 19 times das preliminares chegam à fase de grupos.</p>
     <ul class="list" style="margin-top:12px">
-      <li data-date="2027-02-17"><span class="d num">17/02</span><span class="m">Everton x Santos<span class="c">2ª fase, ida, no Chile</span></span></li>
-      <li data-date="2027-02-24"><span class="d num">24/02</span><span class="m">Santos x Everton<span class="c">2ª fase, volta</span></span></li>
-      <li data-date="2027-03-03"><span class="d num">03/03</span><span class="m">3ª fase, jogos de ida e volta<span class="c">3 e 10/03, vale a vaga nos grupos</span></span></li>
+      <li data-date="2027-02-16"><span class="d num">16/02</span><span class="m">Everton x Santos<span class="c">2ª fase, ida, 21h30, em Viña del Mar</span></span></li>
+      <li data-date="2027-02-23"><span class="d num">23/02</span><span class="m">Santos x Everton<span class="c">2ª fase, volta, 21h30, na Vila</span></span></li>
+      <li data-date="2027-03-02"><span class="d num">02/03</span><span class="m">3ª fase, jogos de ida e volta<span class="c">ida de 2 a 4/03, volta de 9 a 11/03, vale a vaga nos grupos</span></span></li>
     </ul>
     <p class="sub" style="margin-top:12px">O outro brasileiro nas preliminares, o Athletico-PR, pega o vencedor de Real Potosí (BOL) x Melgar (PER).</p>
-    <p class="sub">Fontes: <a href="https://www.lance.com.br/santos/santos-conhece-datas-da-pre-libertadores-de-2027-e-aguarda-sorteio-dos-adversarios.html">Lance</a>, <a href="https://tmc.com.br/esporte/santos-athletico-adversario-fase-preliminar-libertadores/">TMC</a> (sorteio).</p>
+    <p class="sub">Fontes: <a href="https://www.gazetaesportiva.com/times/santos/libertadores-2027-datas-horarios-jogos-santos-athletico-pr/">Gazeta Esportiva</a> (datas), <a href="https://tmc.com.br/esporte/santos-athletico-adversario-fase-preliminar-libertadores/">TMC</a> (sorteio).</p>
   </div>
 </div>
   </details>
@@ -2109,7 +2136,7 @@ html.gv-aberto{overflow:hidden}
 var main=document.querySelector('main.wrap');if(!main||!window.matchMedia)return;
 var mq=matchMedia('(min-width:1024px)');
 var A=['.tools','#ultimas','#blog-do-dia','#mercado','#ultimo','#resumo','#agenda','#copinha','#libertadores','#patrocinadores','#balanco'];
-var B=['#cmd','#vermelho','#proximo','#contagem','figure.lance','a.central','#loteca','#otp','aside[aria-label="Indicação: Torcedor Premiado"]'];
+var B=['#cmd','#vermelho','#proximo','#calendario','#contagem','figure.lance','a.central','#loteca','#otp','aside[aria-label="Indicação: Torcedor Premiado"]'];
 var desk=null,marks=[];
 function pega(l){return l.map(function(q){return main.querySelector(':scope > '+q)}).filter(Boolean)}
 function liga(){if(desk)return;var a=pega(A),b=pega(B),todos=a.concat(b);if(!todos.length)return;
@@ -2446,12 +2473,12 @@ var bt=document.getElementById('menu-bt'),gv=document.getElementById('gaveta');i
 var nav=gv.querySelector('.gv-nav'),painel=gv.querySelector('.gv-painel'),tema=gv.querySelector('.gv-tema');
 var CATS=[
  ['Destaques',[['#blog-do-dia','Post do dia','O texto do dia no Portal Santista'],['#mercado','Central do Mercado','Chegadas, saídas e quem está na mira']]],
- ['Jogos',[['#proximo','Próximo jogo','Data, adversário e contagem'],['#ultimo','Último jogo','Placar, gols e números'],['#agenda','Agenda','Os próximos compromissos'],['#contagem','Contagem regressiva','Eleição, sorteios e estreias']]],
+ ['Jogos',[['#proximo','Próximo jogo','Data, adversário e contagem'],['#ultimo','Último jogo','Placar, gols e números'],['#agenda','Agenda','Os próximos compromissos'],['#calendario','Calendário no celular','Assine os jogos do Santos'],['#contagem','Contagem regressiva','Eleição, sorteios e estreias']]],
  ['Competições',[['#copinha','Copinha 2027','O sub-20 em janeiro'],['#libertadores','Pré-Libertadores','Sorteio e adversário']]],
  ['Clube',[['#resumo','Resumo da temporada','Como está o time'],['#patrocinadores','Patrocinadores','Quem está na camisa e quanto paga'],['#balanco','Balanço 2026','Números da temporada'],['dados/','Central de dados','Tudo desde agosto, jogo a jogo'],['neymar/','Neymar no Peixe','Gols, jogos e recordes do camisa 10']]],
  ['Parceiros',[['#loteca','Bolão Loteca','Parceiro do site'],['#premiado','Torcedor Premiado','Link de indicação']]]
 ];
-var EXTRA={'#loteca':'<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 7v12"/>','#premiado':'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'};
+var EXTRA={'#calendario':'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v5M9.5 15.5h5"/>','#loteca':'<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 7v12"/>','#premiado':'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'};
 function ico(h){var sv=document.querySelector('.nav a[href="'+h+'"] svg');if(sv){var c=sv.cloneNode(true);c.removeAttribute('class');return c.outerHTML}
   return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(EXTRA[h]||'<circle cx="12" cy="12" r="8"/>')+'</svg>'}
 var h='';CATS.forEach(function(c){var itens=c[1].filter(function(x){return x[0].charAt(0)!=='#'||document.getElementById(x[0].slice(1))});if(!itens.length)return;

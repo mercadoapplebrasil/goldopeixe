@@ -49,3 +49,8 @@ Na mesma data: Próximo jogo e Contagem subiram para logo depois das notícias, 
 - O bloco "Lances de 2026" lê `dados/central.json` na hora, sozinho.
 - `neymar/og.jpg` é a imagem de compartilhamento (162, 291, 9º); refazer quando os números mudarem bastante.
 - Sem foto do jogador e sem escudo: só a camisa desenhada do topo do site.
+
+## Calendário dos jogos para assinar (29/12/2026)
+- `santos.ics` é GERADO: edite `dados/jogos.json` e rode `python3 scripts/gp_agenda.py`, que também refaz o bloco AUTO:AGENDA do index.html.
+- O cartão `<!--calendario-->` (depois do Próximo jogo) e o Portal Santista apontam para esse mesmo arquivo. Não mudar o nome nem o endereço: quem assinou perde a atualização.
+- O `id` de cada jogo não muda nunca. Só o time principal masculino entra.

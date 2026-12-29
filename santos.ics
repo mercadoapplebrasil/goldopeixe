@@ -1,0 +1,545 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gol do Peixe//Jogos do Santos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Jogos do Santos
+X-WR-CALNAME:Jogos do Santos
+X-WR-TIMEZONE:America/Sao_Paulo
+X-WR-CALDESC:Jogos do Santos\, por Gol do Peixe. Site de torcedor\, sem v
+ ínculo com o clube.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:paulista-2027-r01@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART:20270110T190000Z
+DTEND:20270110T210000Z
+SUMMARY:Santos x Guarani
+DESCRIPTION:Paulistão 2027\, 1ª rodada. Data e horário podem mudar.\nGo
+ l do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+LOCATION:Martins Pereira\, São José dos Campos
+END:VEVENT
+BEGIN:VEVENT
+UID:paulista-2027-r02@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART:20270113T223000Z
+DTEND:20270114T003000Z
+SUMMARY:Palmeiras x Santos
+DESCRIPTION:Paulistão 2027\, 2ª rodada. Data e horário podem mudar.\nGo
+ l do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:paulista-2027-r03@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART:20270116T190000Z
+DTEND:20270116T210000Z
+SUMMARY:Santos x Juventus
+DESCRIPTION:Paulistão 2027\, 3ª rodada. Data e horário podem mudar.\nGo
+ l do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:paulista-2027-r04@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART:20270120T224500Z
+DTEND:20270121T004500Z
+SUMMARY:Santos x São Paulo
+DESCRIPTION:Paulistão 2027\, 4ª rodada. Data e horário podem mudar.\nGo
+ l do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:paulista-2027-r05@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART:20270124T233000Z
+DTEND:20270125T013000Z
+SUMMARY:Corinthians x Santos
+DESCRIPTION:Paulistão 2027\, 5ª rodada. Data e horário podem mudar.\nGo
+ l do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+LOCATION:Neo Química Arena\, São Paulo
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r01@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270129
+SUMMARY:Athletico-PR x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 1ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:paulista-2027-r06@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART:20270131T233000Z
+DTEND:20270201T013000Z
+SUMMARY:Red Bull Bragantino x Santos
+DESCRIPTION:Paulistão 2027\, 6ª rodada. Data e horário podem mudar.\nGo
+ l do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r02@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270205
+SUMMARY:Santos x Atlético-MG (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 2ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:paulista-2027-r07@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART:20270207T190000Z
+DTEND:20270207T210000Z
+SUMMARY:Santos x Portuguesa
+DESCRIPTION:Paulistão 2027\, 7ª rodada. Data e horário podem mudar.\nGo
+ l do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r03@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270212
+SUMMARY:Novorizontino x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 3ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:paulista-2027-r08@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART:20270214T233000Z
+DTEND:20270215T013000Z
+SUMMARY:Mirassol x Santos
+DESCRIPTION:Paulistão 2027\, 8ª rodada. Data e horário podem mudar.\nGo
+ l do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:libertadores-2027-f2-ida@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART:20270217T003000Z
+DTEND:20270217T023000Z
+SUMMARY:Everton (Chile) x Santos
+DESCRIPTION:Libertadores 2027\, 2ª fase preliminar\, ida. Data e horário
+  podem mudar.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+LOCATION:Viña del Mar\, Chile
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r04@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270219
+SUMMARY:Santos x Vitória (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 4ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:libertadores-2027-f2-volta@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART:20270224T003000Z
+DTEND:20270224T023000Z
+SUMMARY:Santos x Everton (Chile)
+DESCRIPTION:Libertadores 2027\, 2ª fase preliminar\, volta. Data e horár
+ io podem mudar.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+LOCATION:Vila Belmiro\, Santos
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r05@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270312
+SUMMARY:Fortaleza x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 5ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r06@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270316
+SUMMARY:Santos x Palmeiras (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 6ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r07@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270322
+SUMMARY:Bahia x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 7ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r08@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270402
+SUMMARY:Santos x Flamengo (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 8ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r09@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270406
+SUMMARY:Santos x São Paulo (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 9ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r10@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270413
+SUMMARY:Grêmio x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 10ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r11@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270420
+SUMMARY:Santos x Mirassol (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 11ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r12@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270427
+SUMMARY:Fluminense x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 12ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r13@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270504
+SUMMARY:Santos x Coritiba (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 13ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r14@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270511
+SUMMARY:Corinthians x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 14ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r15@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270518
+SUMMARY:Santos x Red Bull Bragantino (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 15ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r16@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270525
+SUMMARY:Santos x Juventude (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 16ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r17@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270601
+SUMMARY:Cruzeiro x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 17ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r18@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270607
+SUMMARY:Santos x Vila Nova (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 18ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r19@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270618
+SUMMARY:Vasco x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 19ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r20@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270730
+SUMMARY:Santos x Athletico-PR (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 20ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r21@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270803
+SUMMARY:Atlético-MG x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 21ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r22@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270804
+DTEND;VALUE=DATE:20270806
+SUMMARY:Santos x Novorizontino (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 22ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r23@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270810
+SUMMARY:Vitória x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 23ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r24@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270817
+SUMMARY:Santos x Fortaleza (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 24ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r25@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270827
+SUMMARY:Palmeiras x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 25ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r26@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270903
+SUMMARY:Santos x Bahia (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 26ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r27@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270907
+SUMMARY:Flamengo x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 27ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r28@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270914
+SUMMARY:São Paulo x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 28ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r29@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270920
+SUMMARY:Santos x Grêmio (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 29ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r30@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20271006
+DTEND;VALUE=DATE:20271008
+SUMMARY:Mirassol x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 30ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r31@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271012
+SUMMARY:Santos x Fluminense (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 31ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r32@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271019
+SUMMARY:Coritiba x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 32ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r33@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271026
+SUMMARY:Santos x Corinthians (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 33ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r34@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271029
+SUMMARY:Red Bull Bragantino x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 34ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r35@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271105
+SUMMARY:Juventude x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 35ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r36@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271123
+SUMMARY:Santos x Cruzeiro (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 36ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r37@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271129
+SUMMARY:Vila Nova x Santos (data a confirmar)
+DESCRIPTION:Brasileirão 2027\, 37ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brasileiro-2027-r38@goldopeixe.com.br
+DTSTAMP:20261229T043000Z
+LAST-MODIFIED:20261229T043000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:Santos x Vasco (horário a confirmar)
+DESCRIPTION:Brasileirão 2027\, 38ª rodada. Dia e horário exatos ainda n
+ ão foram divulgados.\nGol do Peixe: https://goldopeixe.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
